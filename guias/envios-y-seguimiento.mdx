@@ -162,6 +162,46 @@ termina con las consultas que gastó.
 Sin agencia de origen guardada, el botón dice **Traer agencias** y solo
 actualiza el directorio.
 
+## Pedir guías de Olva desde optiMind
+
+Con un plan de Olva que permite crear envíos por la API (hoy, el plan
+Business), puedes pedir la guía de cada envío sin entrar a su panel. Nace
+apagado y lo enciendes tú:
+
+1. En la ventana de Olva, abre **Pedir guías desde optiMind**.
+2. Marca **Pedir las guías a Olva Courier desde aquí**.
+3. Escribe el **DNI o RUC del remitente** (8 u 11 dígitos).
+4. Revisa que en **Agencias y tarifas** esté tu agencia de origen: la guía sale
+   desde ella.
+5. Pulsa **Guardar**.
+
+Si **Probar conexión** dice que tu plan no permite pedir guías por la API, el
+bloque lo repite: con ese plan, sácalas en el panel de Olva.
+
+Después, en cada envío por despachar, el botón **Pedir la guía al courier**
+crea una guía **real** en tu cuenta de Olva. Siempre la pulsa una persona y la
+pantalla avisa antes. Cuando Olva la registra, el envío pasa a despachado con
+su número de guía y su clave de retiro, y la guía entra a **Seguimiento** como
+cualquier otra.
+
+Lo que tienes que saber antes de encenderlo:
+
+- **Es recojo en agencia y el flete lo paga quien recoge.** La guía va de tu
+  agencia de origen a la agencia de destino del envío. Si le dijiste al cliente
+  que el envío es gratis, el cobro del flete en la agencia lo va a sorprender.
+- **Olva no cobra contra entrega.** Un envío cuyo pedido todavía tiene saldo
+  por cobrar no se pide con Olva: la ficha lo dice (*«… no cobra contra entrega
+  y este pedido tiene … por cobrar»*) y no muestra el botón. Cobra el saldo
+  antes o envíalo con otro courier.
+- **No se anula desde optiMind.** Si te equivocaste, anúlala en el panel de
+  Olva.
+- **El paquete sale con medidas fijas:** caja extrapequeña de 1 kg, con el
+  valor declarado igual al subtotal del pedido (de S/ 1 a S/ 1 500).
+- **Si la respuesta de Olva no llega**, optiMind vuelve a preguntar con la
+  misma petición y Olva devuelve la guía ya creada en vez de crear otra. Si
+  pasa un día sin respuesta, el envío se detiene y te pide que mires el panel
+  de Olva: **Sí existe: anotar la guía** (solo el número) o **No existe**.
+
 ## Cómo un envío encuentra a su cliente
 
 El courier no sabe quién es tu cliente en WhatsApp. optiMind lo deduce con lo
@@ -390,8 +430,9 @@ Dicho con franqueza:
   no se siguen.
 - `estado_envio` guarda el valor en inglés (`arrived`, `out_for_delivery`…). La
   pantalla Seguimiento lo muestra en español.
-- **Olva no ofrece contra entrega ni anular guías.** Pedir guías de Olva desde
-  optiMind todavía no está disponible: sácalas en su panel.
+- **Olva no ofrece contra entrega ni anular guías.** Desde optiMind solo pide
+  guías de recojo en agencia con el flete a cargo de quien recoge; un pedido
+  con saldo por cobrar se envía con otro courier.
 - **Cada consulta a Olva cuenta para tu plan**, también las del seguimiento
   automático. optiMind hace como máximo 60 por minuto.
 

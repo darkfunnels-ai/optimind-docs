@@ -15,7 +15,7 @@ keywords:
   - "cash on delivery collection"
 ---
 
-{/* es-source: guias/envios-y-seguimiento.mdx @ a198ae8 */}
+{/* es-source: guias/envios-y-seguimiento.mdx @ a62d371 */}
 
 When your store sells cash on delivery or ships to an agency, the work does not
 end with the sale: you have to tell the customer their order has left, that it
@@ -167,6 +167,54 @@ courier's cost fills in on its own. The result ends with the queries it used.
 
 With no origin agency saved, the button reads **Traer agencias** ("Fetch
 agencies") and only refreshes the directory.
+
+## Requesting Olva waybills from optiMind
+
+With an Olva plan that allows creating shipments through the API (today, the
+Business plan), you can request each shipment's waybill without opening its
+panel. It starts off and you turn it on:
+
+1. In Olva's window, open **Pedir guías desde optiMind** ("Request waybills
+   from optiMind").
+2. Tick **Pedir las guías a Olva Courier desde aquí** ("Request waybills from
+   Olva Courier here").
+3. Type the sender's **DNI o RUC del remitente** (ID or tax number, 8 or 11
+   digits).
+4. Check that your origin agency is set in **Agencias y tarifas**: the waybill
+   leaves from it.
+5. Press **Guardar** ("Save").
+
+If **Probar conexión** says your plan does not allow requesting waybills
+through the API, the block repeats it: with that plan, get them in Olva's
+panel.
+
+From then on, on each shipment waiting to go out, the **Pedir la guía al
+courier** ("Request the waybill from the courier") button creates a **real**
+waybill in your Olva account. A person always presses it and the screen warns
+first. Once Olva registers it, the shipment moves to dispatched with its
+waybill number and pickup code, and the waybill joins **Seguimiento** like any
+other.
+
+What to know before turning it on:
+
+- **It is agency pickup and whoever picks it up pays the freight.** The
+  waybill goes from your origin agency to the shipment's destination agency.
+  If you told the customer shipping is free, being charged freight at the
+  agency will surprise them.
+- **Olva does not collect cash on delivery.** A shipment whose order still has
+  a balance to collect is not requested with Olva: the shipment card says so
+  (*«… no cobra contra entrega y este pedido tiene … por cobrar»*, "… does not
+  collect cash on delivery and this order has … to collect") and hides the
+  button. Collect the balance first or send it with another courier.
+- **It cannot be cancelled from optiMind.** If you made a mistake, cancel it in
+  Olva's panel.
+- **The parcel goes out with fixed measures:** an extra-small 1 kg box, with
+  the declared value equal to the order subtotal (S/ 1 to S/ 1,500).
+- **If Olva's answer does not arrive**, optiMind asks again with the same
+  request and Olva returns the waybill already created instead of making
+  another. If a day passes with no answer, the shipment stops and asks you to
+  check Olva's panel: **Sí existe: anotar la guía** ("It exists: record the
+  waybill", just the number) or **No existe** ("It does not exist").
 
 ## How a shipment finds its customer
 
@@ -400,8 +448,10 @@ Said plainly:
 - Orders the courier marks as test, fake, duplicate or annulled are not tracked.
 - `estado_envio` stores the value in English (`arrived`, `out_for_delivery`…).
   The Seguimiento tab shows it in Spanish.
-- **Olva offers no cash on delivery and no waybill cancellation.** Requesting
-  Olva waybills from optiMind is not available yet: get them in its panel.
+- **Olva offers no cash on delivery and no waybill cancellation.** From
+  optiMind it only requests agency-pickup waybills with the freight paid by
+  whoever picks up; an order with a balance to collect goes with another
+  courier.
 - **Every query to Olva counts toward your plan**, including automatic
   tracking. optiMind makes at most 60 per minute.
 
