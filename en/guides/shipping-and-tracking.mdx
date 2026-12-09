@@ -4,7 +4,6 @@ description: "Connect your courier, understand the Seguimiento and Guías del co
 keywords:
   - "connect a courier"
   - "olva courier"
-  - "api key"
   - "quote rates"
   - "test connection"
   - "shipment tracking"
@@ -15,7 +14,7 @@ keywords:
   - "cash on delivery collection"
 ---
 
-{/* es-source: guias/envios-y-seguimiento.mdx @ a62d371 */}
+{/* es-source: guias/envios-y-seguimiento.mdx @ 53e6e92 */}
 
 When your store sells cash on delivery or ships to an agency, the work does not
 end with the sale: you have to tell the customer their order has left, that it
@@ -58,7 +57,7 @@ courier** window opens. What it asks for depends on the courier:
 | --- | --- |
 | **A courier with automatic tracking by token** (today, for example, Aliclik, code `aliclik`) | Only the **Token de la API** ("API token") of your courier account |
 | **A courier with automatic tracking by account** (today, for example, Shalom, code `shalom`) | The **Correo de la cuenta** ("Account email") and **Contraseña** ("Password") you use on its website |
-| **Olva Courier** (code `olva`) | Only the **API key** of your Olva API account |
+| **Olva Courier** (code `olva`) | Nothing: optiMind connects to Olva with its own account. Tick **Habilitado** and save |
 | **Any other courier** | A lowercase **Código** ("Code"), for example `urbano`, and its account details if you want. It has no automatic tracking |
 | **Entrega propia** ("Own delivery": motorbike, counter) | Only the **Código** |
 
@@ -73,7 +72,8 @@ days, holidays without dispatch). Finish with **Guardar courier** ("Save
 courier").
 
 <Warning>
-**Tick the playbook checkboxes BEFORE saving the credential.** The window
+**Tick the playbook checkboxes BEFORE saving the credential** (with Olva,
+before enabling it). The window
 itself warns you: parcels already waiting at the agency when you connect only
 move the customer if the chapter checkbox already exists. Build the chapters
 first (below, in
@@ -90,15 +90,16 @@ affects the Envíos queue, not tracking. See
 
 ### «Probar conexión» ("Test connection"): what each answer means
 
-With the credential saved and **Habilitado** ticked, press **Probar conexión**.
-optiMind asks the courier for your shipments from the last 21 days and answers
-with one of these sentences:
+With the credential saved and **Habilitado** ticked (with Olva, **Habilitado**
+is enough), press **Probar conexión**. optiMind asks the courier for your
+shipments from the last 21 days and answers with one of these sentences:
 
 | What the screen says | What it means | What to do |
 | --- | --- | --- |
 | *«Conexión correcta con … En los últimos 21 días ve N pedidos contra entrega a domicilio y M de recojo en agencia.»* ("Connection OK … In the last 21 days it sees N cash-on-delivery home orders and M agency pickups.") | It works. The numbers are what the courier sees in your account | Nothing: tracking already runs on its own |
-| *«Conexión correcta con … Plan …: te quedan N de M consultas este mes.»* ("Connection OK … Plan …: N of M queries left this month.") or *«sin tope de consultas al mes»* ("no monthly query cap") | It works. A courier that charges per query (today, Olva) shows your plan instead of counting shipments | Nothing. If the plan has a cap, keep an eye on it: with no queries left, tracking stops until next month |
-| *«Tu plan en el courier venció o no permite esta consulta…»* ("Your courier plan expired or does not allow this query…") | The API key is fine, but the plan expired or does not include that query | Renew or change the plan in the courier's panel and test again |
+| *«Conexión correcta con Olva Courier. optiMind sigue las guías de Olva Courier que se anotan en tus chats.»* ("Connection OK with Olva Courier. optiMind tracks the Olva Courier waybills noted in your chats.") | It works. Olva connects with optiMind's account: there are no shipments of yours to count | Nothing: every Olva waybill noted in a chat is already tracked on its own |
+| *«optiMind todavía no tiene activa su cuenta con este courier…»* ("optiMind does not have its account with this courier active yet…") | optiMind still has to activate its account with that courier. Nothing is wrong on your side | Test again later; if it stays the same, write to support |
+| *«Tu plan en el courier venció o no permite esta consulta…»* ("Your courier plan expired or does not allow this query…") | The credential is fine, but the plan expired or does not include that query | Renew or change the plan in the courier's panel and test again |
 | *«Guarda primero la credencial (token o contraseña) con «Habilitado» marcado y vuelve a probar.»* ("Save the credential first…") | The credential is not saved, or **Habilitado** is not ticked | Save and test again |
 | *«El courier rechazó la credencial…»* ("The courier rejected the credential…") | The token, or the email and password, are wrong or expired | Copy them again from your courier account and save |
 | *«El courier bloqueó la conexión antes de revisar el token (no es el token): falta que el courier habilite la integración para tu cuenta. Pídeselo y vuelve a probar.»* ("The courier blocked the connection before checking the token (it is not the token): the courier still has to enable the integration for your account. Ask them and test again.") | The courier has a filter that keeps out every external system, with or without a token. It is not your credential and not optiMind | Write to your courier and ask them to **enable the API integration** for your account. When they confirm, test again. Meanwhile, use [Subir guías](#uploading-waybills-when-there-is-no-automatic-tracking) |
@@ -132,15 +133,11 @@ previous one. Below it you will see when the last notice arrived and how many
 have come in. The notice is never trusted blindly: optiMind always confirms the
 status with the courier before moving anyone.
 
-With **Olva** there is no URL to copy: optiMind registers the notice in your
-account the first time you press **Probar conexión**, and the result says so
-(*«El aviso al instante quedó activado en tu cuenta.»*, "The instant notice is
-now active in your account."). The **Aviso al instante** block shows
-**Activado** ("Active") and a **Registrar de nuevo** ("Register again") button,
-in case someone deleted it in Olva's panel. If your account was already sending
-its notices to another system, optiMind does not overwrite it: it shows you that
-address and a **Reemplazar** ("Replace") button, which asks first. Every notice
-arrives signed, and optiMind drops any notice without your account's signature.
+With **Olva** there is nothing to activate and no **Aviso al instante** block:
+Olva sends every status change to optiMind's account, and optiMind matches it
+with the Olva waybills noted in your chats. Every notice arrives signed, and
+optiMind drops any notice without Olva's signature. With Olva no account's last
+21 days are checked: the waybills you upload or the agent notes are tracked.
 
 ## Courier agencies and rates (Olva)
 
@@ -155,24 +152,22 @@ rates") block.
   1. In **Agencia desde la que despachas** ("Agency you ship from"), type your
      district and pick your agency from the list.
   2. Press **Guardar** ("Save").
-  3. Press **Cotizar tarifas**. It takes about half a minute and uses some 26
-     queries of your plan (one per department and one for the directory).
+  3. Press **Cotizar tarifas**. It takes about half a minute.
 
 What gets quoted is **what the courier charges you**, never what your customer
 pays. Where you already have a department rate, optiMind fills in that cost.
 Where you have no customer price yet, it does not invent one: the result tells
 you which departments are missing (*«Falta tu precio al cliente en …»*, "Your
 customer price is missing in …"). Once you set it on the rates map, the
-courier's cost fills in on its own. The result ends with the queries it used.
+courier's cost fills in on its own.
 
 With no origin agency saved, the button reads **Traer agencias** ("Fetch
 agencies") and only refreshes the directory.
 
 ## Requesting Olva waybills from optiMind
 
-With an Olva plan that allows creating shipments through the API (today, the
-Business plan), you can request each shipment's waybill without opening its
-panel. It starts off and you turn it on:
+optiMind requests each shipment's waybill from Olva with its own account,
+without you opening Olva's panel. It starts off and you turn it on:
 
 1. In Olva's window, open **Pedir guías desde optiMind** ("Request waybills
    from optiMind").
@@ -184,13 +179,10 @@ panel. It starts off and you turn it on:
    leaves from it.
 5. Press **Guardar** ("Save").
 
-If **Probar conexión** says your plan does not allow requesting waybills
-through the API, the block repeats it: with that plan, get them in Olva's
-panel.
-
 From then on, on each shipment waiting to go out, the **Pedir la guía al
 courier** ("Request the waybill from the courier") button creates a **real**
-waybill in your Olva account. A person always presses it and the screen warns
+waybill in Olva, in optiMind's account and with your DNI or RUC as the
+sender. A person always presses it and the screen warns
 first. Once Olva registers it, the shipment moves to dispatched with its
 waybill number and pickup code, and the waybill joins **Seguimiento** like any
 other.
@@ -206,15 +198,17 @@ What to know before turning it on:
   (*«… no cobra contra entrega y este pedido tiene … por cobrar»*, "… does not
   collect cash on delivery and this order has … to collect") and hides the
   button. Collect the balance first or send it with another courier.
-- **It cannot be cancelled from optiMind.** If you made a mistake, cancel it in
-  Olva's panel.
+- **It cannot be cancelled from optiMind**, and since it sits in optiMind's
+  account it does not show in your Olva panel either. Check the shipment before
+  pressing.
 - **The parcel goes out with fixed measures:** an extra-small 1 kg box, with
   the declared value equal to the order subtotal (S/ 1 to S/ 1,500).
 - **If Olva's answer does not arrive**, optiMind asks again with the same
   request and Olva returns the waybill already created instead of making
-  another. If a day passes with no answer, the shipment stops and asks you to
-  check Olva's panel: **Sí existe: anotar la guía** ("It exists: record the
-  waybill", just the number) or **No existe** ("It does not exist").
+  another. If a day passes with no answer, the shipment stops with **Sí existe:
+  anotar la guía** ("It exists: record the waybill", just the number) and **No
+  existe** ("It does not exist"). The waybill is not in your Olva panel: write
+  to support before choosing.
 
 ## How a shipment finds its customer
 
@@ -404,8 +398,9 @@ send the waybill (chapter 104) and automatic tracking for the arrival and
 out-for-delivery messages (106 and 107).
 
 **With Olva it is the other way round:** waybills you upload with the Olva
-courier are checked, in batches of up to 50. Listing your account's shipments
-without uploading them only works if your Olva plan allows it.
+courier are checked, in batches of up to 50. It is the only way to track them:
+optiMind does not see your Olva account, so a waybill nobody noted in a chat is
+not tracked.
 </Note>
 
 ## Coverage and the «Encontrar cobertura» tool
@@ -452,8 +447,9 @@ Said plainly:
   optiMind it only requests agency-pickup waybills with the freight paid by
   whoever picks up; an order with a balance to collect goes with another
   courier.
-- **Every query to Olva counts toward your plan**, including automatic
-  tracking. optiMind makes at most 60 per minute.
+- **With Olva only the waybills noted in your chats are tracked** (through
+  Subir guías, the agent or the ones optiMind requests): optiMind connects with
+  its own account, not yours. It makes at most 60 queries per minute to Olva.
 
 ## From your assistant (optional)
 

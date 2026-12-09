@@ -4,7 +4,6 @@ description: "Conecta tu courier, entiende las pestañas Seguimiento y Guías de
 keywords:
   - "conectar courier"
   - "olva courier"
-  - "api key"
   - "cotizar tarifas"
   - "probar conexión"
   - "seguimiento de envíos"
@@ -58,7 +57,7 @@ depende del courier:
 | --- | --- |
 | **Un courier con seguimiento automático por token** (hoy, por ejemplo, Aliclik, código `aliclik`) | Solo el **Token de la API** de tu cuenta del courier |
 | **Un courier con seguimiento automático por cuenta** (hoy, por ejemplo, Shalom, código `shalom`) | El **Correo de la cuenta** y la **Contraseña** con los que entras a su web |
-| **Olva Courier** (código `olva`) | Solo la **API key** de tu cuenta de la API de Olva |
+| **Olva Courier** (código `olva`) | Nada: optiMind entra a Olva con su propia cuenta. Marca **Habilitado** y guarda |
 | **Cualquier otro courier** | Un **Código** en minúsculas (por ejemplo `urbano`) y, si quieres, sus datos de cuenta. No tiene seguimiento automático |
 | **Entrega propia** (moto, mostrador) | Solo el **Código** |
 
@@ -71,7 +70,8 @@ courier)** y el bloque **Cuándo despacha** (**Hora de corte**, **Días que
 despacha**, **Feriados sin despacho**). Termina con **Guardar courier**.
 
 <Warning>
-**Marca las casillas del manual ANTES de guardar la credencial.** La propia
+**Marca las casillas del manual ANTES de guardar la credencial** (con Olva,
+antes de habilitarlo). La propia
 ventana lo avisa: los paquetes que ya estén esperando en la agencia cuando
 conectas solo mueven al cliente si la casilla del capítulo ya existe. Arma
 primero los capítulos (más abajo, en
@@ -88,15 +88,16 @@ Envíos, no al seguimiento. Lo cuenta
 
 ### «Probar conexión»: qué significa cada respuesta
 
-Con la credencial guardada y **Habilitado** marcado, pulsa **Probar
-conexión**. optiMind le pregunta al courier por tus envíos de los últimos 21
-días y te responde con una de estas frases:
+Con la credencial guardada y **Habilitado** marcado (con Olva basta
+**Habilitado**), pulsa **Probar conexión**. optiMind le pregunta al courier por
+tus envíos de los últimos 21 días y te responde con una de estas frases:
 
 | Lo que dice la pantalla | Qué significa | Qué hacer |
 | --- | --- | --- |
 | *«Conexión correcta con … En los últimos 21 días ve N pedidos contra entrega a domicilio y M de recojo en agencia.»* | Funciona. Los números son lo que el courier ve en tu cuenta | Nada: el seguimiento ya corre solo |
-| *«Conexión correcta con … Plan …: te quedan N de M consultas este mes.»* (o *«sin tope de consultas al mes»*) | Funciona. Un courier que cobra por consulta (hoy, Olva) dice tu plan en vez de contar envíos | Nada. Si el plan tiene tope, vigila que no se acabe: sin consultas, el seguimiento se detiene hasta el mes siguiente |
-| *«Tu plan en el courier venció o no permite esta consulta: revísalo en su panel y vuelve a probar.»* | La API key es buena, pero el plan venció o no incluye esa consulta | Renueva o cambia el plan en el panel del courier y vuelve a probar |
+| *«Conexión correcta con Olva Courier. optiMind sigue las guías de Olva Courier que se anotan en tus chats.»* | Funciona. Olva entra con la cuenta de optiMind: no hay envíos tuyos que contar | Nada: cada guía de Olva que se anota en un chat ya se sigue sola |
+| *«optiMind todavía no tiene activa su cuenta con este courier; vuelve a probar más tarde.»* | A optiMind todavía le falta activar su cuenta con ese courier. No es nada de tu lado | Prueba más tarde; si sigue igual, escribe a soporte |
+| *«Tu plan en el courier venció o no permite esta consulta: revísalo en su panel y vuelve a probar.»* | La credencial es buena, pero el plan venció o no incluye esa consulta | Renueva o cambia el plan en el panel del courier y vuelve a probar |
 | *«Guarda primero la credencial (token o contraseña) con «Habilitado» marcado y vuelve a probar.»* | Falta guardar la credencial o marcar **Habilitado** | Guarda y vuelve a probar |
 | *«El courier rechazó la credencial: revisa el token, o el correo y la contraseña, y vuelve a guardarlos.»* | El token, o el correo y la contraseña, están mal o vencieron | Cópialos de nuevo desde tu cuenta del courier y guarda |
 | *«El courier bloqueó la conexión antes de revisar el token (no es el token): falta que el courier habilite la integración para tu cuenta. Pídeselo y vuelve a probar.»* | El courier tiene un filtro que no deja entrar a ningún sistema externo, con o sin token. No es tu credencial ni optiMind | Escríbele a tu courier y pídele que **habilite la integración por API** para tu cuenta. Cuando te confirme, vuelve a probar. Mientras tanto, usa [Subir guías](#subir-guias-cuando-no-hay-seguimiento-automatico) |
@@ -128,14 +129,11 @@ Debajo verás cuándo llegó el último aviso y cuántos van. Lo que dice el avi
 no se cree a ciegas: optiMind siempre confirma el estado con el courier antes
 de mover a nadie.
 
-Con **Olva** no hay URL que copiar: optiMind registra el aviso en tu cuenta la
-primera vez que pulsas **Probar conexión**, y el resultado lo dice (*«El aviso
-al instante quedó activado en tu cuenta.»*). En el bloque **Aviso al
-instante** verás **Activado** y el botón **Registrar de nuevo**, por si alguien
-lo borró en el panel de Olva. Si tu cuenta ya mandaba sus avisos a otro
-sistema, optiMind no la pisa: te muestra esa dirección y el botón
-**Reemplazar**, que pregunta antes. Cada aviso llega firmado y optiMind
-descarta el que no trae la firma de tu cuenta.
+Con **Olva** no hay nada que activar ni bloque **Aviso al instante**: Olva
+avisa cada cambio de estado a la cuenta de optiMind, y optiMind lo cruza con las
+guías de Olva anotadas en tus chats. Cada aviso llega firmado y optiMind
+descarta el que no trae la firma de Olva. Con Olva no se miran los últimos 21
+días de una cuenta: se siguen las guías que subes o que el agente anota.
 
 ## Agencias y tarifas del courier (Olva)
 
@@ -149,24 +147,21 @@ Con Olva conectado, su ventana trae el bloque **Agencias y tarifas**.
   1. En **Agencia desde la que despachas**, escribe tu distrito y elige tu
      agencia de la lista.
   2. Pulsa **Guardar**.
-  3. Pulsa **Cotizar tarifas**. Tarda cerca de medio minuto y gasta unas 26
-     consultas de tu plan (una por departamento y una para el directorio).
+  3. Pulsa **Cotizar tarifas**. Tarda cerca de medio minuto.
 
 Lo cotizado es **lo que te cobra el courier**, nunca lo que paga tu cliente.
 Donde ya tienes una tarifa por departamento, optiMind le pone ese costo. Donde
 todavía no tienes precio para el cliente, no inventa uno: el resultado te dice
 en qué departamentos falta (*«Falta tu precio al cliente en …»*). Cuando lo
-fijas en el mapa de tarifas, el costo del courier se pone solo. El resultado
-termina con las consultas que gastó.
+fijas en el mapa de tarifas, el costo del courier se pone solo.
 
 Sin agencia de origen guardada, el botón dice **Traer agencias** y solo
 actualiza el directorio.
 
 ## Pedir guías de Olva desde optiMind
 
-Con un plan de Olva que permite crear envíos por la API (hoy, el plan
-Business), puedes pedir la guía de cada envío sin entrar a su panel. Nace
-apagado y lo enciendes tú:
+optiMind le pide a Olva la guía de cada envío con su propia cuenta, sin que
+entres a su panel. Nace apagado y lo enciendes tú:
 
 1. En la ventana de Olva, abre **Pedir guías desde optiMind**.
 2. Marca **Pedir las guías a Olva Courier desde aquí**.
@@ -175,11 +170,9 @@ apagado y lo enciendes tú:
    desde ella.
 5. Pulsa **Guardar**.
 
-Si **Probar conexión** dice que tu plan no permite pedir guías por la API, el
-bloque lo repite: con ese plan, sácalas en el panel de Olva.
-
 Después, en cada envío por despachar, el botón **Pedir la guía al courier**
-crea una guía **real** en tu cuenta de Olva. Siempre la pulsa una persona y la
+crea una guía **real** en Olva, en la cuenta de optiMind y con tu DNI o RUC
+como remitente. Siempre la pulsa una persona y la
 pantalla avisa antes. Cuando Olva la registra, el envío pasa a despachado con
 su número de guía y su clave de retiro, y la guía entra a **Seguimiento** como
 cualquier otra.
@@ -193,14 +186,15 @@ Lo que tienes que saber antes de encenderlo:
   por cobrar no se pide con Olva: la ficha lo dice (*«… no cobra contra entrega
   y este pedido tiene … por cobrar»*) y no muestra el botón. Cobra el saldo
   antes o envíalo con otro courier.
-- **No se anula desde optiMind.** Si te equivocaste, anúlala en el panel de
-  Olva.
+- **No se anula desde optiMind**, y como queda en la cuenta de optiMind
+  tampoco aparece en tu panel de Olva. Revisa el envío antes de pulsar.
 - **El paquete sale con medidas fijas:** caja extrapequeña de 1 kg, con el
   valor declarado igual al subtotal del pedido (de S/ 1 a S/ 1 500).
 - **Si la respuesta de Olva no llega**, optiMind vuelve a preguntar con la
   misma petición y Olva devuelve la guía ya creada en vez de crear otra. Si
-  pasa un día sin respuesta, el envío se detiene y te pide que mires el panel
-  de Olva: **Sí existe: anotar la guía** (solo el número) o **No existe**.
+  pasa un día sin respuesta, el envío se detiene con **Sí existe: anotar la
+  guía** (solo el número) y **No existe**. La guía no está en tu panel de
+  Olva: escribe a soporte antes de elegir.
 
 ## Cómo un envío encuentra a su cliente
 
@@ -387,8 +381,8 @@ para mandar la guía (capítulo 104) y el seguimiento automático para los aviso
 de llegada y reparto (106 y 107).
 
 **Con Olva es al revés:** las guías que subes con el courier Olva sí se
-consultan, en lotes de hasta 50. Listar los envíos de tu cuenta sin subirlos
-solo funciona si tu plan de Olva lo permite.
+consultan, en lotes de hasta 50. Es la única forma de seguirlas: optiMind no ve
+tu cuenta de Olva, así que una guía que nadie anotó en un chat no se sigue.
 </Note>
 
 ## Cobertura y la herramienta «Encontrar cobertura»
@@ -433,8 +427,9 @@ Dicho con franqueza:
 - **Olva no ofrece contra entrega ni anular guías.** Desde optiMind solo pide
   guías de recojo en agencia con el flete a cargo de quien recoge; un pedido
   con saldo por cobrar se envía con otro courier.
-- **Cada consulta a Olva cuenta para tu plan**, también las del seguimiento
-  automático. optiMind hace como máximo 60 por minuto.
+- **Con Olva solo se siguen las guías anotadas en tus chats** (con Subir guías,
+  el agente o las que pide optiMind): optiMind entra con su propia cuenta, no
+  con la tuya. Hace como máximo 60 consultas por minuto a Olva.
 
 ## Desde tu asistente (opcional)
 
