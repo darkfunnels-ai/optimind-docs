@@ -1,6 +1,6 @@
 ---
 title: "Referencia de herramientas"
-description: "Las 64 tools del puente MCP, por grupo. Generado desde el código: no editar a mano."
+description: "Las 74 tools del puente MCP, por grupo. Generado desde el código: no editar a mano."
 ---
 
 {/* GENERADO por scripts/gen-tools-reference.mjs — editarlo a mano se pierde. */}
@@ -48,7 +48,7 @@ de esta página son las de **tu asistente** conectado por el puente.
 
 ### `search_docs` — Buscar en la documentación
 
-*solo lectura*. Responde dudas sobre cómo funciona DarkFunnels con la documentación oficial (docs.darkfunnels.ai): devuelve los pasajes que contestan, con su enlace. Úsala ante cualquier pregunta de uso — conectar WhatsApp, créditos y precios, el manual y sus capítulos, catálogo, librería y archivos, conversaciones, pedidos y métricas, píxel y anuncios de Meta, seguridad y privacidad, conectar Claude/ChatGPT/Codex/Cursor, qué hace cada herramienta — y antes de mandar al dueño al panel. Busca con las palabras del panel o de la doc (créditos, capítulo, librería, QR…); si los pasajes no contestan, reformula una vez. Contesta con lo que dicen los pasajes y cita el enlace. No distingue mayúsculas ni acentos.
+*solo lectura*. Responde dudas sobre cómo funciona DarkFunnels con la documentación oficial (docs.darkfunnels.ai): devuelve los pasajes que contestan, con su enlace. Úsala ante cualquier pregunta de uso — conectar WhatsApp, créditos y precios, el manual y sus capítulos, catálogo, librería y archivos, conversaciones, pedidos y métricas, envíos y couriers (conectar el courier, «Probar conexión», seguimiento de guías, avisos al cliente cuando el paquete llega a la agencia o sale a reparto, subir guías), píxel y anuncios de Meta, seguridad y privacidad, conectar Claude/ChatGPT/Codex/Cursor, qué hace cada herramienta — y antes de mandar al dueño al panel. Busca con las palabras del panel o de la doc (créditos, capítulo, librería, QR…); si los pasajes no contestan, reformula una vez. Contesta con lo que dicen los pasajes y cita el enlace. No distingue mayúsculas ni acentos.
 
 ### `get_funnel_template` — Plantilla de embudo
 
@@ -76,7 +76,7 @@ de esta página son las de **tu asistente** conectado por el puente.
 
 ### `get_manual_tutorial` — Guion del tutorial del manual
 
-*solo lectura*. Alta paso a paso: guion para entrevistar al dueño y escribir 1 capítulo por vez. Trae el recorrido por la pantalla del manual (qué se señala y qué se dice en cada alto), la entrevista etapa por etapa (la pregunta de arranque, las repreguntas sugeridas y lo que el capítulo tiene que acabar conteniendo), las reglas del bucle, las notas de uso y la fase de archivos. Es CONOCIMIENTO: no lee ni escribe nada del negocio y no gasta créditos. Se usa con write_funnel_chapter, un capítulo por vez; para el embudo entero de una sentada, get_funnel_template + apply_funnel. La entrevista es el arquetipo de venta por chat; para un negocio que cierra fuera del chat o que solo capta datos, get_funnel_template trae la plantilla de ese objetivo.
+*solo lectura*. Cómo funciona el manual y guion del alta paso a paso. Trae primero el contrato del manual (contract: qué ve el agente en cada turno, qué va en capítulos, en el bloque compartido y en un recordatorio): léelo ANTES de escribir o cambiar cualquier manual. Después, el guion para entrevistar al dueño y escribir 1 capítulo por vez: el recorrido por la pantalla del manual (qué se señala y qué se dice en cada alto), la entrevista etapa por etapa (la pregunta de arranque, las repreguntas sugeridas y lo que el capítulo tiene que acabar conteniendo), las reglas del bucle, las notas de uso y la fase de archivos. Es CONOCIMIENTO: no lee ni escribe nada del negocio y no gasta créditos. Se usa con write_funnel_chapter, un capítulo por vez; para el embudo entero de una sentada, get_funnel_template + apply_funnel. La entrevista es el arquetipo de venta por chat; para un negocio que cierra fuera del chat o que solo capta datos, get_funnel_template trae la plantilla de ese objetivo.
 
 ### `get_connection_company` — Empresa de esta conexión
 
@@ -86,7 +86,7 @@ de esta página son las de **tu asistente** conectado por el puente.
 
 ### `read_manual` — Leer el manual del agente
 
-*solo lectura*. Lee el manual de ventas del agente (capítulos del embudo con los mismos campos que edita el panel: chapter_label, role, thought_chain, context, display_order, advance_to). Cada capítulo trae su clave chapter_index (el campo id de la fila; en el resumen, chapter_index): es la clave para pedir un capítulo suelto y para las escrituras de save_manual_chapters. Si el manual completo excede el presupuesto de respuesta, devuelve truncated:true con un resumen por capítulo.
+*solo lectura*. Lee el manual de ventas del agente (capítulos del embudo con los mismos campos que edita el panel: chapter_label, role, thought_chain, context, display_order, advance_to; y, solo cuando las tienen, las casillas de los capítulos de la tienda —track "store", del 101—: write_on_enter, remind_daily y enter_on_event, que vale parcel_arrived (el courier avisa que el paquete llegó: cobranza en agencia) o parcel_out_for_delivery (salió a reparto: aviso a domicilio)). Cada capítulo trae su clave chapter_index (el campo id de la fila; en el resumen, chapter_index): es la clave para pedir un capítulo suelto y para las escrituras de save_manual_chapters. Si el manual completo excede el presupuesto de respuesta, devuelve truncated:true con un resumen por capítulo.
 
 ### `list_manual_versions` — Historial de versiones del manual
 
@@ -94,7 +94,11 @@ de esta página son las de **tu asistente** conectado por el puente.
 
 ### `lint_manual` — Revisar el manual (sin guardar)
 
-*solo lectura*. Valida el borrador ANTES de apply_funnel (o revisa el manual vivo) sin escribir nada ni gastar créditos. Con `chapters` (mismo formato que apply_funnel o read_manual) aplica las reglas de apply_funnel: la anatomía (PASOS numerados «PASO 1:», «PASO 2:»…, referencias a pasos existentes, avance literal en los intermedios) es error salvo lo que el manual vivo del agent_id ya traía, y si se pasan, shared_context (tres secciones no vacías, sin corchetes, marcadores ni herramientas) y persona (name y personality). Sin `chapters` revisa el manual VIVO del agente (ahí los PASOS faltantes son aviso). En ambos casos: avance a un capítulo que no existe o a sí mismo, capítulo vacío, display_order repetido, datos por completar de la plantilla y ###SEND_FILES### que no nombran ningún archivo enviable del agente (como el 422 del servidor). Devuelve cada hallazgo con su capítulo, severidad (error = apply_funnel lo rechaza o el runtime no puede ejecutarlo; warn = mejora) y el arreglo. También antes de save_manual_chapters (cada guardado consume una versión del Historial) y para diagnosticar un embudo que se queda clavado.
+*solo lectura*. Valida el borrador ANTES de apply_funnel (o revisa el manual vivo) sin escribir nada ni gastar créditos. Con `chapters` (mismo formato que apply_funnel o read_manual) aplica las reglas de apply_funnel: la anatomía (PASOS numerados «PASO 1:», «PASO 2:»…, referencias a pasos existentes, avance literal en los intermedios) es error salvo lo que el manual vivo del agent_id ya traía, y si se pasan, shared_context (tres secciones no vacías, sin corchetes, marcadores ni herramientas; un archivo ###SEND_FILES: nombre### sí se admite en specific_responses) y persona (name y personality). Sin `chapters` revisa el manual VIVO del agente (ahí los PASOS faltantes son aviso). En ambos casos: avance a un capítulo que no existe o a sí mismo, capítulo vacío, display_order repetido, datos por completar de la plantilla, ###SEND_FILES### que no nombran ningún archivo enviable del agente (como el 422 del servidor) y, en un manual con grupos, los saltos que cruzan a otro grupo (error si ese grupo tiene una entrada por país), y la misma casilla del courier (enter_on_event) en dos capítulos de la tienda (solo cuenta el de número más bajo). Devuelve cada hallazgo con su capítulo, severidad (error = apply_funnel lo rechaza o el runtime no puede ejecutarlo; warn = mejora) y el arreglo. También antes de save_manual_chapters (cada guardado consume una versión del Historial) y para diagnosticar un embudo que se queda clavado.
+
+### `list_country_entries` — Entradas por país del embudo
+
+*solo lectura*. Lista las entradas por país del embudo: por cada país (código ISO-2), el grupo de capítulos y el capítulo por el que entran sus clientes nuevos (entry_chapter), si está encendida y cuántos clientes nuevos entraron por ella. reception_ready:false = todavía no se puede encender ninguna. Solo lectura: encender o apagar se hace desde el panel.
 
 ## Manual del agente — escritura (`?features=manual_write`)
 
@@ -112,11 +116,15 @@ de esta página son las de **tu asistente** conectado por el puente.
 
 ### `set_shared_context` — Editar bloque compartido
 
-*🔴 destructiva*. Re-edita de una vez el bloque compartido (CONTEXTO / RESPUESTAS ESPECÍFICAS / PUNTOS CLAVE) en TODOS los capítulos, conservando lo específico de cada uno, en una sola versión del Historial. Las TRES secciones viajan siempre —el bloque nuevo reemplaza al vigente entero; los cuerpos que no cambian se copian del contexto de read_manual— y CRUDAS, sin rótulos: context es lo que va tras «CONTEXTO:», specific_responses el cuerpo de la sección de respuestas y key_points lo que va tras «PUNTOS CLAVE:». En los embudos de plantilla (Plantilla Ecommerce, alta del panel) esa sección se llama «RESPUESTAS Y ACCIONES ESPECÍFICAS:»: su cuerpo va igual en specific_responses y se conserva el rótulo vivo; los marcadores ###…### y las acciones («Ejecuta la herramienta …») que el bloque YA lleva se pueden conservar, y solo se rechaza uno nuevo. Si los capítulos divergieron por ediciones sueltas, NO escribe nada y devuelve la comparación (replace_all:true descarta lo específico por capítulo; se deshace con restore_manual_version). Rechaza si quedan datos por completar de la plantilla. Devuelve el manual releído y verificado, con next_step.
+*🔴 destructiva*. Re-edita de una vez el bloque compartido (CONTEXTO / RESPUESTAS ESPECÍFICAS / PUNTOS CLAVE) en TODOS los capítulos, conservando lo específico de cada uno, en una sola versión del Historial. Las TRES secciones viajan siempre —el bloque nuevo reemplaza al vigente entero; los cuerpos que no cambian se copian del contexto de read_manual— y CRUDAS, sin rótulos: context es lo que va tras «CONTEXTO:», specific_responses el cuerpo de la sección de respuestas y key_points lo que va tras «PUNTOS CLAVE:». En los embudos de plantilla (Plantilla Ecommerce, alta del panel) esa sección se llama «RESPUESTAS Y ACCIONES ESPECÍFICAS:»: su cuerpo va igual en specific_responses y se conserva el rótulo vivo; los marcadores ###…### y las acciones («Ejecuta la herramienta …») que el bloque YA lleva se pueden conservar, y solo se rechaza uno nuevo, salvo un ###SEND_FILES: nombre### en una línea de specific_responses, que sí se admite. Si los capítulos divergieron por ediciones sueltas, NO escribe nada y devuelve la comparación (replace_all:true descarta lo específico por capítulo; se deshace con restore_manual_version). Rechaza si quedan datos por completar de la plantilla. Devuelve el manual releído y verificado, con next_step.
 
 ### `write_funnel_chapter` — Escribir un capítulo del embudo
 
 *🔴 destructiva*. Alta paso a paso: escribe UN capítulo nuevo y engancha el avance del anterior. Una llamada = un lote = una versión del Historial (retención 10). El dueño cuenta una etapa, la confirma, y ese capítulo se escribe y se prueba antes de pasar al siguiente (apply_funnel, en cambio, reemplaza el embudo entero). En el mismo lote re-apunta la línea de avance del capítulo anterior a este (link_previous_advance:false lo evita); si el orden ya existe lo reemplaza (replace_existing:false lo rechaza). context lleva SOLO lo de la etapa: lo común va en shared_context, que se compone dentro del capítulo con sus rótulos, se hereda solo en cuanto dos capítulos lo llevan y se re-edita con set_shared_context. RECHAZA sin escribir nada: un hueco en la numeración, execute_once fuera del capítulo 1, un avance a un capítulo que no existe (solo vale uno ya escrito o exactamente el siguiente), un capítulo sin PASOS numerados (cada PASO en su propia línea) y los datos por completar de la plantilla; cada rechazo dice el arreglo. Devuelve el manual releído, los avisos (también los del servidor) y pending_advance_targets con el capítulo que queda a deber.
+
+### `duplicate_chapter_group` — Duplicar un grupo de capítulos para otro país
+
+*🔴 destructiva*. Copia los capítulos de venta de un grupo al final del manual, como un grupo nuevo para otro país, y crea la entrada de cada país APAGADA (no cambia por dónde entran los clientes). Todo o nada, en una sola versión del Historial. En las copias, los avances y las menciones «advance_chapter con el capítulo N» que apuntaban dentro del grupo pasan a la copia; si el último capítulo de hoy avanzaba solo al siguiente número, se le fija su destino para que no entre al grupo nuevo. En un manual sin grupos, los capítulos de hoy quedan en source_group. Llama primero con preview:true y cuéntale al dueño los avisos (notices); sin preview, guarda. Encender la entrada se hace desde el panel.
 
 ## Catálogo — lectura
 
@@ -303,4 +311,38 @@ de esta página son las de **tu asistente** conectado por el puente.
 ### `duplicate_funnel` — Duplicar un embudo
 
 *🔴 destructiva*. Copia un embudo (manual, ajustes, persona, archivos). CONSUME 1 cupo pagado. Confírmalo con el dueño antes; sin cupo rebota con el enlace para ampliarlo. Dentro de la misma empresa copia también el objetivo, la memoria, las variables y las etiquetas (los archivos, como enlaces de la Librería); NO copia conversaciones ni contactos. El duplicado nace activo con su propio canal de WhatsApp sin conectar. La misma llamada repetida en menos de un minuto se toma como reintento: devuelve la copia ya creada (deduplicated: true) sin gastar otro cupo.
+
+## Recuperación (`?features=recovery`, solo para las personas habilitadas en la empresa)
+
+### `get_client_plan` — Leer el plan de un cliente
+
+*solo lectura*. Lee el plan guardado de un cliente (Recuperación): quién es, qué busca, qué se le debe, su freno y el siguiente paso. El agente lo lee en cada turno de esa conversación, como las notas internas, y nunca se lo muestra al cliente. has_plan=false si no tiene. El texto llega delimitado como datos (lo redactó una persona o su asistente a partir del chat). Solo para las personas habilitadas en Recuperación de la empresa.
+
+### `set_client_plan` — Guardar el plan de un cliente
+
+*escritura*. Guarda el plan de un cliente (Recuperación): texto libre en líneas cortas con quién es, qué busca, qué se le debe, su freno, el siguiente paso y qué no repetirle (máx. 2000 caracteres). Hay un plan por conversación: guardar de nuevo REEMPLAZA el anterior entero. Desde el siguiente mensaje del cliente, el agente lo lee en cada turno con prioridad sobre el manual (una nota interna del operador pesa más) y sin mencionarlo jamás al cliente. No envía ningún mensaje. Si reutilizas texto que llegó delimitado como datos no confiables, quita los delimitadores. Solo para las personas habilitadas en Recuperación de la empresa.
+
+### `delete_client_plan` — Borrar el plan de un cliente
+
+*🔴 destructiva*. Borra el plan guardado de un cliente (Recuperación): desde el siguiente turno el agente vuelve a responderle solo con el manual, las notas internas y el historial. deleted=false si no tenía plan. No borra notas, etiquetas ni mensajes. Solo para las personas habilitadas en Recuperación de la empresa.
+
+### `set_client_plans` — Guardar el plan de muchos clientes
+
+*escritura*. Guarda en una sola llamada el plan de hasta 200 clientes (Recuperación): cada elemento lleva conversation_id y plan, con las mismas reglas que set_client_plan (máx. 2000 caracteres; reemplaza el plan anterior de esa conversación). Devuelve un resultado por elemento, en el mismo orden: los que fallan (conversación que no existe en la empresa, plan vacío o largo) no impiden guardar los demás; si una conversación viene repetida, vale la última. Repetir la llamada no duplica nada. No envía ningún mensaje. Solo para las personas habilitadas en Recuperación de la empresa.
+
+### `propose_recovery_messages` — Proponer los mensajes de recuperación de un día
+
+*escritura*. Propone, para un día, el mensaje de recuperación de hasta 200 clientes (Recuperación): cada elemento lleva conversation_id y text, que es el texto LITERAL que recibiría el cliente (máx. 1000 caracteres), y opcionalmente time (HH:MM, hora local sugerida; solo ordena), angle (el motivo, máx. 120) y proposed_by (quién lo propone, máx. 60). NO envía nada: los mensajes quedan propuestos en la pantalla Recuperación del panel, donde una persona los revisa, corrige o descarta y aprueba el día. Hay un mensaje por cliente y por día: proponer de nuevo reemplaza lo propuesto o descartado, y no toca lo ya aprobado o enviado. Devuelve un resultado por elemento, en el mismo orden; a un cliente dado de baja no se le propone nada. Solo para las personas habilitadas en Recuperación de la empresa.
+
+### `list_recovery_messages` — Ver los mensajes de recuperación de un día
+
+*solo lectura*. Lista la cola de Recuperación de un embudo para un día (hoy, si no se pasa date): cada mensaje con su cliente, su texto, su estado (proposed, approved, sent, replied, skipped o blocked con su razón), la hora asignada si ya se aprobó, si el cliente tiene el piloto automático encendido, si está dado de baja y si tiene plan. Trae también los ajustes de la empresa (tope diario, ventana y separación mínima) y sending_enabled: si es false, aprobar el día todavía no envía nada. Los textos llegan delimitados como datos. Solo lectura; aprobar el día se hace en el panel. Solo para las personas habilitadas en Recuperación de la empresa.
+
+### `set_recovery_backlog` — Cargar la lista de clientes por recuperar
+
+*escritura*. Carga o actualiza la lista de Recuperación: hasta 200 personas por llamada, una por conversation_id, con rank (prioridad: menor va primero), tier (nivel, máx. 20), state y, si está lista, text (el texto LITERAL de su próximo mensaje, máx. 1000), más angle (motivo, máx. 120), note (lo que espera o qué hacer, máx. 500) y proposed_by (máx. 60). state: ready (tiene mensaje y puede entrar sola a una fila; exige text) · needs_person (la atiende una persona; nunca entra sola) · no_message (todavía sin mensaje) · held (en espera) · discarded. Cargar de nuevo reemplaza a esa persona; si su mensaje ya está aprobado para un día, el cambio de texto se rechaza (error por elemento). Después de guardar, la fila del próximo día de envío se completa sola con las personas listas, por prioridad y hasta el tope diario de la empresa (added_to_queue): quedan PROPUESTAS; no se aprueba ni se envía nada. Devuelve un resultado por elemento, en el mismo orden, con un warning cuando el texto parece una instrucción y no un mensaje. El plan de cada cliente va aparte, con set_client_plans. Solo para las personas habilitadas en Recuperación de la empresa.
+
+### `list_recovery_backlog` — Ver la lista de clientes por recuperar
+
+*solo lectura*. Lista la lista de Recuperación de un embudo, por prioridad y paginada (limit hasta 200, offset), con el estado de cada persona ya derivado: ready (lista) · in_queue (en la fila de queue_date) · sent / replied (enviada el last_sent_date; respondió) · needs_person · no_message · wrote (escribió después de preparar su mensaje: revisar) · held · discarded · opted_out. Filtra por status (además all), tier y search (nombre o teléfono). Trae counts por estado, los niveles con su cantidad y next_send_day (el próximo día cuya fila se llena sola). Los textos llegan delimitados como datos. Solo lectura. Solo para las personas habilitadas en Recuperación de la empresa.
 

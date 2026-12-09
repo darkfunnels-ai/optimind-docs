@@ -1,0 +1,372 @@
+---
+title: "Shipping and courier tracking"
+description: "Connect your courier, understand the Seguimiento and Guías del courier tabs, and have your agent message the customer on its own when their order goes out for delivery or reaches the agency."
+keywords:
+  - "connect a courier"
+  - "test connection"
+  - "shipment tracking"
+  - "courier waybills"
+  - "upload waybills"
+  - "parcel arrived at the agency"
+  - "out for delivery"
+  - "cash on delivery collection"
+---
+
+{/* es-source: guias/envios-y-seguimiento.mdx @ e879cb6 */}
+
+When your store sells cash on delivery or ships to an agency, the work does not
+end with the sale: you have to tell the customer their order has left, that it
+is at the agency and that they need to pick it up and pay. optiMind can read
+that news from your courier account and have your agent message the customer at
+the right moment, without anyone on your team watching.
+
+This guide covers the three pieces, in the order you set them up:
+
+1. **Connect the courier** in **Envíos** ("Shipping") → **Couriers**.
+2. **See what comes in** in the **Seguimiento** ("Tracking") and **Guías del
+   courier** ("Courier waybills") tabs.
+3. **Tell the playbook what to do** with the checkboxes of the store chapters.
+
+<Note>
+**Where it is.** In the dashboard at
+[optimind.darkfunnels.ai](https://optimind.darkfunnels.ai), menu **Envíos**.
+Envíos is not switched on in every account: if you do not see the entry,
+whoever manages your business switches it on in **Administración** → **Apps**.
+The chapter checkboxes are in the [playbook](/en/guides/sales-playbook), in the
+store chapters (the ones numbered from 101).
+</Note>
+
+## The four tabs of Envíos
+
+| Tab | What it shows | Where it comes from |
+| --- | --- | --- |
+| **Envíos** ("Shipments") | optiMind's parcel queue: to dispatch, requesting waybill, on its way, delivered | The orders your agent closed (covered in [Orders and metrics](/en/guides/orders-and-metrics)) |
+| **Seguimiento** ("Tracking") | The orders from your chats that the connected courier is moving, with their status | Your courier account, matched with your chats |
+| **Guías del courier** ("Courier waybills") | Every waybill in your courier account, to match it with an optiMind shipment | A copy of your courier account's list |
+| **Couriers** | The carriers you use, their connection, their rates and **Cobertura** ("Coverage") | What you declare |
+
+## Connecting a courier
+
+In **Couriers**, press **Declarar courier** ("Declare courier"), or **Declarar
+el primero** ("Declare the first one") if you have none yet. The **Declarar un
+courier** window opens. What it asks for depends on the courier:
+
+| Courier | What it asks for |
+| --- | --- |
+| **A courier with automatic tracking by token** (today, for example, Aliclik, code `aliclik`) | Only the **Token de la API** ("API token") of your courier account |
+| **A courier with automatic tracking by account** (today, for example, Shalom, code `shalom`) | The **Correo de la cuenta** ("Account email") and **Contraseña** ("Password") you use on its website |
+| **Any other courier** | A lowercase **Código** ("Code"), for example `olva`, and its account details if you want. It has no automatic tracking |
+| **Entrega propia** ("Own delivery": motorbike, counter) | Only the **Código** |
+
+When you create a new one, the window lists the couriers with automatic
+tracking: *«Seguimiento automático disponible: … Basta guardar la credencial de
+la cuenta.»* ("Automatic tracking available: … Just save the account
+credential."). Pressing the name fills in the code for you.
+
+For all of them you will also see the **Habilitado** ("Enabled") checkbox and
+the **Cuándo despacha** ("When it dispatches") block (cut-off time, dispatch
+days, holidays without dispatch). Finish with **Guardar courier** ("Save
+courier").
+
+<Warning>
+**Tick the playbook checkboxes BEFORE saving the credential.** The window
+itself warns you: parcels already waiting at the agency when you connect only
+move the customer if the chapter checkbox already exists. Build the chapters
+first (below, in
+[The checkboxes of a store chapter](#the-checkboxes-of-a-store-chapter)) and
+connect afterwards.
+</Warning>
+
+<Warning>
+**With two or more couriers enabled, shipments in the Envíos tab stop being
+created on their own**: the system does not pick a courier for you. This
+affects the Envíos queue, not tracking. See
+[Orders and metrics](/en/guides/orders-and-metrics).
+</Warning>
+
+### «Probar conexión» ("Test connection"): what each answer means
+
+With the credential saved and **Habilitado** ticked, press **Probar conexión**.
+optiMind asks the courier for your shipments from the last 21 days and answers
+with one of these sentences:
+
+| What the screen says | What it means | What to do |
+| --- | --- | --- |
+| *«Conexión correcta con … En los últimos 21 días ve N pedidos contra entrega a domicilio y M de recojo en agencia.»* ("Connection OK … In the last 21 days it sees N cash-on-delivery home orders and M agency pickups.") | It works. The numbers are what the courier sees in your account | Nothing: tracking already runs on its own |
+| *«Guarda primero la credencial (token o contraseña) con «Habilitado» marcado y vuelve a probar.»* ("Save the credential first…") | The credential is not saved, or **Habilitado** is not ticked | Save and test again |
+| *«El courier rechazó la credencial…»* ("The courier rejected the credential…") | The token, or the email and password, are wrong or expired | Copy them again from your courier account and save |
+| *«El courier bloqueó la conexión antes de revisar el token (no es el token): falta que el courier habilite la integración para tu cuenta. Pídeselo y vuelve a probar.»* ("The courier blocked the connection before checking the token (it is not the token): the courier still has to enable the integration for your account. Ask them and test again.") | The courier has a filter that keeps out every external system, with or without a token. It is not your credential and not optiMind | Write to your courier and ask them to **enable the API integration** for your account. When they confirm, test again. Meanwhile, use [Subir guías](#uploading-waybills-when-there-is-no-automatic-tracking) |
+| *«El courier pidió esperar un momento…»* ("The courier asked to wait a moment…") | Too many queries in a row | Wait a few minutes |
+| *«Este courier no tiene seguimiento automático.»* ("This courier has no automatic tracking.") | It is a courier without a connector | Use [Subir guías](#uploading-waybills-when-there-is-no-automatic-tracking) |
+| *«No se pudo consultar al courier ahora…»* ("The courier could not be reached right now…") | A temporary courier failure | Try later |
+
+<Note>
+**When the courier blocks the connection, optiMind stops trying for 24 hours**
+and then tries again on its own. You do not need to delete or re-save
+anything: once the courier enables the integration, just press **Probar
+conexión**.
+</Note>
+
+### How often it updates
+
+With a working connection, optiMind checks your courier account **during the
+day (8:00 to 20:00, Lima time), roughly every 3 hours**, and looks at shipments
+from the **last 21 days**.
+
+Some couriers can also **notify instantly**. If yours can, its window shows the
+**Aviso al instante (webhook)** ("Instant notice") block:
+
+1. Press **Crear la URL del aviso** ("Create the notice URL") and then
+   **Copiar** ("Copy").
+2. Paste it into your courier account, where it asks for a notifications
+   webhook.
+
+The URL is shown only once; if you lose it, create another, which disables the
+previous one. Below it you will see when the last notice arrived and how many
+have come in. The notice is never trusted blindly: optiMind always confirms the
+status with the courier before moving anyone.
+
+## How a shipment finds its customer
+
+The courier does not know who your customer is on WhatsApp. optiMind works it
+out from what the courier reports about the shipment, in this order:
+
+1. **Your store's order number**, if the courier carries it in the shipment's
+   note.
+2. **The recipient's mobile number**, if it matches a single chat.
+3. **The recipient's ID document**, only when the courier gives no mobile
+   number. Some couriers only report the document: then the customer needs to
+   have their document saved in their record.
+
+If one detail contradicts another (the order number points to one chat and the
+mobile number to another), optiMind does not guess and does not link that
+shipment. Test chats are never linked.
+
+<Warning>
+**A shipment that does not find its customer does not show in Seguimiento** and
+does not move anyone between chapters. It does appear in **Guías del courier**,
+which copies the whole account. The usual causes: the customer bought with a
+different mobile number, the courier carries neither order number nor mobile
+number and the customer has no document saved, or the same mobile number is in
+two chats. There is no "shipments without a customer" list today: if a
+customer is missing from Seguimiento, look them up in Guías del courier.
+</Warning>
+
+## The Seguimiento tab
+
+The header says *«Pedidos en seguimiento — se actualiza solo cuando el courier
+avisa o cada 30 s»* ("Orders being tracked — updates by itself when the courier
+notifies or every 30 s"), with an **Actualizar** ("Refresh") button and a
+search by order, customer, mobile number or status. Each row shows:
+
+- **estado** ("status"), with optiMind's label: **Registrado** (registered),
+  **En camino** (on its way), **Salió a reparto** (out for delivery), **En
+  agencia** (a home delivery that stayed at the agency), **Por recoger** (agency
+  pickup waiting), **Llegó** (arrived), **Entregado** (delivered), **Devuelto**
+  (returned) or **Sin estado** (no status);
+- **cliente** ("customer") and their mobile number;
+- **pedido** ("order") and the courier;
+- **según el courier** ("according to the courier"): the courier's own label,
+  and the delivery type (**A domicilio** home delivery, **Recojo en agencia**
+  agency pickup, or **Modalidad no informada** not reported);
+- **actualizado** ("updated"): when it last changed.
+
+When it is empty, it explains that orders appear when a courier with automatic
+tracking finds an order from your chats.
+
+## The Guías del courier tab
+
+This is the safety net: a copy of **every** waybill in your courier account,
+whether or not there is a chat behind it. It is for matching a waybill that
+someone issued outside, on the courier's website, with an optiMind shipment. It
+works with any connected courier that lets optiMind list its waybills.
+
+- The copy refreshes on its own every few hours, during the day. The first time
+  it goes back up to a year.
+- By default you only see the **pending** ones; **Ver también las resueltas**
+  ("Also show resolved") shows the rest.
+- When you open a waybill, the **Conciliación** ("Reconciliation") block
+  proposes the optiMind shipment that looks most like it (**Coincide** "Matches"
+  or **Se parece** "Looks similar"), by document, destination agency, name and
+  dates. It only compares with optiMind shipments of the same courier that are
+  still to dispatch and have no waybill.
+- **It never links by itself.** You decide: **Es esta** ("This is it") links
+  the waybill and marks the shipment **dispatched**; **Descartar** ("Discard")
+  takes it off the list (**Devolver** "Restore" brings it back).
+
+<Warning>
+**Linking wrongly dispatches someone else's order with that waybill.** Before
+pressing **Es esta**, check the document and the name.
+</Warning>
+
+## The data optiMind writes on the customer
+
+Tracking leaves data in the customer's record (the one you see in
+[«Datos capturados»](/en/guides/conversations)). Your agent receives it with
+every message, so the playbook can use it.
+
+| Field | Written by | Values |
+| --- | --- | --- |
+| `tipo_entrega` | Automatic tracking, before moving the customer | `domicilio` (home) or `agencia` (agency) |
+| `estado_envio` | Automatic tracking, every time the status moves forward | `registered`, `in_transit`, `out_for_delivery`, `arrived`, `delivered`, `returned` |
+| `guia` | **Subir guías** | The waybill number |
+| `courier` | **Subir guías** | The courier's name |
+
+The status **only moves forward**: if the courier reports something older than
+what is already known, it does not go back.
+
+How to use them in a chapter, in plain words:
+
+```
+PASO 1: Si [tipo_entrega] es "agencia", avísale que su pedido ya está en la agencia, que lo recoja con su DNI y que pague el saldo al recogerlo. Si es "domicilio", avísale que el pedido le llega hoy y que tenga listo el pago.
+```
+
+```
+PASO 1: Envíale su número de guía [guia] del courier [courier] y dile cómo rastrearlo.
+```
+
+<Note>
+`tipo_entrega` is written **before** the customer is moved, so the chapter's
+first message already knows whether it is agency or home. A courier that only
+delivers to agencies always leaves `agencia`.
+</Note>
+
+## The checkboxes of a store chapter
+
+Store chapters (101 onwards) look after people who already bought. In
+**Clientes** → **Capítulos** you see them by picking the tab with your store's
+name (or **Tienda**) instead of **Manual**. In the playbook editor, each store
+chapter has these checkboxes in its **Ejecución** ("Execution") window, the
+same one as **Se ejecuta una sola vez** ("Runs only once"):
+
+| Checkbox | What it does | When to use it |
+| --- | --- | --- |
+| **Al entrar, escribe al cliente** ("On entry, message the customer") | When a customer enters the chapter, the agent messages them on its own (within a minute) to run its first PASO. If the chat was in manual mode, the agent takes it back. There is one minute to undo | When the customer has to find out **without having written**: "your order arrived", "here is your waybill" |
+| **Y recuérdale cada día mientras siga aquí** ("And remind them every day while they stay here") | After the first message, the agent writes again every 24 hours while the customer stays in that chapter (up to 45 times). It stops when you move them to another chapter or cancel the pending reminder in the chat's **Acciones** | When there is something **pending the customer has to do**: pick up and pay at the agency. Only works with the previous checkbox ticked |
+| **Pasar aquí cuando el courier avise que el paquete llegó** ("Move here when the courier reports the parcel arrived") | When the connected courier reports the parcel arrived, the customer moves to this chapter on their own | **Agency** shipments: the moment to collect payment |
+| **Pasar aquí cuando el courier avise que el pedido salió a reparto** ("Move here when the courier reports the order is out for delivery") | When the courier reports the order is out for delivery, the customer moves to this chapter on their own | **Home** deliveries: one "it arrives today" message |
+
+Rules for the two courier checkboxes:
+
+- **A chapter carries only one of the two.** Ticking one unticks the other.
+- **Each notice, in a single chapter per playbook.** If two chapters have the
+  same one, only the lowest-numbered counts, and the Doctor warns you.
+- **The customer only moves forward**, and only from an earlier store chapter.
+  Each waybill moves the customer once per notice.
+- They need a connected courier with automatic tracking. Without it, the
+  checkbox is saved but moves no one.
+- On the Clientes board, the chapter's column reminds you that customers move
+  there on their own when their parcel arrives, or when their order goes out
+  for delivery.
+
+<Warning>
+**These checkboxes make your agent message real customers on its own**, and
+the daily reminder, every day. It does not write if the customer never wrote to
+your number, if the chat is in manual mode or if it is a test chat. It respects
+your quiet hours and leaves a couple of minutes between messages on the same
+line. If the order is returned, the pending message and the reminders are
+cancelled.
+</Warning>
+
+### An example journey
+
+A store that sells cash on delivery, shipping to agencies (provinces) and to
+homes (main city):
+
+| Chapter | Checkboxes | What happens |
+| --- | --- | --- |
+| **104 · Envío de la guía** (waybill sent) | **Al entrar, escribe al cliente** + **Se ejecuta una sola vez** | When someone on the team moves the customer here (or with **Subir guías**), the agent sends their waybill |
+| **105 · En tránsito** (in transit) | None | The customer waits; if they ask, the agent answers |
+| **106 · Cobranza** (collection) | **Pasar aquí cuando el courier avise que el paquete llegó** + **Al entrar, escribe al cliente** + **Y recuérdale cada día mientras siga aquí** | The parcel reaches the agency: the customer moves on their own, gets the message to pick up and pay, and a reminder every day until you move them |
+| **107 · En reparto** (out for delivery) | **Pasar aquí cuando el courier avise que el pedido salió a reparto** + **Al entrar, escribe al cliente** | The order goes out for delivery: the customer moves on their own and gets **one** message that it arrives today. No daily reminder |
+
+That way the agency customer gets reminders until they pick up, and the home
+customer gets a single timely message.
+
+## Uploading waybills when there is no automatic tracking
+
+If your courier has no automatic tracking, or has not enabled the integration
+yet, you can load the waybills yourself. In **Clientes** → **Capítulos**, with
+the store tab selected, press **Subir guías** ("Upload waybills"):
+
+1. Pick the **Capítulo de las guías** ("Waybills chapter"): the one that sends
+   the waybill, like 104 in the example.
+2. Upload the list: **Excel, CSV, PDF or photos of the waybills**, up to 40
+   files of 5 MB. In Excel and CSV the columns are read by their header
+   (waybill, courier, recipient, ID document, mobile number, destination or
+   agency, pickup code); PDFs and photos are read by AI.
+3. optiMind matches each waybill with its customer by mobile number, document,
+   name and destination, and marks each one: **Seguro** ("Sure"), **Dudoso**
+   ("Doubtful"), **Sin pareja** ("No match") or **Ya enviada** ("Already
+   sent"). Review the doubtful ones.
+4. Press **Revisar el envío** ("Review the send") and then **Enviar guías**
+   ("Send waybills": moves the customer and the agent writes to them) or
+   **Mover sin mensaje** ("Move without a message").
+
+Subir guías writes `guia` and `courier` on the customer's record and moves them
+to the chosen chapter.
+
+<Note>
+**How it lives alongside automatic tracking.** Waybills you upload by hand are
+not checked against the connected courier: those couriers' tracking comes from
+your account, not from what you upload. You can use both at once: Subir guías to
+send the waybill (chapter 104) and automatic tracking for the arrival and
+out-for-delivery messages (106 and 107).
+</Note>
+
+## Coverage and the «Encontrar cobertura» tool
+
+In **Couriers** → **Cobertura** ("Coverage") you see and adjust which cities each
+courier reaches, whether it is **Contra entrega a domicilio** (cash on delivery
+at home) or **Solo agencia** (agency only), and in how many days. You can switch
+a courier off in a place, put it first, write the minimum and maximum days, and
+use **Atajos** ("Shortcuts") for big changes. Each number of days says where it
+came from (**Medido** measured, **Escrito por ti** written by you, **Del
+courier** from the courier, or **De tus tarifas** from your rates). With
+**Probar un lugar** ("Try a place") you type a city and see what the customer
+would be told.
+
+**Encontrar cobertura** ("Find coverage") is an agent tool that uses that data to
+answer "do you deliver to my city?": which courier gets there, whether it is
+cash on delivery or agency pickup with a deposit, the days and up to 3 nearby
+agencies. It does not say the shipping cost.
+
+<Warning>
+**«Encontrar cobertura» comes switched off in every funnel** and today has no
+switch on screen: it cannot be turned on from the dashboard yet. You can still
+use the Cobertura screen and get it ready.
+</Warning>
+
+## Known limits
+
+Said plainly:
+
+- **A courier can block the connection** even when your token is right, until it
+  enables the integration for your account. Meanwhile that courier's tracking
+  does not run: use Subir guías.
+- **Tracking runs during the day** (8:00 to 20:00, Lima time) roughly every 3
+  hours, unless your courier sends instant notices.
+- **It only looks at the last 21 days** of shipments.
+- **A shipment without a customer does not show in Seguimiento** and has no list
+  of its own. It is only in Guías del courier.
+- Orders the courier marks as test, fake, duplicate or annulled are not tracked.
+- `estado_envio` stores the value in English (`arrived`, `out_for_delivery`…).
+  The Seguimiento tab shows it in Spanish.
+
+## From your assistant (optional)
+
+If you connected Claude, ChatGPT or another assistant, it can help you build the
+store chapters: read the playbook, tick the checkboxes (`write_on_enter`,
+`remind_daily` and `enter_on_event` with `parcel_arrived` or
+`parcel_out_for_delivery`) and check it with the Doctor. It **cannot** connect a
+courier, test the connection or see the Seguimiento tab: that is done on the
+**Envíos** screen.
+
+Sentences that work:
+
+- *"In my playbook, make chapter 106 receive customers when the parcel reaches
+  the agency, message them on entry and remind them every day."*
+- *"Create a store chapter called 'En reparto' that receives the customer when
+  their order goes out for delivery and messages them only once."*
+- *"Check my playbook and tell me whether two chapters have the same courier
+  checkbox."*

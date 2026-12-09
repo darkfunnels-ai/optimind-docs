@@ -697,6 +697,20 @@ Por eso un embudo que duplicas, o que te comparten desde otra cuenta, empieza
 sin clientes. Te lo cuenta [Tus embudos](/guias/tus-embudos).
 </Note>
 
+### Descargar tus clientes en Excel
+
+El botón **Descargar Excel**, arriba a la derecha, baja en un archivo `.xlsx`
+todos los clientes del embudo elegido, sin importar los filtros. Trae una hoja
+**Resumen**, una hoja **Contactos** con el teléfono, el nombre, el capítulo, las
+etiquetas y una columna por cada dato capturado, una hoja **Ventas**, una hoja
+**Notas** y una hoja **Variables**.
+
+<Note>
+**Solo lo ven el dueño y quien administra las apps de la empresa.** Quien solo
+atiende en Ventas ve a sus clientes en la pantalla, pero no puede bajar la base
+completa.
+</Note>
+
 ### Las columnas de la Tabla
 
 Fijas y en este orden: **cliente** · **estado** · **capítulo** · **piloto** ·
@@ -1028,10 +1042,14 @@ Vive en `optimind.darkfunnels.ai/envios`, menú **Envíos**. A diferencia de
 activa en tu cuenta (o no tienes acceso a ella), no es un error.
 
 <AccordionGroup>
-  <Accordion title="Las tres vistas y los estados">
-    La pantalla tiene tres vistas: **Envíos** (la cola de paquetes), **Guías del
-    courier** (guías que se sacaron a mano en el panel del transportista y hay
-    que emparejar) y **Couriers** (dar de alta transportistas y tarifas).
+  <Accordion title="Las pestañas y los estados">
+    La pantalla tiene cuatro pestañas: **Envíos** (la cola de paquetes),
+    **Seguimiento** (los pedidos de tus chats que mueve el courier conectado),
+    **Guías del courier** (las guías de tu cuenta del courier, para emparejar
+    las que se sacaron por fuera) y **Couriers** (dar de alta transportistas,
+    tarifas y cobertura). Conectar el courier, el seguimiento y los avisos
+    automáticos al cliente los cuenta
+    [Envíos y seguimiento del courier](/guias/envios-y-seguimiento).
 
     Las columnas son **envío** · **courier** · **destino** · **receptor** ·
     **estado**, más el botón **Abrir**. Los siete estados posibles son **Por
@@ -1095,9 +1113,12 @@ activa en tu cuenta (o no tienes acceso a ella), no es un error.
   </Accordion>
 
   <Accordion title="Couriers y guías: qué es automático y qué no">
-    **El transportista con integración es Shalom**: es con el que se puede sacar
-    la guía desde la plataforma. Cualquier otro courier se puede dar de alta
-    con su nombre y su tarifa, pero **la guía se anota a mano**. La opción
+    **Sacar la guía desde la plataforma solo se puede con un courier que tenga
+    esa integración** (hoy, por ejemplo, Shalom). Cualquier otro courier se
+    puede dar de alta con su nombre y su tarifa, pero **la guía se anota a
+    mano**. Pedir la guía es distinto del **seguimiento automático** (leer en
+    qué va cada paquete), que lo cuenta
+    [Envíos y seguimiento del courier](/guias/envios-y-seguimiento). La opción
     **Entrega propia** es para cuando lo llevas tú (moto, mostrador).
 
     Pedir la guía desde la plataforma **nace apagado** y lo enciendes tú,
@@ -1153,7 +1174,7 @@ activa en tu cuenta (o no tienes acceso a ella), no es un error.
     número y no tener botón de rastreo.
 
     Y la vista **Guías del courier** es la red de seguridad para cuando alguien
-    sacó la guía por fuera: llega un espejo de tu cuenta de Shalom, cada fila
+    sacó la guía por fuera: llega una copia de tu cuenta del courier conectado, cada fila
     con una propuesta de a qué envío pertenece, **que tienes que confirmar a
     mano**. Vincular mal despacha el pedido de otra persona con esa guía.
   </Accordion>
@@ -1187,13 +1208,14 @@ activa en tu cuenta (o no tienes acceso a ella), no es un error.
 
 Dicho una vez y claro, para que no lo busques:
 
-- **No hay exportación a Excel ni a CSV** en Órdenes, Clientes, Envíos ni
-  Resultados. Las pantallas que sí descargan un CSV son el
-  [Catálogo](/guias/catalogo) y la [Red de referidos](/guias/red-de-referidos).
-  Si lo que necesitas es sacar los contactos de un embudo, con sus datos, sus
-  ventas y sus notas, hay una copia en Excel: se baja desde **Eliminar
-  embudo…** → **Descargar copia ahora**, sin borrar nada (te lo cuenta
-  [Tus embudos](/guias/tus-embudos)).
+- **No hay exportación a Excel ni a CSV** en Órdenes, Envíos ni Resultados.
+  Las pantallas que sí descargan un CSV son el [Catálogo](/guias/catalogo) y
+  la [Red de referidos](/guias/red-de-referidos). Los contactos de un embudo,
+  con sus datos, sus ventas y sus notas, sí se bajan en Excel: con **Descargar
+  Excel** en Clientes, solo el dueño y quien administra las apps (más arriba,
+  en «Descargar tus clientes en Excel»). Es el mismo archivo que la copia de
+  **Eliminar embudo…** → **Descargar copia ahora**, que tampoco borra nada (te
+  lo cuenta [Tus embudos](/guias/tus-embudos)).
 - **Órdenes, Clientes y Envíos no filtran por fechas.** Órdenes filtra por
   estado y por texto; Clientes por capítulo, piloto, etiqueta, texto, «Con
   compra» y país; Envíos por estado y por texto. Para «cuánto vendí en agosto»,

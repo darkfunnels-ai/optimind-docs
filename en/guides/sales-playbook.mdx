@@ -10,7 +10,7 @@ keywords:
   - "WhatsApp sales automation script"
 ---
 
-{/* es-source: guias/manual.mdx @ e5e899e */}
+{/* es-source: guias/manual.mdx @ fe7fc25 */}
 
 The playbook is your agent's script. It is not internal documentation: it is
 what your agent obeys, word for word, every time a customer writes. The screen
@@ -249,6 +249,8 @@ for creating new things:
   a sales funnel with one chapter, when the template can be loaded.
   [Its section](#a-playbook-born-from-the-ecommerce-template), near the end,
   covers it.
+- **＋ Nuevo grupo** (*New group*) — sorts the chapters into groups.
+  [Chapter groups](#chapter-groups), below, covers it.
 
 <Tip>
 **«＋ Insertar patrón» saves you writing the script from scratch.** It brings
@@ -386,6 +388,72 @@ Collapsing does not touch the text: what is written is still there, it just
 stops being visible. And any jump (a chapter from the index, the Doctor's «Ir
 al sitio», the first use of a resource, the chapter the test chat walks
 through) expands the chapter before taking you there.
+
+### Chapter groups
+
+When the playbook grows (a city, a branch, a stage of the sale, a
+campaign…) you can sort the chapters into **groups** with any name you like. A
+group only organizes the playbook: **the agent never reads it** and each
+chapter reaches it exactly as before.
+
+- **Create a group:** **«＋ Nuevo grupo»** (*New group*) asks for the name and
+  creates the group at the end with one empty chapter, with the next number.
+  The first time it also asks for a name for the chapters you already have (it
+  suggests «General»).
+- **New chapter:** with groups, the button reads **«＋ Nuevo capítulo en
+  [nombre del grupo]»** (*New chapter in [group name]*) and creates it in the group of the
+  chapter you are in. To create it in another one, open the **⋯** menu on that
+  group's label → **«Nuevo capítulo aquí»** (*New chapter here*).
+- **Move to another group:** in the index, the chapter row's **⋯** menu (or
+  the execution chip next to its name) → **«Mover a otro grupo ▸»** (*Move to another
+  group*) and pick the group, or **«＋ Nuevo grupo…»** (*New group*) to create
+  one at the end with that chapter.
+- **Shared section:** **«＋ Sección compartida»** is born in the group of the
+  chapter you are in and applies to all of its chapters. If you change its
+  scope and it touches chapters of another group, it moves up to **«Todos los
+  grupos»** (*All groups*).
+- **Rename:** hover the group's label (or reach it with the keyboard) and open
+  its **⋯ → «Renombrar»** (*Rename*) menu. The chapters and their numbers do
+  not change.
+- **Collapse:** a click on the label collapses the group **in the index
+  only**; collapsed, it tells you how many warnings it has. Your browser
+  remembers it for each funnel.
+
+In the index, each group shows its chapters, their numbers («1–7») and its §
+sections. In the document, a label with the group's name appears before its
+first chapter. As with everything in the editor, nothing is written until you
+press **«Guardar cambios»** (*Save changes*), and one save is one version in
+the History.
+
+Your assistant connected through MCP can move them too: moving one means
+changing its group.
+
+**optiMind sets the numbers.** With groups, the numbering follows the order of
+the groups. If one moves to another group, or a new one is created in a group
+that is not the last one, optiMind renumbers on save:
+
+- **Each client stays where they were**, even if the number changes. The same
+  goes for scheduled touches and the history.
+- **Advances and mentions are rewritten on their own:** a line that sent to 3
+  sends to the new number of that same destination.
+- **When you delete one** you can choose where its clients move to; if you
+  don't, they move to chapter 1. In the history, the one that no longer exists
+  shows as «capítulo borrado» (*deleted chapter*).
+- **The History translates it:** when you restore an older version, its
+  numbers become today's.
+
+While you edit, the index, the headers, the mentions and the § scopes
+**already show the numbers they will have after saving**, so what you see is
+what you will get. And if the save changes any number, before anything is
+written **«Antes de guardar»** (*Before saving*) opens: which chapters change
+number (for example «3→2»), how many clients and scheduled touches move with
+their chapter, and which chapter the clients of the deleted ones move to.
+**«Guardar»** (*Save*) applies it; **«Cancelar»** (*Cancel*) writes nothing.
+If someone saved the playbook while you were editing, nothing is written and
+it asks you to reload.
+
+Without groups, optiMind only renumbers when you delete a chapter: it closes
+the gap with these same rules (see «Deleting a chapter»).
 
 ## The shared sections §
 
@@ -1157,6 +1225,11 @@ What it checks, grouped:
 as pending changes in the editor until you click **«Guardar cambios»**.
 </Note>
 
+At the foot of the Doctor, **«Copiar reglas»** (*Copy rules*) copies how your
+agent runs the playbook. If you ask ChatGPT or Claude for the playbook, paste
+those rules in first: that way it writes it in chapters, PASOS and the shared
+section, the way your agent runs it.
+
 ### Data written by hand
 
 In its own section, the Doctor shows you **your business's numbers, accounts,
@@ -1346,7 +1419,10 @@ they are worth reading:
    be left broken*).
 3. **How many § sections will be left without scope** and will go with it, if
    there are any.
-4. **How many customers are sitting in that chapter today.** Sometimes it is
+4. **How many customers are sitting in that chapter today.** If there are
+   any, it asks **«¿A qué capítulo pasan los N clientes?»** (*Which chapter do
+   the N customers move to?*) and you pick the destination (it suggests the
+   first one; the numbers are the ones left after the deletion). Sometimes it is
    counting them (*«Comprobando cuántos clientes están hoy en este capítulo…»*
    — *Checking how many customers are in this chapter today…*) and sometimes it
    cannot know, and then it asks you to check yourself: *«Si hay chats hoy en
@@ -1354,20 +1430,23 @@ they are worth reading:
    chapter today, reassign them from Clientes →*).
 
 <Warning>
-**That fourth warning is the real damage.** Customers left inside the deleted
-chapter start being served with **the first chapter** until you reassign them:
-your agent may greet them again as if they had just arrived, even if they had
-already bought. The notice brings a link to **Clientes** (*Customers*) — it
+**That fourth warning is the real damage.** On save, the customers who were in
+the deleted chapter move to the chapter you picked; if you picked none, to
+**the first chapter**, and your agent may greet them again as if they had just
+arrived, even if they had already bought. Undoing the deletion also discards
+the chosen destination. The notice brings a link to **Clientes** (*Customers*) — it
 opens in another tab, so you do not lose what you are editing — to reassign
 them beforehand.
 </Warning>
 
 <Note>
-**Chapters are not renumbered, and that is on purpose.** After deleting number
-2 you are left with 1, 3, 4. The number **is the chapter's identity**: it is
-used by the mentions, the jumps and the chapter each customer is sitting in.
-Renumbering would leave those customers pointing at the wrong chapter. The
-Doctor warns you about the gap, but it does not "fix" it by itself.
+**On save, optiMind closes the gap.** After deleting number 2, number 3 becomes
+2 and number 4 becomes 3. The number **is the chapter's identity**, so optiMind
+changes it everywhere at once: each customer stays in the same chapter with its
+new number, and so do their scheduled touches and their history, and the
+mentions and advances are rewritten on their own. If the playbook already had
+gaps from before, they are closed too. A save that deletes nothing changes no
+number.
 
 What is worth reviewing when you delete: who was naming that chapter. A mention
 of a chapter that no longer exists is rejected, and that is where the

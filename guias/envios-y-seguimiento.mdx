@@ -1,0 +1,364 @@
+---
+title: "Envíos y seguimiento del courier"
+description: "Conecta tu courier, entiende las pestañas Seguimiento y Guías del courier, y haz que tu agente avise solo al cliente cuando su pedido sale a reparto o llega a la agencia."
+keywords:
+  - "conectar courier"
+  - "probar conexión"
+  - "seguimiento de envíos"
+  - "guías del courier"
+  - "subir guías"
+  - "pedido llegó a la agencia"
+  - "salió a reparto"
+  - "cobranza contra entrega"
+  - "tipo_entrega"
+  - "estado_envio"
+---
+
+Cuando tu tienda vende contra entrega o envía a agencia, el trabajo no termina
+con la venta: hay que avisarle al cliente que su pedido salió, que ya está en
+la agencia y que tiene que recogerlo y pagarlo. optiMind puede leer esas
+novedades de tu cuenta del courier y hacer que tu agente le escriba al cliente
+en el momento justo, sin que nadie de tu equipo esté pendiente.
+
+Esta guía cuenta las tres piezas, en el orden en que se arman:
+
+1. **Conectar el courier** en **Envíos** → **Couriers**.
+2. **Ver lo que llega** en las pestañas **Seguimiento** y **Guías del courier**.
+3. **Decirle al manual qué hacer** con las casillas de los capítulos de la
+   tienda.
+
+<Note>
+**Dónde está.** En el panel
+[optimind.darkfunnels.ai](https://optimind.darkfunnels.ai), menú **Envíos**.
+Envíos no viene encendida en todas las cuentas: si no ves la entrada, quien
+administra tu empresa la enciende en **Administración** → **Apps**. Las
+casillas de los capítulos están en el [manual](/guias/manual), en los capítulos
+de la tienda (los que se numeran desde el 101).
+</Note>
+
+## Las cuatro pestañas de Envíos
+
+| Pestaña | Qué muestra | De dónde sale |
+| --- | --- | --- |
+| **Envíos** | La cola de paquetes de optiMind: por despachar, pidiendo guía, en camino, entregados | Los pedidos que cerró tu agente (lo cuenta [Pedidos y métricas](/guias/pedidos-y-metricas#envios-solo-si-tu-empresa-lo-tiene-activado)) |
+| **Seguimiento** | Los pedidos de tus chats que el courier conectado está moviendo, con su estado | Tu cuenta del courier, cruzada con tus chats |
+| **Guías del courier** | Todas las guías que existen en tu cuenta del courier, para emparejarlas con un envío de optiMind | Una copia del listado de tu cuenta del courier |
+| **Couriers** | Los transportistas que usas, su conexión, sus tarifas y la **Cobertura** | Lo que declaras tú |
+
+## Conectar un courier
+
+En **Couriers**, pulsa **Declarar courier** (o **Declarar el primero** si aún
+no tienes ninguno). Se abre la ventana **Declarar un courier**. Lo que pide
+depende del courier:
+
+| Courier | Qué te pide |
+| --- | --- |
+| **Un courier con seguimiento automático por token** (hoy, por ejemplo, Aliclik, código `aliclik`) | Solo el **Token de la API** de tu cuenta del courier |
+| **Un courier con seguimiento automático por cuenta** (hoy, por ejemplo, Shalom, código `shalom`) | El **Correo de la cuenta** y la **Contraseña** con los que entras a su web |
+| **Cualquier otro courier** | Un **Código** en minúsculas (por ejemplo `olva`) y, si quieres, sus datos de cuenta. No tiene seguimiento automático |
+| **Entrega propia** (moto, mostrador) | Solo el **Código** |
+
+Al crear uno nuevo, la ventana te muestra la lista de couriers con seguimiento
+automático: *«Seguimiento automático disponible: … Basta guardar la credencial
+de la cuenta.»* Pulsar el nombre rellena el código por ti.
+
+Para todos verás además la casilla **Habilitado (los envíos podrán usar este
+courier)** y el bloque **Cuándo despacha** (**Hora de corte**, **Días que
+despacha**, **Feriados sin despacho**). Termina con **Guardar courier**.
+
+<Warning>
+**Marca las casillas del manual ANTES de guardar la credencial.** La propia
+ventana lo avisa: los paquetes que ya estén esperando en la agencia cuando
+conectas solo mueven al cliente si la casilla del capítulo ya existe. Arma
+primero los capítulos (más abajo, en
+[Las casillas de un capítulo de la tienda](#las-casillas-de-un-capitulo-de-la-tienda))
+y conecta después.
+</Warning>
+
+<Warning>
+**Con dos o más couriers habilitados, los envíos de la pestaña Envíos dejan de
+nacer solos**: el sistema no elige courier por ti. Esto afecta a la cola de
+Envíos, no al seguimiento. Lo cuenta
+[Pedidos y métricas](/guias/pedidos-y-metricas#envios-solo-si-tu-empresa-lo-tiene-activado).
+</Warning>
+
+### «Probar conexión»: qué significa cada respuesta
+
+Con la credencial guardada y **Habilitado** marcado, pulsa **Probar
+conexión**. optiMind le pregunta al courier por tus envíos de los últimos 21
+días y te responde con una de estas frases:
+
+| Lo que dice la pantalla | Qué significa | Qué hacer |
+| --- | --- | --- |
+| *«Conexión correcta con … En los últimos 21 días ve N pedidos contra entrega a domicilio y M de recojo en agencia.»* | Funciona. Los números son lo que el courier ve en tu cuenta | Nada: el seguimiento ya corre solo |
+| *«Guarda primero la credencial (token o contraseña) con «Habilitado» marcado y vuelve a probar.»* | Falta guardar la credencial o marcar **Habilitado** | Guarda y vuelve a probar |
+| *«El courier rechazó la credencial: revisa el token, o el correo y la contraseña, y vuelve a guardarlos.»* | El token, o el correo y la contraseña, están mal o vencieron | Cópialos de nuevo desde tu cuenta del courier y guarda |
+| *«El courier bloqueó la conexión antes de revisar el token (no es el token): falta que el courier habilite la integración para tu cuenta. Pídeselo y vuelve a probar.»* | El courier tiene un filtro que no deja entrar a ningún sistema externo, con o sin token. No es tu credencial ni optiMind | Escríbele a tu courier y pídele que **habilite la integración por API** para tu cuenta. Cuando te confirme, vuelve a probar. Mientras tanto, usa [Subir guías](#subir-guias-cuando-no-hay-seguimiento-automatico) |
+| *«El courier pidió esperar un momento: vuelve a probar en unos minutos.»* | Demasiadas consultas seguidas | Espera unos minutos |
+| *«Este courier no tiene seguimiento automático.»* | Es un courier sin conector | Usa [Subir guías](#subir-guias-cuando-no-hay-seguimiento-automatico) |
+| *«No se pudo consultar al courier ahora; vuelve a intentarlo en un rato.»* | Un fallo pasajero del courier | Prueba más tarde |
+
+<Note>
+**Cuando el courier bloquea la conexión, optiMind deja de insistir 24 horas** y
+luego vuelve a intentar solo. No tienes que borrar ni volver a guardar nada:
+cuando el courier habilite la integración, basta con **Probar conexión**.
+</Note>
+
+### Cada cuánto se actualiza
+
+Con la conexión correcta, optiMind revisa tu cuenta del courier **de día (de
+8:00 a 20:00, hora de Lima), cada 3 horas más o menos**, y mira los envíos de
+los **últimos 21 días**.
+
+Algunos couriers además pueden **avisar al instante**. Si el tuyo lo permite,
+en su ventana aparece el bloque **Aviso al instante (webhook)**:
+
+1. Pulsa **Crear la URL del aviso** y luego **Copiar**.
+2. Pégala en tu cuenta del courier, donde pida un webhook de notificaciones.
+
+La URL se muestra una sola vez: *«Cópiala ahora: por seguridad no se vuelve a
+mostrar. Si la pierdes, crea otra.»* Crear otra deja sin efecto la anterior.
+Debajo verás cuándo llegó el último aviso y cuántos van. Lo que dice el aviso
+no se cree a ciegas: optiMind siempre confirma el estado con el courier antes
+de mover a nadie.
+
+## Cómo un envío encuentra a su cliente
+
+El courier no sabe quién es tu cliente en WhatsApp. optiMind lo deduce con lo
+que el courier informe del envío, en este orden:
+
+1. **El número de pedido de tu tienda**, si el courier lo trae en la nota del
+   envío.
+2. **El celular del destinatario**, si coincide con un solo chat.
+3. **El documento del destinatario** (DNI u otro), solo cuando el courier no da
+   celular. Algunos couriers solo informan el documento: entonces el cliente
+   tiene que tener su documento guardado en su ficha.
+
+Si un dato contradice a otro (el número de pedido apunta a un chat y el celular
+a otro), optiMind no adivina y no asocia ese envío. Los chats de prueba nunca
+se asocian.
+
+<Warning>
+**Un envío que no encuentra a su cliente no se ve en Seguimiento** ni mueve a
+nadie de capítulo. Sí aparece en **Guías del courier**, que copia la cuenta
+entera. Las causas más comunes: el cliente compró con otro celular, el courier
+no trae número de pedido ni celular y el cliente no tiene documento guardado, o
+el mismo celular está en dos chats. Hoy no hay una lista de «envíos sin
+cliente»: si un cliente no aparece en Seguimiento, búscalo en Guías del
+courier.
+</Warning>
+
+## La pestaña Seguimiento
+
+Arriba dice *«Pedidos en seguimiento — se actualiza solo cuando el courier avisa
+o cada 30 s»*, con el botón **Actualizar** y un buscador por pedido, cliente,
+celular o estado. Cada fila trae:
+
+- **estado**, con la etiqueta de optiMind: **Registrado**, **En camino**,
+  **Salió a reparto**, **En agencia** (un envío a domicilio que quedó en la
+  agencia), **Por recoger** (envío para recoger en agencia), **Llegó**,
+  **Entregado**, **Devuelto** o **Sin estado**;
+- **cliente** y su celular;
+- **pedido** y el courier;
+- **según el courier**: la etiqueta tal cual la usa el courier, y la forma de
+  entrega (**A domicilio**, **Recojo en agencia** o **Modalidad no
+  informada**);
+- **actualizado**: cuándo cambió por última vez.
+
+Si está vacía: *«Todavía no hay pedidos en seguimiento. Aparecen cuando un
+courier con seguimiento automático (pestaña Couriers) encuentra un pedido de
+tus chats.»*
+
+## La pestaña Guías del courier
+
+Es la red de seguridad: una copia de **todas** las guías de tu cuenta del
+courier, tengan o no un chat detrás. Sirve para emparejar con un envío de
+optiMind una guía que alguien sacó por fuera, en la web del courier. Funciona
+con cualquier courier conectado que permita listar sus guías.
+
+- La copia se renueva sola cada pocas horas, de día. La primera vez trae hasta
+  un año atrás.
+- Por defecto ves solo las **pendientes**; **Ver también las resueltas** muestra
+  las demás.
+- Al abrir una guía, el bloque **Conciliación** te propone el envío de optiMind
+  que más se le parece (**Coincide** o **Se parece**), por documento, agencia de
+  destino, nombre y fechas. Solo compara con envíos de optiMind del mismo
+  courier que siguen por despachar y sin guía.
+- **Nunca se vincula sola.** Tú decides: **Es esta** vincula la guía y deja el
+  envío **despachado**; **Descartar** la saca de la lista (**Devolver** la
+  recupera).
+
+<Warning>
+**Vincular mal despacha el pedido de otra persona con esa guía.** Antes de
+pulsar **Es esta**, mira el documento y el nombre.
+</Warning>
+
+## Los datos que optiMind escribe en el cliente
+
+El seguimiento deja datos en la ficha del cliente (la que ves en
+[«Datos capturados»](/guias/conversaciones#datos-capturados-lo-que-el-agente-sabe-de-ese-cliente)).
+Tu agente los recibe en cada mensaje, así que el manual puede usarlos.
+
+| Dato | Lo escribe | Valores |
+| --- | --- | --- |
+| `tipo_entrega` | El seguimiento automático, antes de mover al cliente | `domicilio` o `agencia` |
+| `estado_envio` | El seguimiento automático, cada vez que el estado avanza | `registered` (registrado), `in_transit` (en camino), `out_for_delivery` (salió a reparto), `arrived` (llegó), `delivered` (entregado), `returned` (devuelto) |
+| `guia` | **Subir guías** | El número de guía |
+| `courier` | **Subir guías** | El nombre del courier |
+
+El estado **solo avanza**: si el courier informa algo más viejo que lo que ya
+se sabe, no se retrocede.
+
+Cómo usarlos en el capítulo, en palabras normales:
+
+```
+PASO 1: Si [tipo_entrega] es "agencia", avísale que su pedido ya está en la agencia, que lo recoja con su DNI y que pague el saldo al recogerlo. Si es "domicilio", avísale que el pedido le llega hoy y que tenga listo el pago.
+```
+
+```
+PASO 1: Envíale su número de guía [guia] del courier [courier] y dile cómo rastrearlo.
+```
+
+<Note>
+`tipo_entrega` se escribe **antes** de mover al cliente, así que el primer
+mensaje del capítulo ya sabe si es agencia o domicilio. Un courier que solo
+entrega en agencia deja siempre `agencia`.
+</Note>
+
+## Las casillas de un capítulo de la tienda
+
+Los capítulos de la tienda (del 101 en adelante) atienden a quien ya compró. En
+**Clientes** → **Capítulos** los ves eligiendo la pestaña con el nombre de tu
+tienda (o **Tienda**) en vez de **Manual**. En el editor del manual, cada
+capítulo de la tienda tiene, en su ventana **Ejecución** (la misma de **Se
+ejecuta una sola vez**), estas casillas:
+
+| Casilla | Qué hace | Cuándo usarla |
+| --- | --- | --- |
+| **Al entrar, escribe al cliente** | Cuando un cliente entra al capítulo, el agente le escribe solo (en un minuto) para ejecutar su primer PASO. Si el chat estaba en manual, el agente lo retoma. Hay un minuto para deshacerlo | Cuando el cliente tiene que enterarse **sin haber escrito**: «tu pedido llegó», «aquí está tu guía» |
+| **Y recuérdale cada día mientras siga aquí** | Tras el primer mensaje, el agente le vuelve a escribir cada 24 horas mientras el cliente siga en ese capítulo (hasta 45 veces). Se corta al moverlo de capítulo o cancelando el recordatorio pendiente en las **Acciones** del chat | Cuando hay algo **pendiente que el cliente tiene que hacer**: recoger y pagar en la agencia. Solo funciona con la casilla anterior marcada |
+| **Pasar aquí cuando el courier avise que el paquete llegó** | Cuando el courier conectado informa que el paquete llegó, el cliente pasa solo a este capítulo | Envíos a **agencia**: el momento de cobrar |
+| **Pasar aquí cuando el courier avise que el pedido salió a reparto** | Cuando el courier informa que el pedido salió a reparto, el cliente pasa solo a este capítulo | Entregas a **domicilio**: un aviso de «hoy te llega» |
+
+Reglas de las dos casillas del courier:
+
+- **Un capítulo lleva una sola de las dos.** Marcar una desmarca la otra.
+- **Cada aviso, en un solo capítulo por manual.** Si dos capítulos tienen la
+  misma, solo cuenta el de número más bajo, y el [Doctor](/guias/manual#el-doctor)
+  te lo avisa.
+- **El cliente solo avanza**, y solo si está en un capítulo anterior de la
+  tienda. Cada guía mueve al cliente una vez por aviso.
+- Necesitan un courier con seguimiento automático conectado. Sin él, la casilla
+  se guarda pero no mueve a nadie.
+- En el tablero de Clientes, la columna del capítulo lo recuerda: *«Los clientes
+  pasan aquí solos cuando su paquete llega»* o *«…cuando su pedido sale a
+  reparto»*.
+
+<Warning>
+**Estas casillas hacen que tu agente escriba solo a clientes reales**, y el
+recordatorio diario, todos los días. No escribe si el cliente nunca le escribió
+a tu número, si el chat está en modo manual o si es un chat de prueba. Respeta
+tus horas de no molestar y deja un par de minutos entre un mensaje y otro de la
+misma línea. Si el pedido se devuelve, se cancelan el mensaje pendiente y los
+recordatorios.
+</Warning>
+
+### Un recorrido de ejemplo
+
+Una tienda que vende contra entrega, con envíos a agencia (provincia) y a
+domicilio (ciudad principal):
+
+| Capítulo | Casillas | Qué pasa |
+| --- | --- | --- |
+| **104 · Envío de la guía** | **Al entrar, escribe al cliente** + **Se ejecuta una sola vez** | Cuando alguien del equipo lo mueve aquí (o con **Subir guías**), el agente le manda su guía |
+| **105 · En tránsito** | Ninguna | El cliente espera; si pregunta, el agente le contesta |
+| **106 · Cobranza** | **Pasar aquí cuando el courier avise que el paquete llegó** + **Al entrar, escribe al cliente** + **Y recuérdale cada día mientras siga aquí** | El paquete llega a la agencia: el cliente pasa solo, recibe el aviso para recoger y pagar, y un recordatorio cada día hasta que lo muevas |
+| **107 · En reparto** | **Pasar aquí cuando el courier avise que el pedido salió a reparto** + **Al entrar, escribe al cliente** | El pedido sale a reparto: el cliente pasa solo y recibe **un** aviso de que hoy le llega. Sin recordatorio diario |
+
+Así, el cliente de agencia recibe insistencia hasta que recoge, y el de
+domicilio recibe un solo aviso a tiempo.
+
+## Subir guías (cuando no hay seguimiento automático)
+
+Si tu courier no tiene seguimiento automático, o todavía no habilitó la
+integración, puedes cargar las guías tú. En **Clientes** → **Capítulos**, con la
+pestaña de la tienda elegida, pulsa **Subir guías**:
+
+1. Elige el **Capítulo de las guías** (el que manda la guía, como el 104 del
+   ejemplo).
+2. Sube la lista: **Excel, CSV, PDF o fotos de las guías**, hasta 40 archivos
+   de 5 MB. En Excel y CSV se leen las columnas por su título (guía, courier,
+   destinatario, DNI o documento, celular, destino o agencia, clave de recojo);
+   los PDF y las fotos los lee la IA.
+3. optiMind cruza cada guía con su cliente por celular, documento, nombre y
+   destino, y marca cada una: **Seguro**, **Dudoso**, **Sin pareja** o **Ya
+   enviada**. Revisa las dudosas.
+4. Pulsa **Revisar el envío** y luego **Enviar guías** (mueve al cliente y el
+   agente le escribe) o **Mover sin mensaje**.
+
+Subir guías escribe `guia` y `courier` en la ficha del cliente y lo mueve al
+capítulo elegido.
+
+<Note>
+**Cómo convive con el seguimiento automático.** Las guías que subes a mano no
+se consultan al courier conectado: el seguimiento de esos couriers sale de tu
+cuenta, no de lo que subes. Puedes usar las dos cosas a la vez: Subir guías
+para mandar la guía (capítulo 104) y el seguimiento automático para los avisos
+de llegada y reparto (106 y 107).
+</Note>
+
+## Cobertura y la herramienta «Encontrar cobertura»
+
+En **Couriers** → **Cobertura** ves y ajustas a qué ciudades llega cada courier,
+si es **Contra entrega a domicilio** o **Solo agencia**, y en cuántos días. Puedes
+apagar un courier en un lugar, ponerlo primero, escribir los días mínimos y
+máximos, y usar **Atajos** para cambios grandes. Cada número de días dice de
+dónde salió (**Medido**, **Escrito por ti**, **Del courier** o **De tus
+tarifas**). Con **Probar un lugar** escribes una ciudad y ves qué se le diría al
+cliente.
+
+**Encontrar cobertura** es una herramienta del agente que usa esos datos para
+contestar «¿llegan a mi ciudad?»: qué courier llega, si es contra entrega o
+recojo en agencia con adelanto, los días y hasta 3 agencias cercanas. No dice el
+costo del envío.
+
+<Warning>
+**«Encontrar cobertura» viene apagada en todos los embudos** y hoy no tiene un
+interruptor en la pantalla: todavía no se puede encender desde el panel. La
+pantalla Cobertura sí puedes usarla y dejarla lista.
+</Warning>
+
+## Límites conocidos
+
+Dicho con franqueza:
+
+- **Un courier puede bloquear la conexión** aunque tu token esté bien, hasta que
+  habilite la integración para tu cuenta. Mientras tanto, el seguimiento de ese
+  courier no corre: usa Subir guías.
+- **El seguimiento corre de día** (8:00 a 20:00, hora de Lima) cada 3 horas más
+  o menos, salvo que tu courier mande avisos al instante.
+- **Solo mira los últimos 21 días** de envíos.
+- **Un envío sin cliente no se ve en Seguimiento** ni tiene lista propia. Solo
+  está en Guías del courier.
+- Los pedidos que el courier marca como prueba, falsos, duplicados o anulados
+  no se siguen.
+- `estado_envio` guarda el valor en inglés (`arrived`, `out_for_delivery`…). La
+  pantalla Seguimiento lo muestra en español.
+
+## Desde tu asistente (opcional)
+
+Si conectaste Claude, ChatGPT u otro asistente, puede ayudarte a armar los
+capítulos de la tienda: leer el manual, marcar las casillas
+(`write_on_enter`, `remind_daily` y `enter_on_event` con `parcel_arrived` o
+`parcel_out_for_delivery`) y revisarlo con el Doctor. **No puede** conectar un
+courier, probar la conexión ni ver la pestaña Seguimiento: eso se hace en la
+pantalla **Envíos**.
+
+Frases que funcionan:
+
+- *«En mi manual, haz que el capítulo 106 reciba a los clientes cuando el paquete
+  llega a la agencia, les escriba al entrar y les recuerde cada día.»*
+- *«Crea un capítulo de la tienda “En reparto” que reciba al cliente cuando su
+  pedido sale a reparto y le escriba una sola vez.»*
+- *«Revisa mi manual y dime si dos capítulos tienen la misma casilla del
+  courier.»*

@@ -223,6 +223,8 @@ crear cosas nuevas:
 - **＋ Cargar plantilla de Ecommerce** — solo en un embudo de venta con un
   capítulo, cuando la plantilla se puede cargar. Lo cuenta
   [su sección](#un-manual-nacido-de-la-plantilla-de-ecommerce), al final.
+- **＋ Nuevo grupo** — ordena los capítulos en grupos. Lo cuenta
+  [Grupos de capítulos](#grupos-de-capitulos), más abajo.
 
 <Tip>
 **«＋ Insertar patrón» te ahorra escribir el guion desde cero.** Trae seis
@@ -353,6 +355,67 @@ Plegar no toca el texto: lo escrito sigue ahí, solo deja de verse. Y cualquier
 salto (un capítulo del índice, «Ir al sitio» del Doctor, el primer uso de un
 recurso, el capítulo que recorre el chat de prueba) despliega el capítulo
 antes de llevarte.
+
+### Grupos de capítulos
+
+Cuando el manual crece (una ciudad, una sede, una etapa de la venta, una
+campaña…) puedes ordenar los capítulos en **grupos** con el nombre que
+quieras. Un grupo es solo orden del manual: **el agente nunca lo lee** y cada
+capítulo le llega exactamente igual que antes.
+
+- **Crear un grupo:** **«＋ Nuevo grupo»** pide el nombre y crea el grupo al
+  final con un capítulo vacío, con el número siguiente. La primera vez también
+  te pide un nombre para los capítulos que ya tienes (propone «General»).
+- **Capítulo nuevo:** con grupos, el botón dice **«＋ Nuevo capítulo en
+  [nombre del grupo]»** y lo crea en el grupo del capítulo en que estás. Para crearlo en
+  otro, abre el menú **⋯** del rótulo de ese grupo → **«Nuevo capítulo aquí»**.
+- **Mover a otro grupo:** en el índice, el menú **⋯** de la fila del capítulo
+  (o el chip de ejecución, junto a su nombre) → **«Mover a otro grupo ▸»** y
+  eliges el grupo, o **«＋ Nuevo grupo…»** para que nazca al final con ese capítulo.
+- **Sección compartida:** **«＋ Sección compartida»** nace en el grupo del
+  capítulo en que estás y aplica a todos sus capítulos. Si le cambias el
+  alcance y toca capítulos de otro grupo, sube arriba, a **«Todos los
+  grupos»**.
+- **Renombrar:** pasa el ratón por el rótulo del grupo (o llega con el
+  teclado) y abre su menú **⋯ → «Renombrar»**. Los capítulos y sus números no
+  cambian.
+- **Plegar:** un clic en el rótulo pliega el grupo **solo en el índice**;
+  plegado, te dice cuántos avisos tiene. Se recuerda en tu navegador para cada
+  embudo.
+
+En el índice, cada grupo muestra sus capítulos, sus números («1–7») y sus
+secciones §. En el documento, un rótulo con el nombre del grupo aparece antes
+de su primer capítulo. Como todo en el editor, nada se escribe hasta que pulsas
+**«Guardar cambios»**, y un guardado es una sola versión del Historial.
+
+Tu asistente conectado por MCP también puede moverlos: mover uno es cambiarle
+el grupo.
+
+**Los números los pone optiMind.** Con grupos, la numeración sigue el orden de
+los grupos. Si uno pasa a otro grupo, o nace uno nuevo en un grupo que no es el
+último, optiMind vuelve a numerar al guardar:
+
+- **Cada cliente se queda donde estaba**, aunque cambie el número. Lo mismo los
+  toques programados y el historial.
+- **Los avances y las menciones se reescriben solos:** una línea que mandaba
+  al 3 manda al número nuevo de ese mismo destino.
+- **Al borrar uno** puedes elegir a dónde pasan sus clientes; si no eliges,
+  pasan al capítulo 1. En el historial, el que ya no existe se ve como
+  «capítulo borrado».
+- **El Historial lo traduce:** al restaurar una versión de antes, sus números
+  pasan a los de hoy.
+
+Mientras editas, el índice, los encabezados, las menciones y los alcances §
+**ya muestran los números que tendrán al guardar**, así que lo que ves es lo
+que quedará. Y si el guardado cambia algún número, antes de escribir nada se
+abre **«Antes de guardar»**: qué capítulos cambian de número (por ejemplo
+«3→2»), cuántos clientes y toques programados se mueven con su capítulo y a
+qué capítulo pasan los clientes de los que borras. **«Guardar»** lo aplica;
+**«Cancelar»** no escribe nada. Si alguien guardó el manual mientras editabas,
+no se escribe nada y te pide recargar.
+
+Sin grupos, optiMind solo vuelve a numerar cuando borras un capítulo: cierra
+el salto con estas mismas reglas (ver «Borrar un capítulo»).
 
 ## Las secciones compartidas §
 
@@ -1064,6 +1127,10 @@ Lo que revisa, agrupado:
 cambios pendientes en el editor hasta que pulses **«Guardar cambios»**.
 </Note>
 
+Al pie del Doctor, **«Copiar reglas»** copia cómo ejecuta tu agente el manual.
+Si le pides el manual a ChatGPT o a Claude, pégale primero esas reglas: así lo
+escribe en capítulos, PASOS y sección compartida, como tu agente lo ejecuta.
+
 ### Datos escritos a mano
 
 En su propia sección, el Doctor te muestra **números, cuentas, redes y enlaces
@@ -1238,25 +1305,30 @@ te avisa de hasta cuatro cosas, y vale la pena leerlas:
 2. **Cuántas menciones a ese capítulo quedarán rotas** — o, si no hay ninguna,
    *«Ninguna mención de capítulo quedará rota»*.
 3. **Cuántas secciones § se quedarán sin alcance** y se irán con él, si las hay.
-4. **Cuántos clientes están hoy parados en ese capítulo.** A veces está
-   contándolos (*«Comprobando cuántos clientes están hoy en este capítulo…»*) y
-   a veces no puede saberlo, y entonces te pide que lo compruebes tú: *«Si hay
-   chats hoy en este capítulo, reasígnalos desde Clientes →»*.
+4. **Cuántos clientes están hoy parados en ese capítulo.** Si hay alguno, te
+   pregunta **«¿A qué capítulo pasan los N clientes?»** y eliges el destino
+   (propone el primero; los números son los que quedarán tras el borrado). A
+   veces está contándolos (*«Comprobando cuántos clientes están hoy en este
+   capítulo…»*) y a veces no puede saberlo, y entonces te pide que lo
+   compruebes tú: *«Si hay chats hoy en este capítulo, reasígnalos desde
+   Clientes →»*.
 
 <Warning>
-**Ese cuarto aviso es el daño real.** Los clientes que se queden dentro del
-capítulo borrado pasan a ser atendidos con **el primer capítulo** hasta que los
-reasignes: tu agente puede volver a saludarlos como si acabaran de llegar,
-aunque ya hubieran comprado. El aviso trae un enlace a **Clientes** (se abre en
+**Ese cuarto aviso es el daño real.** Al guardar, los clientes que estaban en
+el capítulo borrado pasan al capítulo que elegiste; si no elegiste ninguno,
+al **primer capítulo**, y tu agente puede volver a saludarlos como si
+acabaran de llegar, aunque ya hubieran comprado. Deshacer el borrado también
+descarta el destino elegido. El aviso trae un enlace a **Clientes** (se abre en
 otra pestaña, para no perder lo que estás editando) para reasignarlos antes.
 </Warning>
 
 <Note>
-**Los capítulos no se renumeran, y es a propósito.** Después de borrar el 2 te
-quedas con 1, 3, 4. El número **es la identidad** del capítulo: lo usan las
-menciones, los saltos y el capítulo en el que está parado cada cliente.
-Renumerar dejaría a esos clientes apuntando al capítulo equivocado. El Doctor te
-avisa del hueco, pero no lo «arregla» solo.
+**Al guardar, optiMind cierra el salto.** Después de borrar el 2, el 3 pasa a
+ser el 2 y el 4 pasa a ser el 3. El número **es la identidad** del capítulo, así
+que optiMind lo cambia en todas partes a la vez: cada cliente sigue en su mismo
+capítulo con el número nuevo, igual que sus toques programados y su historial, y
+las menciones y los avances se reescriben solos. Si el manual tenía saltos de
+antes, también se cierran. Un guardado que no borra nada no cambia ningún número.
 
 Lo que sí conviene revisar al borrar: quién nombraba a ese capítulo. Una mención
 a un capítulo que ya no existe se rechaza, y ahí se para la conversación.

@@ -282,7 +282,7 @@ los tres tipos; el séptimo depende del tipo y va entre **Inventario** y
 | 1 | **Tipo** | Qué vendes. Se elige primero y condiciona el resto. |
 | 2 | **Título y descripción** | El nombre (obligatorio) y el texto que el agente usa al vender. |
 | 3 | **Medios** | Las fotos. |
-| 4 | **Precios** | Precio, moneda y la escala por cantidad. |
+| 4 | **Precios** | Precio, moneda, la escala por cantidad y el descuento que el agente puede aplicar. |
 | 5 | **Inventario** | El interruptor de control de stock y el SKU. |
 | 6 | **Variantes** / **Modalidades** / **Entrega automática** | Según el tipo. El infoproducto no tiene variantes. |
 | 7 | **Disponibilidad** | Visible, Activo y —si tienes más de un embudo— qué embudos lo venden. |
@@ -371,6 +371,55 @@ quedaría pegada ahí cuando venciera. En el chat, la promoción sí manda.
 **En el archivo CSV, dejar en blanco la casilla de la escala no la borra**: la
 deja como estaba. Para quitarla, apaga **Precios por cantidad** en el producto
 y guarda.
+</Note>
+
+## El descuento que el agente puede aplicar
+
+Hay negocios que rebajan el precio solo a algunos clientes: al que pide rebaja,
+al que dice que está caro o al que recibió el mensaje de descuento de un
+seguimiento. Eso no es una promoción —la promoción vale para todos hasta una
+fecha—: es un descuento con condición, y se arma en dos partes.
+
+- **El manual dice cuándo.** Por ejemplo: *«Si el cliente pide rebaja o dice que
+  está caro, ofrécele S/ 10 menos»*.
+- **El catálogo dice cuánto.** En el bloque **Precios** enciende **Descuento que
+  el agente puede aplicar**, elige **Monto fijo** o **Porcentaje**, escribe el
+  valor y, si quieres, una **Etiqueta** para reconocerlo.
+
+Debajo el panel te enseña lo que cobrará el agente. Con la escala 1 → 99,
+2 → 179 y 3 → 229 y un descuento fijo de S/ 10:
+
+| Cantidad | Precio de lista | Con el descuento |
+| --- | --- | --- |
+| 1 | S/ 99 | S/ 89 |
+| 2 | S/ 179 | S/ 169 |
+| 3 | S/ 229 | S/ 219 |
+
+Cómo se comporta:
+
+- **El agente ve los dos precios** cuando busca el producto, pero solo da el
+  descuento al cliente que tu manual autoriza. Al registrar la venta marca que
+  ese cliente tiene el descuento; **el monto lo pone el catálogo**, nunca el
+  agente.
+- **Se aplica una vez por pedido de ese producto**, sobre el total de la escala
+  (o de la promoción, si está vigente). Cuatro frascos (3 + 1) llevan un solo
+  descuento de S/ 10, no dos.
+- **El pedido sale con el precio pactado**, y su línea dice *«(con
+  descuento)»*. Sin descuento configurado, el pedido sale a precio de lista y el
+  agente recibe el aviso de que no puede prometer otro precio.
+- **Si el agente registra la venta por menos de lo que suma el pedido**, el
+  pedido queda por el total del catálogo y el agente recibe el aviso para
+  corregirlo. Antes eso pasaba en silencio.
+
+<Warning>
+**Un monto fijo igual o mayor que el precio de 1 unidad no se guarda**: el
+panel te lo dice. Un descuento así regalaría el producto.
+</Warning>
+
+<Note>
+**El descuento no viaja al catálogo de WhatsApp ni a la plantilla CSV.** Allí
+se publica el precio de lista, y una plantilla subida sin descuento no lo
+borra. Para quitarlo, apaga el interruptor en el producto y guarda.
 </Note>
 
 ## Variantes: tallas y colores
@@ -664,7 +713,9 @@ por **el nombre o el código (SKU) de sus variantes**. Cosas útiles de saber:
 - El color y la talla de la variante ayudan a **afinar entre lo que ya
   encontró**, no a encontrar algo que no encajó por nombre ni por código.
 - Cuando el agente busca un producto con la cantidad que pidió el cliente, le
-  llega **el total ya calculado**, con la escala y la promoción si las hay.
+  llega **el total ya calculado**, con la escala y la promoción si las hay, y
+  también con el [descuento que puede aplicar](#el-descuento-que-el-agente-puede-aplicar)
+  si lo configuraste.
 
 Traducido a una recomendación: **el nombre del producto tiene que ser el nombre
 con el que tu cliente lo pediría.**

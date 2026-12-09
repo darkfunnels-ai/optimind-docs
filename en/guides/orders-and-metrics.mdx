@@ -10,7 +10,7 @@ keywords:
   - "attributed revenue"
   - "shipments and couriers"
 ---
-{/* es-source: guias/pedidos-y-metricas.mdx @ 82d59ed */}
+{/* es-source: guias/pedidos-y-metricas.mdx @ e972177 */}
 
 Your agent closes the sale in the chat. From there on the work is yours: get
 paid, dispatch and know whether the month is going well. This guide is the tour
@@ -777,6 +777,20 @@ That is why a funnel you duplicate, or one shared with you from another account,
 starts with no customers. [Your funnels](/en/guides/your-funnels) explains it.
 </Note>
 
+### Download your customers to Excel
+
+The **Descargar Excel** button, at the top right, downloads every customer of
+the selected funnel into one `.xlsx` file, regardless of the filters. It has a
+**Resumen** (summary) sheet, a **Contactos** sheet with the phone, name,
+chapter, tags and one column per captured data point, a **Ventas** (sales)
+sheet, a **Notas** (notes) sheet and a **Variables** sheet.
+
+<Note>
+**Only the owner and whoever manages the company's apps see it.** Someone who
+only works in Sales sees their customers on screen, but cannot download the
+whole base.
+</Note>
+
 ### The Table columns
 
 Fixed and in this order: **cliente** ("customer") · **estado** ("status") ·
@@ -1145,11 +1159,14 @@ entry in your menu, it is not active in your account (or you do not have access
 to it); it is not an error.
 
 <AccordionGroup>
-  <Accordion title="The three views and the statuses">
-    The screen has three views: **Envíos** ("Shipments" — the parcel queue),
-    **Guías del courier** ("Courier waybills" — waybills that were issued by
-    hand in the carrier's own dashboard and have to be matched up) and
-    **Couriers** (registering carriers and rates).
+  <Accordion title="The tabs and the statuses">
+    The screen has four tabs: **Envíos** ("Shipments" — the parcel queue),
+    **Seguimiento** ("Tracking" — the orders from your chats that the connected
+    courier is moving), **Guías del courier** ("Courier waybills" — the
+    waybills in your courier account, to match up the ones issued outside) and
+    **Couriers** (registering carriers, rates and coverage). Connecting the
+    courier, tracking and the automatic messages to the customer are covered in
+    [Shipping and courier tracking](/en/guides/shipping-and-tracking).
 
     The columns are **envío** ("shipment") · **courier** · **destino**
     ("destination") · **receptor** ("recipient") · **estado** ("status"), plus
@@ -1220,9 +1237,12 @@ to it); it is not an error.
   </Accordion>
 
   <Accordion title="Couriers and waybills: what is automatic and what is not">
-    **The carrier with an integration is Shalom**: it is the one with which the
-    waybill can be issued from the platform. Any other courier can be registered
-    with its name and its rate, but **the waybill is noted down by hand**. The
+    **Issuing the waybill from the platform only works with a courier that has
+    that integration** (today, for example, Shalom). Any other courier can be
+    registered with its name and its rate, but **the waybill is noted down by
+    hand**. Requesting the waybill is not the same as **automatic tracking**
+    (reading where each parcel is), which is covered in
+    [Shipping and courier tracking](/en/guides/shipping-and-tracking). The
     **Entrega propia** ("Own delivery") option is for when you take it yourself
     (motorbike, counter).
 
@@ -1290,8 +1310,8 @@ to it); it is not an error.
     have a number and not have a tracking button.
 
     And the **Guías del courier** ("Courier waybills") view is the safety net
-    for when someone issued the waybill outside: a mirror of your Shalom account
-    arrives, each row with a proposal of which shipment it belongs to, **which
+    for when someone issued the waybill outside: a copy of your connected courier
+    account arrives, each row with a proposal of which shipment it belongs to, **which
     you have to confirm by hand**. Linking it wrongly dispatches someone else's
     order with that waybill.
   </Accordion>
@@ -1325,14 +1345,15 @@ to it); it is not an error.
 
 Said once and plainly, so you do not go looking for it:
 
-- **There is no export to Excel or to CSV** in Órdenes, Clientes, Envíos or
-  Resultados. The screens that do download a CSV are the
-  [Catalog](/en/guides/catalog) and the
-  [Referral network](/en/guides/referral-network). If what you need is to take
-  out a funnel's contacts, with their data, their sales and their notes, there
-  is an Excel copy: it is downloaded from **Eliminar embudo…** ("Delete
-  funnel…") → **Descargar copia ahora** ("Download copy now"), without deleting
-  anything ([Your funnels](/en/guides/your-funnels) explains it).
+- **There is no export to Excel or to CSV** in Órdenes, Envíos or Resultados.
+  The screens that do download a CSV are the [Catalog](/en/guides/catalog) and
+  the [Referral network](/en/guides/referral-network). A funnel's contacts,
+  with their data, their sales and their notes, do download to Excel: with
+  **Descargar Excel** ("Download Excel") in Clientes, only for the owner and
+  whoever manages the company's apps (see "Download your customers to Excel"
+  above). It is the same file as the copy from **Eliminar embudo…** ("Delete
+  funnel…") → **Descargar copia ahora** ("Download copy now"), which does not
+  delete anything either ([Your funnels](/en/guides/your-funnels) explains it).
 - **Órdenes, Clientes and Envíos do not filter by dates.** Órdenes filters by
   status and by text; Clientes by chapter, autopilot, tag, text, «Con compra»
   ("With a purchase") and country; Envíos by status and by text. For "how much

@@ -10,7 +10,7 @@ keywords:
   - "bulk edit products CSV"
   - "stock tracking"
 ---
-{/* es-source: guias/catalogo.mdx @ 484d4f6 */}
+{/* es-source: guias/catalogo.mdx @ f8374f0 */}
 
 Your agent does not know what anything costs until you tell it. **The catalog is
 where you tell it**: a product, a price, its sizes, its photo. That is where it
@@ -323,7 +323,7 @@ all three types; the seventh depends on the type and sits between
 | 1 | **Tipo** (*Type*) | What you sell. It is chosen first and it conditions the rest. |
 | 2 | **Título y descripción** (*Title and description*) | The name (required) and the text the agent uses when selling. |
 | 3 | **Medios** (*Media*) | The photos. |
-| 4 | **Precios** (*Prices*) | Price, currency and the quantity scale. |
+| 4 | **Precios** (*Prices*) | Price, currency, the quantity scale and the discount the agent can apply. |
 | 5 | **Inventario** (*Inventory*) | The stock-tracking switch and the SKU. |
 | 6 | **Variantes** / **Modalidades** / **Entrega automática** | Depending on the type. The info product has no variants. |
 | 7 | **Disponibilidad** (*Availability*) | Visible, Activo and — if you have more than one funnel — which funnels sell it. |
@@ -417,6 +417,58 @@ promotion does apply.
 **In the CSV file, leaving the scale cell blank does not delete it**: it leaves
 it as it was. To remove it, turn off **Precios por cantidad** on the product and
 save.
+</Note>
+
+## The discount the agent can apply
+
+Some businesses lower the price only for some customers: the one who asks for a
+discount, the one who says it is too expensive, or the one who got the discount
+message from a follow-up. That is not a promotion —a promotion applies to
+everyone until a date—: it is a conditional discount, and it is set up in two
+parts.
+
+- **The playbook says when.** For example: *«If the customer asks for a discount
+  or says it is too expensive, offer S/ 10 off»*.
+- **The catalog says how much.** In the **Precios** (*Prices*) block turn on
+  **Descuento que el agente puede aplicar** (*Discount the agent can apply*),
+  choose **Monto fijo** (*Fixed amount*) or **Porcentaje** (*Percentage*), type
+  the value and, if you want, an **Etiqueta** (*Label*) to recognize it.
+
+Below it, the panel shows what the agent will charge. With the scale 1 → 99,
+2 → 179 and 3 → 229 and a fixed discount of S/ 10:
+
+| Quantity | List price | With the discount |
+| --- | --- | --- |
+| 1 | S/ 99 | S/ 89 |
+| 2 | S/ 179 | S/ 169 |
+| 3 | S/ 229 | S/ 219 |
+
+How it behaves:
+
+- **The agent sees both prices** when it looks up the product, but it only
+  gives the discount to the customer your playbook authorizes. When it records
+  the sale it marks that this customer has the discount; **the amount comes from
+  the catalog**, never from the agent.
+- **It applies once per order of that product**, on the total of the scale (or
+  of the promotion, if it is in force). Four bottles (3 + 1) carry a single
+  S/ 10 discount, not two.
+- **The order comes out at the agreed price**, and its line says *«(con
+  descuento)»* (*with discount*). With no discount configured, the order comes
+  out at list price and the agent is told it cannot promise another price.
+- **If the agent records the sale for less than the order adds up to**, the
+  order stays at the catalog total and the agent is told so it can correct it.
+  Before, that happened silently.
+
+<Warning>
+**A fixed amount equal to or greater than the 1-unit price is not saved**: the
+panel tells you. A discount like that would give the product away.
+</Warning>
+
+<Note>
+**The discount does not travel to the WhatsApp catalog or to the CSV
+template.** The list price is published there, and a template uploaded without
+the discount does not delete it. To remove it, turn off the switch on the
+product and save.
 </Note>
 
 ## Variants: sizes and colors
@@ -735,7 +787,8 @@ by **the name or the code (SKU) of its variants**. Useful things to know:
   found**, not to find something that did not match by name or by code.
 - When the agent looks up a product with the quantity the customer asked for,
   it receives **the total already calculated**, with the scale and the
-  promotion if there are any.
+  promotion if there are any, and also with the
+  [discount it can apply](#the-discount-the-agent-can-apply) if you set one up.
 
 Translated into a recommendation: **the product name has to be the name your
 customer would ask for it by.**
