@@ -350,11 +350,32 @@ Dicho con franqueza:
 Si conectaste Claude, ChatGPT u otro asistente, puede ayudarte a armar los
 capítulos de la tienda: leer el manual, marcar las casillas
 (`write_on_enter`, `remind_daily` y `enter_on_event` con `parcel_arrived` o
-`parcel_out_for_delivery`) y revisarlo con el Doctor. **No puede** conectar un
-courier, probar la conexión ni ver la pestaña Seguimiento: eso se hace en la
-pantalla **Envíos**.
+`parcel_out_for_delivery`) y revisarlo con el Doctor.
+
+También puede **mirar** tus envíos con la herramienta `get_shipping_status`
+(solo lectura, si tu acceso incluye Envíos):
+
+- **Tus couriers:** si están encendidos, si tienen su token guardado (solo sí o
+  no: el token nunca se muestra) y cómo salió su última consulta: bien, token
+  rechazado, el courier bloqueó la conexión o todavía sin datos.
+- **Tus guías en seguimiento:** courier, número de guía, estado, fecha del
+  último cambio, si la entrega es a domicilio o en agencia, en qué capítulo está
+  el cliente y si el aviso de llegada o de salida a reparto ya se atendió. Puede
+  buscar por cliente (nombre o celular), por estado y por fecha.
+- **Por qué un cliente se movió o no:** para una guía, te dice el motivo en una
+  frase. Por ejemplo: la guía no está cruzada con ningún cliente, ningún capítulo
+  tiene la casilla del aviso, el cliente ya estaba en un capítulo posterior o el
+  courier todavía no tiene conexión.
+
+**No puede** cambiar nada: no conecta un courier, no prueba la conexión, no
+mueve clientes ni sube guías. Eso se hace en la pantalla **Envíos** y en tu
+manual.
 
 Frases que funcionan:
+
+- *«¿Por qué Ana no pasó al capítulo de cobranza si su paquete ya llegó?»*
+- *«¿Qué envíos siguen en camino desde el lunes?»*
+- *«¿Mi courier está bien conectado?»*
 
 - *«En mi manual, haz que el capítulo 106 reciba a los clientes cuando el paquete
   llega a la agencia, les escriba al entrar y les recuerde cada día.»*

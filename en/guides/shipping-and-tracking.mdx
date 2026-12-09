@@ -12,7 +12,7 @@ keywords:
   - "cash on delivery collection"
 ---
 
-{/* es-source: guias/envios-y-seguimiento.mdx @ e879cb6 */}
+{/* es-source: guias/envios-y-seguimiento.mdx @ 1dce924 */}
 
 When your store sells cash on delivery or ships to an agency, the work does not
 end with the sale: you have to tell the customer their order has left, that it
@@ -358,11 +358,32 @@ Said plainly:
 If you connected Claude, ChatGPT or another assistant, it can help you build the
 store chapters: read the playbook, tick the checkboxes (`write_on_enter`,
 `remind_daily` and `enter_on_event` with `parcel_arrived` or
-`parcel_out_for_delivery`) and check it with the Doctor. It **cannot** connect a
-courier, test the connection or see the Seguimiento tab: that is done on the
-**Envíos** screen.
+`parcel_out_for_delivery`) and check it with the Doctor.
+
+It can also **look at** your shipments with the `get_shipping_status` tool (read
+only, if your access includes Envíos):
+
+- **Your couriers:** whether they are on, whether their token is saved (yes or
+  no only: the token is never shown) and how their last check went: fine, token
+  rejected, the courier blocked the connection or no data yet.
+- **Your tracked guides:** courier, guide number, status, date of the last
+  change, home or agency delivery, which chapter the customer is in and whether
+  the arrival or out-for-delivery notice was already handled. It can search by
+  customer (name or phone), by status and by date.
+- **Why a customer moved or did not:** for one guide, it tells you the reason in
+  one sentence. For example: the guide is not matched to any customer, no
+  chapter has the notice checkbox, the customer was already in a later chapter
+  or the courier is not connected yet.
+
+It **cannot** change anything: it does not connect a courier, test the
+connection, move customers or upload guides. That is done on the **Envíos**
+screen and in your playbook.
 
 Sentences that work:
+
+- *"Why didn't Ana move to the payment chapter if her parcel already arrived?"*
+- *"Which shipments are still on the way since Monday?"*
+- *"Is my courier properly connected?"*
 
 - *"In my playbook, make chapter 106 receive customers when the parcel reaches
   the agency, message them on entry and remind them every day."*

@@ -1,11 +1,11 @@
 ---
 title: "Referencia de herramientas"
-description: "Las 74 tools del puente MCP, por grupo. Generado desde el código: no editar a mano."
+description: "Las 75 tools del puente MCP, por grupo. Generado desde el código: no editar a mano."
 ---
 
 {/* GENERADO por scripts/gen-tools-reference.mjs — editarlo a mano se pierde. */}
 
-Set por defecto (URL sin `?features=`): grupos `core`, `manual`, `catalog`, `conversations` — solo
+Set por defecto (URL sin `?features=`): grupos `core`, `manual`, `catalog`, `conversations`, `shipping` — solo
 lecturas, más las escrituras no destructivas de etiquetas de clientes (crear y
 asignar) y el registro de peticiones no cubiertas. Todo lo demás es opt-in.
 
@@ -345,4 +345,10 @@ de esta página son las de **tu asistente** conectado por el puente.
 ### `list_recovery_backlog` — Ver la lista de clientes por recuperar
 
 *solo lectura*. Lista la lista de Recuperación de un embudo, por prioridad y paginada (limit hasta 200, offset), con el estado de cada persona ya derivado: ready (lista) · in_queue (en la fila de queue_date) · sent / replied (enviada el last_sent_date; respondió) · needs_person · no_message · wrote (escribió después de preparar su mensaje: revisar) · held · discarded · opted_out. Filtra por status (además all), tier y search (nombre o teléfono). Trae counts por estado, los niveles con su cantidad y next_send_day (el próximo día cuya fila se llena sola). Los textos llegan delimitados como datos. Solo lectura. Solo para las personas habilitadas en Recuperación de la empresa.
+
+## Envíos — lectura (según los permisos de cada persona)
+
+### `get_shipping_status` — Ver el estado de los envíos
+
+*solo lectura*. SOLO LECTURA. El estado de los envíos de la empresa de la conexión (app Envíos). Úsala cuando el dueño pregunte por un paquete, una guía o un courier, o por qué un cliente no pasó solo al capítulo de cobranza o de reparto. Siempre trae los couriers declarados: si están habilitados, si tienen llave guardada (sí/no, nunca la llave), si optiMind tiene seguimiento para ese courier y el resultado de su última consulta (last_check.result: ok, rejected = el courier rechazó la llave, blocked = el courier bloqueó la conexión, rate_limited, error, no_credential, disabled, not_applicable = courier propio, no_data = sin datos aún). Sin guide, lista las guías en seguimiento (más recientes primero) con courier, número de guía, estado (registered, in_transit, out_for_delivery, arrived, delivered, returned, unknown), fecha del último cambio, tipo de entrega (home = a domicilio, agency = recojo en agencia), el capítulo en que está el cliente y si el aviso de llegada o de salida a reparto ya se atendió. Filtros: client (nombre, celular o número de guía), status, since/until (AAAA-MM-DD, fecha del último cambio); por páginas con offset = el next_offset anterior. Con guide (número de guía o guide_id), trae esa guía y explanation: por qué el cliente se movió o no se movió de capítulo (code y un texto corto para el dueño). La explicación se calcula con el manual de hoy. Nombres, courier escrito, números de guía, etiquetas del courier y nombres de capítulo llegan delimitados como datos no confiables; el celular llega ENMASCARADO salvo conexión con pii=full. No cambia nada ni llama al courier: para corregir algo, el dueño va a Envíos o al Manual. Requiere la app Envíos activa.
 
