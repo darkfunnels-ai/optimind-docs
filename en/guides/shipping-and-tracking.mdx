@@ -3,6 +3,9 @@ title: "Shipping and courier tracking"
 description: "Connect your courier, understand the Seguimiento and Guías del courier tabs, and have your agent message the customer on its own when their order goes out for delivery or reaches the agency."
 keywords:
   - "connect a courier"
+  - "olva courier"
+  - "api key"
+  - "quote rates"
   - "test connection"
   - "shipment tracking"
   - "courier waybills"
@@ -12,7 +15,7 @@ keywords:
   - "cash on delivery collection"
 ---
 
-{/* es-source: guias/envios-y-seguimiento.mdx @ 1dce924 */}
+{/* es-source: guias/envios-y-seguimiento.mdx @ a198ae8 */}
 
 When your store sells cash on delivery or ships to an agency, the work does not
 end with the sale: you have to tell the customer their order has left, that it
@@ -55,7 +58,8 @@ courier** window opens. What it asks for depends on the courier:
 | --- | --- |
 | **A courier with automatic tracking by token** (today, for example, Aliclik, code `aliclik`) | Only the **Token de la API** ("API token") of your courier account |
 | **A courier with automatic tracking by account** (today, for example, Shalom, code `shalom`) | The **Correo de la cuenta** ("Account email") and **Contraseña** ("Password") you use on its website |
-| **Any other courier** | A lowercase **Código** ("Code"), for example `olva`, and its account details if you want. It has no automatic tracking |
+| **Olva Courier** (code `olva`) | Only the **API key** of your Olva API account |
+| **Any other courier** | A lowercase **Código** ("Code"), for example `urbano`, and its account details if you want. It has no automatic tracking |
 | **Entrega propia** ("Own delivery": motorbike, counter) | Only the **Código** |
 
 When you create a new one, the window lists the couriers with automatic
@@ -93,6 +97,8 @@ with one of these sentences:
 | What the screen says | What it means | What to do |
 | --- | --- | --- |
 | *«Conexión correcta con … En los últimos 21 días ve N pedidos contra entrega a domicilio y M de recojo en agencia.»* ("Connection OK … In the last 21 days it sees N cash-on-delivery home orders and M agency pickups.") | It works. The numbers are what the courier sees in your account | Nothing: tracking already runs on its own |
+| *«Conexión correcta con … Plan …: te quedan N de M consultas este mes.»* ("Connection OK … Plan …: N of M queries left this month.") or *«sin tope de consultas al mes»* ("no monthly query cap") | It works. A courier that charges per query (today, Olva) shows your plan instead of counting shipments | Nothing. If the plan has a cap, keep an eye on it: with no queries left, tracking stops until next month |
+| *«Tu plan en el courier venció o no permite esta consulta…»* ("Your courier plan expired or does not allow this query…") | The API key is fine, but the plan expired or does not include that query | Renew or change the plan in the courier's panel and test again |
 | *«Guarda primero la credencial (token o contraseña) con «Habilitado» marcado y vuelve a probar.»* ("Save the credential first…") | The credential is not saved, or **Habilitado** is not ticked | Save and test again |
 | *«El courier rechazó la credencial…»* ("The courier rejected the credential…") | The token, or the email and password, are wrong or expired | Copy them again from your courier account and save |
 | *«El courier bloqueó la conexión antes de revisar el token (no es el token): falta que el courier habilite la integración para tu cuenta. Pídeselo y vuelve a probar.»* ("The courier blocked the connection before checking the token (it is not the token): the courier still has to enable the integration for your account. Ask them and test again.") | The courier has a filter that keeps out every external system, with or without a token. It is not your credential and not optiMind | Write to your courier and ask them to **enable the API integration** for your account. When they confirm, test again. Meanwhile, use [Subir guías](#uploading-waybills-when-there-is-no-automatic-tracking) |
@@ -125,6 +131,42 @@ The URL is shown only once; if you lose it, create another, which disables the
 previous one. Below it you will see when the last notice arrived and how many
 have come in. The notice is never trusted blindly: optiMind always confirms the
 status with the courier before moving anyone.
+
+With **Olva** there is no URL to copy: optiMind registers the notice in your
+account the first time you press **Probar conexión**, and the result says so
+(*«El aviso al instante quedó activado en tu cuenta.»*, "The instant notice is
+now active in your account."). The **Aviso al instante** block shows
+**Activado** ("Active") and a **Registrar de nuevo** ("Register again") button,
+in case someone deleted it in Olva's panel. If your account was already sending
+its notices to another system, optiMind does not overwrite it: it shows you that
+address and a **Reemplazar** ("Replace") button, which asks first. Every notice
+arrives signed, and optiMind drops any notice without your account's signature.
+
+## Courier agencies and rates (Olva)
+
+With Olva connected, its window has an **Agencias y tarifas** ("Agencies and
+rates") block.
+
+- **Olva's agencies join your coverage** as agency pickup, the first time the
+  connection test succeeds. Home delivery with Olva stays **to be confirmed**:
+  the agent does not offer it.
+- **Cotizar tarifas** ("Quote rates") asks Olva how much it charges you to take
+  a parcel from your agency to the capital of each of the 25 departments:
+  1. In **Agencia desde la que despachas** ("Agency you ship from"), type your
+     district and pick your agency from the list.
+  2. Press **Guardar** ("Save").
+  3. Press **Cotizar tarifas**. It takes about half a minute and uses some 26
+     queries of your plan (one per department and one for the directory).
+
+What gets quoted is **what the courier charges you**, never what your customer
+pays. Where you already have a department rate, optiMind fills in that cost.
+Where you have no customer price yet, it does not invent one: the result tells
+you which departments are missing (*«Falta tu precio al cliente en …»*, "Your
+customer price is missing in …"). Once you set it on the rates map, the
+courier's cost fills in on its own. The result ends with the queries it used.
+
+With no origin agency saved, the button reads **Traer agencias** ("Fetch
+agencies") and only refreshes the directory.
 
 ## How a shipment finds its customer
 
@@ -312,6 +354,10 @@ not checked against the connected courier: those couriers' tracking comes from
 your account, not from what you upload. You can use both at once: Subir guías to
 send the waybill (chapter 104) and automatic tracking for the arrival and
 out-for-delivery messages (106 and 107).
+
+**With Olva it is the other way round:** waybills you upload with the Olva
+courier are checked, in batches of up to 50. Listing your account's shipments
+without uploading them only works if your Olva plan allows it.
 </Note>
 
 ## Coverage and the «Encontrar cobertura» tool
@@ -329,7 +375,9 @@ would be told.
 **Encontrar cobertura** ("Find coverage") is an agent tool that uses that data to
 answer "do you deliver to my city?": which courier gets there, whether it is
 cash on delivery or agency pickup with a deposit, the days and up to 3 nearby
-agencies. It does not say the shipping cost.
+agencies. It also brings the customer's shipping price from your rates: «free»
+when the rate is 0, or the amount. Whether the agent tells the customer is up to
+your manual. What the courier charges you is never shared.
 
 <Warning>
 **«Encontrar cobertura» comes switched off in every funnel** and today has no
@@ -352,6 +400,10 @@ Said plainly:
 - Orders the courier marks as test, fake, duplicate or annulled are not tracked.
 - `estado_envio` stores the value in English (`arrived`, `out_for_delivery`…).
   The Seguimiento tab shows it in Spanish.
+- **Olva offers no cash on delivery and no waybill cancellation.** Requesting
+  Olva waybills from optiMind is not available yet: get them in its panel.
+- **Every query to Olva counts toward your plan**, including automatic
+  tracking. optiMind makes at most 60 per minute.
 
 ## From your assistant (optional)
 

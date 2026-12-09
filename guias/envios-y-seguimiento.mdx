@@ -3,6 +3,9 @@ title: "Envíos y seguimiento del courier"
 description: "Conecta tu courier, entiende las pestañas Seguimiento y Guías del courier, y haz que tu agente avise solo al cliente cuando su pedido sale a reparto o llega a la agencia."
 keywords:
   - "conectar courier"
+  - "olva courier"
+  - "api key"
+  - "cotizar tarifas"
   - "probar conexión"
   - "seguimiento de envíos"
   - "guías del courier"
@@ -55,7 +58,8 @@ depende del courier:
 | --- | --- |
 | **Un courier con seguimiento automático por token** (hoy, por ejemplo, Aliclik, código `aliclik`) | Solo el **Token de la API** de tu cuenta del courier |
 | **Un courier con seguimiento automático por cuenta** (hoy, por ejemplo, Shalom, código `shalom`) | El **Correo de la cuenta** y la **Contraseña** con los que entras a su web |
-| **Cualquier otro courier** | Un **Código** en minúsculas (por ejemplo `olva`) y, si quieres, sus datos de cuenta. No tiene seguimiento automático |
+| **Olva Courier** (código `olva`) | Solo la **API key** de tu cuenta de la API de Olva |
+| **Cualquier otro courier** | Un **Código** en minúsculas (por ejemplo `urbano`) y, si quieres, sus datos de cuenta. No tiene seguimiento automático |
 | **Entrega propia** (moto, mostrador) | Solo el **Código** |
 
 Al crear uno nuevo, la ventana te muestra la lista de couriers con seguimiento
@@ -91,6 +95,8 @@ días y te responde con una de estas frases:
 | Lo que dice la pantalla | Qué significa | Qué hacer |
 | --- | --- | --- |
 | *«Conexión correcta con … En los últimos 21 días ve N pedidos contra entrega a domicilio y M de recojo en agencia.»* | Funciona. Los números son lo que el courier ve en tu cuenta | Nada: el seguimiento ya corre solo |
+| *«Conexión correcta con … Plan …: te quedan N de M consultas este mes.»* (o *«sin tope de consultas al mes»*) | Funciona. Un courier que cobra por consulta (hoy, Olva) dice tu plan en vez de contar envíos | Nada. Si el plan tiene tope, vigila que no se acabe: sin consultas, el seguimiento se detiene hasta el mes siguiente |
+| *«Tu plan en el courier venció o no permite esta consulta: revísalo en su panel y vuelve a probar.»* | La API key es buena, pero el plan venció o no incluye esa consulta | Renueva o cambia el plan en el panel del courier y vuelve a probar |
 | *«Guarda primero la credencial (token o contraseña) con «Habilitado» marcado y vuelve a probar.»* | Falta guardar la credencial o marcar **Habilitado** | Guarda y vuelve a probar |
 | *«El courier rechazó la credencial: revisa el token, o el correo y la contraseña, y vuelve a guardarlos.»* | El token, o el correo y la contraseña, están mal o vencieron | Cópialos de nuevo desde tu cuenta del courier y guarda |
 | *«El courier bloqueó la conexión antes de revisar el token (no es el token): falta que el courier habilite la integración para tu cuenta. Pídeselo y vuelve a probar.»* | El courier tiene un filtro que no deja entrar a ningún sistema externo, con o sin token. No es tu credencial ni optiMind | Escríbele a tu courier y pídele que **habilite la integración por API** para tu cuenta. Cuando te confirme, vuelve a probar. Mientras tanto, usa [Subir guías](#subir-guias-cuando-no-hay-seguimiento-automatico) |
@@ -121,6 +127,40 @@ mostrar. Si la pierdes, crea otra.»* Crear otra deja sin efecto la anterior.
 Debajo verás cuándo llegó el último aviso y cuántos van. Lo que dice el aviso
 no se cree a ciegas: optiMind siempre confirma el estado con el courier antes
 de mover a nadie.
+
+Con **Olva** no hay URL que copiar: optiMind registra el aviso en tu cuenta la
+primera vez que pulsas **Probar conexión**, y el resultado lo dice (*«El aviso
+al instante quedó activado en tu cuenta.»*). En el bloque **Aviso al
+instante** verás **Activado** y el botón **Registrar de nuevo**, por si alguien
+lo borró en el panel de Olva. Si tu cuenta ya mandaba sus avisos a otro
+sistema, optiMind no la pisa: te muestra esa dirección y el botón
+**Reemplazar**, que pregunta antes. Cada aviso llega firmado y optiMind
+descarta el que no trae la firma de tu cuenta.
+
+## Agencias y tarifas del courier (Olva)
+
+Con Olva conectado, su ventana trae el bloque **Agencias y tarifas**.
+
+- **Las agencias de Olva entran a tu cobertura** como recojo en agencia, la
+  primera vez que la conexión sale bien. La entrega a domicilio con Olva queda
+  **por confirmar**: el agente no la ofrece.
+- **Cotizar tarifas** le pregunta a Olva cuánto te cobra por llevar un paquete
+  desde tu agencia a la capital de cada uno de los 25 departamentos:
+  1. En **Agencia desde la que despachas**, escribe tu distrito y elige tu
+     agencia de la lista.
+  2. Pulsa **Guardar**.
+  3. Pulsa **Cotizar tarifas**. Tarda cerca de medio minuto y gasta unas 26
+     consultas de tu plan (una por departamento y una para el directorio).
+
+Lo cotizado es **lo que te cobra el courier**, nunca lo que paga tu cliente.
+Donde ya tienes una tarifa por departamento, optiMind le pone ese costo. Donde
+todavía no tienes precio para el cliente, no inventa uno: el resultado te dice
+en qué departamentos falta (*«Falta tu precio al cliente en …»*). Cuando lo
+fijas en el mapa de tarifas, el costo del courier se pone solo. El resultado
+termina con las consultas que gastó.
+
+Sin agencia de origen guardada, el botón dice **Traer agencias** y solo
+actualiza el directorio.
 
 ## Cómo un envío encuentra a su cliente
 
@@ -305,6 +345,10 @@ se consultan al courier conectado: el seguimiento de esos couriers sale de tu
 cuenta, no de lo que subes. Puedes usar las dos cosas a la vez: Subir guías
 para mandar la guía (capítulo 104) y el seguimiento automático para los avisos
 de llegada y reparto (106 y 107).
+
+**Con Olva es al revés:** las guías que subes con el courier Olva sí se
+consultan, en lotes de hasta 50. Listar los envíos de tu cuenta sin subirlos
+solo funciona si tu plan de Olva lo permite.
 </Note>
 
 ## Cobertura y la herramienta «Encontrar cobertura»
@@ -319,8 +363,10 @@ cliente.
 
 **Encontrar cobertura** es una herramienta del agente que usa esos datos para
 contestar «¿llegan a mi ciudad?»: qué courier llega, si es contra entrega o
-recojo en agencia con adelanto, los días y hasta 3 agencias cercanas. No dice el
-costo del envío.
+recojo en agencia con adelanto, los días y hasta 3 agencias cercanas. Trae
+también el envío para el cliente según tus tarifas: «gratis» si la tarifa es 0,
+o el monto. Si el agente se lo dice al cliente lo decide tu manual. Lo que te
+cobra el courier nunca se le dice.
 
 <Warning>
 **«Encontrar cobertura» viene apagada en todos los embudos** y hoy no tiene un
@@ -344,6 +390,10 @@ Dicho con franqueza:
   no se siguen.
 - `estado_envio` guarda el valor en inglés (`arrived`, `out_for_delivery`…). La
   pantalla Seguimiento lo muestra en español.
+- **Olva no ofrece contra entrega ni anular guías.** Pedir guías de Olva desde
+  optiMind todavía no está disponible: sácalas en su panel.
+- **Cada consulta a Olva cuenta para tu plan**, también las del seguimiento
+  automático. optiMind hace como máximo 60 por minuto.
 
 ## Desde tu asistente (opcional)
 
