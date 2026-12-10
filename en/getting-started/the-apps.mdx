@@ -11,7 +11,7 @@ keywords:
   - "electronic invoicing"
 ---
 
-{/* es-source: primeros-pasos/las-apps.mdx @ b35530d */}
+{/* es-source: primeros-pasos/las-apps.mdx @ 1e87a57 */}
 
 DarkFunnels isn't a single screen: it's **pieces that switch on and off, one by
 one, in your business**. Each piece is an **app**. If an app is on and you have
@@ -358,19 +358,27 @@ What's worth knowing about each app before you trust it with your operation:
 | **Órdenes** | It brings together the orders your agents close and the ones you note down yourself with **Pedido manual**. |
 | **Inventario** | Warehouses, movements and overselling. A product you didn't switch stock control on for shows up as **Sin control**. |
 | **Calendario** | Each schedule has its own services, business hours, blocked times, reminders and public booking page. The settings open with the gear next to the schedule selector. |
-| **Envíos** | Today the courier connected for requesting waybills from the dashboard is **Shalom**. With another courier, the shipment is recorded just the same, but you get the waybill in that courier's system. Automatic tracking (reading where each parcel is) works with more couriers: see [Shipping and courier tracking](/en/guides/shipping-and-tracking). |
+| **Envíos** | With **Shalom** and **Olva Courier** you can request the waybill from the dashboard; with **Aliclik** you get the waybill in its panel. With another courier, the shipment is recorded just the same, but you get the waybill in that courier's system. Automatic tracking (reading where each parcel is) works with Aliclik, Shalom and Olva: see [Shipping and courier tracking](/en/guides/shipping-and-tracking). |
 | **Facturación electrónica** | It issues with your **Nubefact** account, and each receipt comes from a copilot proposal that you approve. |
 
 <Warning>
-**If you're going to install Envíos with Shalom, this changes what you expect
-from it.** The connection doesn't use an API key: it uses **your courier account
-password**. You have to pick from the list the agency you dispatch from (type
-your district and choose it). And the **Pedir las guías al courier desde aquí**
+**If you're going to install Envíos and request waybills from the dashboard, this
+changes what you expect from it.** The **Pedir las guías al courier desde aquí**
 (*Request waybills from the courier here*) checkbox starts off on purpose: with
 it on, each shipment's **Pedir la guía al courier** (*Request the waybill from
-the courier*) button creates a real waybill in your Shalom account, and you're
-charged for it. Nothing requests it on its own: a person presses it. Try it
-with one real shipment before trusting it with a batch.
+the courier*) button creates a real waybill. Nothing requests it on its own: a
+person presses it.
+
+- **With Shalom**, the connection doesn't use an API key: it uses **your courier
+  account's email and password**. You have to pick from the list the agency you
+  dispatch from (type your district and choose it). The waybill is created in
+  your Shalom account and you're charged for it.
+- **With Olva Courier** you paste no key: optiMind connects with its own
+  account. The waybill is created in optiMind's account, for agency pickup and
+  with the freight paid by whoever picks up. Olva doesn't collect cash on
+  delivery, and the waybill can't be cancelled from optiMind.
+
+Try it with one real shipment before trusting it with a batch.
 </Warning>
 
 <Warning>
