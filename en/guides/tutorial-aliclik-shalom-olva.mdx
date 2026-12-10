@@ -1,0 +1,330 @@
+---
+title: "Tutorial: connect Aliclik, Shalom or Olva"
+description: "Step by step, with real screenshots: connect your courier in Envíos, test the connection, read the answer and let your agent message the customer on its own when their order arrives."
+keywords:
+  - "connect aliclik"
+  - "connect shalom"
+  - "connect olva"
+  - "aliclik token"
+  - "test connection"
+  - "request the waybill from the courier"
+  - "dispatch schedule"
+  - "automatic tracking"
+  - "shipping tutorial"
+---
+
+{/* es-source: guias/tutorial-aliclik-shalom-olva.mdx @ dce0607 */}
+
+This guide is the short, visual walkthrough for connecting **Aliclik**,
+**Shalom** or **Olva Courier** to your account. For the detail of each piece
+(the data optiMind writes on the customer, coverage, the limits) see
+[Shipping and courier tracking](/en/guides/shipping-and-tracking).
+
+<Note>
+**Prefer a PDF?** Download the
+[tutorial as a PDF](/descargas/tutorial-envios-aliclik-shalom-olva.pdf) (in
+Spanish): the same screens, ready to print or share with your team.
+</Note>
+
+## Three couriers, three ways to connect
+
+| | Aliclik | Shalom | Olva Courier |
+| --- | --- | --- | --- |
+| **What you give optiMind** | The **API token** | The **email** and **password** of your account | Nothing: you tick **Habilitado** ("Enabled") |
+| **Automatic tracking** | Yes: reads your account, last 21 days, about every 3 hours by day | Yes, same as Aliclik | Yes, for the waybills noted in your chats, and instantly when Olva reports a change |
+| **Request the waybill from optiMind** | No: you issue it in the Aliclik panel | Yes, optional (starts switched off) | Yes, optional (starts switched off) |
+| **Cash on delivery** | Depends on the district | Depends on the district | Olva does not collect cash on delivery |
+
+The full path has five steps: **go to Envíos**, **prepare the playbook
+checkboxes**, **connect the courier**, **test the connection** and **review
+your shipments**. Requesting waybills from optiMind is an optional step.
+
+## Step 1: go to Envíos → Couriers
+
+In the dashboard, menu **Operación → Envíos** ("Operations → Shipping"). There are
+four tabs at the top (**Envíos**, **Seguimiento**, **Guías del courier** and
+**Couriers**). The three couriers live in the last one.
+
+<Frame caption="The Couriers tab: one card per courier with its Conectar (Connect) button. «Otro courier» is for a courier without a connector or for your own delivery.">
+  <img src="/images/envios/01-pestana-couriers.png" alt="Couriers tab of Envíos with the Aliclik, Shalom and Olva cards, each showing «Sin conectar» (not connected) and a Conectar button, and a fourth card «Otro courier o tu entrega propia»" />
+</Frame>
+
+<Note>
+**Do not see «Envíos» in the menu?** Envíos is not switched on in every account.
+Whoever manages your business switches it on in **Administración** → **Apps**.
+</Note>
+
+<Warning>
+**With two or more couriers enabled, the shipments in the Envíos tab stop being
+created on their own**: the system does not pick a courier for you. This affects
+the Envíos queue, not tracking.
+</Warning>
+
+## Step 2: prepare the playbook checkboxes before connecting
+
+The store chapters (the ones numbered from 101) serve people who already bought.
+Their **Ejecución** ("Execution") window has four checkboxes, and two of them are
+the ones the courier "touches" when the parcel moves:
+
+| Checkbox | When to use it |
+| --- | --- |
+| **Pasar aquí cuando el courier avise que el paquete llegó** (move here when the courier reports the parcel arrived) | Shipments to an **agency**: time to collect payment |
+| **Pasar aquí cuando el courier avise que el pedido salió a reparto** (move here when the courier reports the order is out for delivery) | **Home** deliveries: a "it arrives today" notice |
+| **Al entrar, escribe al cliente** (on entering, message the customer) | When the customer has to find out without having written |
+| **Y recuérdale cada día mientras siga aquí** (and remind them every day while they stay here) | When something is pending for the customer, such as picking up and paying |
+
+<Warning>
+**Do this before saving the credential.** Parcels already waiting at the agency
+when you connect only move the customer if the chapter checkbox already exists.
+The three connection windows remind you of it. These checkboxes make your agent
+message real customers on its own: [see how they are set up in the Shipping
+guide](/en/guides/shipping-and-tracking#the-checkboxes-of-a-store-chapter).
+</Warning>
+
+## Step 3: connect your courier
+
+In **Couriers**, press **Conectar** on the courier's card.
+
+### Aliclik: with your token
+
+<Frame caption="The Aliclik form: a token and a checkbox.">
+  <img src="/images/envios/02-aliclik-formulario.png" alt="Aliclik form with the Token de la API field, the Habilitado checkbox, the Probar conexión button, the Seguimiento automático and Horario de despacho sections and the Guardar button" />
+</Frame>
+
+<Steps>
+  <Step title="Paste the «Token de la API»">
+    Copy it from your Aliclik account. It goes straight to the secrets vault and
+    is never shown again.
+  </Step>
+  <Step title="Tick «Habilitado»">
+    It reads "shipments can use this courier". Without it nothing is queried.
+  </Step>
+  <Step title="Press «Guardar» (Save)">
+    Do it before testing: the test uses what is saved.
+  </Step>
+  <Step title="Press «Probar conexión» (Test connection)">
+    Aliclik answers with what it sees from your last 21 days. What each answer
+    means is [further down](#step-4-test-the-connection-and-read-the-answer).
+  </Step>
+</Steps>
+
+With Aliclik you issue the waybill yourself in the Aliclik panel; optiMind finds
+it and tracks it on its own.
+
+Inside the same window there are two optional settings:
+
+<Frame caption="Seguimiento automático (Automatic tracking) and Horario de despacho (Dispatch schedule), expanded.">
+  <img src="/images/envios/03-aliclik-seguimiento-y-horario.png" alt="Aliclik form with Seguimiento automático expanded, explaining that optiMind checks the shipments of the last 21 days, and Horario de despacho expanded, with the cut-off time, the days M T W T F S S and the holidays without dispatch" />
+</Frame>
+
+- **Automatic tracking.** About every 3 hours, by day (8:00 to 20:00, Lima time),
+  optiMind checks your shipments from the last 21 days and matches them with your
+  chats by **order number**, **mobile number** or the recipient's **ID document**.
+  When a parcel arrives, the chat moves on its own to the chapter that has that
+  signal ticked.
+- **Dispatch schedule.** The **Hora de corte** (cut-off time) rules: what is
+  confirmed at that time or later leaves on the next dispatch day (with no cut-off
+  time, it leaves the same day). With **Días que despacha** (days you dispatch)
+  you switch off the days you do not dispatch, and with **Agregar feriado** (add
+  holiday) you add holidays without dispatch.
+
+If your courier supports instant notices, you will also see the **Aviso al
+instante (webhook)** block: **Crear la URL del aviso**, **Copiar**, and paste it
+in your courier account. It is shown only once; creating another one cancels the
+previous one.
+
+### Shalom: with your account
+
+<Frame caption="The Shalom form asks for the email and password you use on its website.">
+  <img src="/images/envios/04-shalom-formulario.png" alt="Shalom form with the Correo de la cuenta and Contraseña fields, the Habilitado checkbox, the Probar conexión button and the Seguimiento automático, Horario de despacho and Pedir guías desde optiMind sections" />
+</Frame>
+
+<Steps>
+  <Step title="Type the «Correo de la cuenta» (account email) and the «Contraseña» (password)">
+    They are the ones you use on the Shalom website. The password goes straight
+    to the secrets vault and is never shown again.
+  </Step>
+  <Step title="Tick «Habilitado» and press «Guardar»" />
+  <Step title="Press «Probar conexión»">
+    If it goes well, your waybills show up in the **Guías del courier** tab a few
+    minutes later.
+  </Step>
+</Steps>
+
+**Automatic tracking** and the **dispatch schedule** work the same as with
+Aliclik.
+
+#### Request the waybill from optiMind (optional)
+
+With Shalom, optiMind can request the waybill for you. It starts switched off and
+you turn it on in **Pedir guías desde optiMind** ("Request waybills from
+optiMind").
+
+<Frame caption="«Pedir guías desde optiMind», expanded.">
+  <img src="/images/envios/05-shalom-pedir-guias.png" alt="Shalom form with Pedir guías desde optiMind expanded: the «Pedir las guías al courier desde aquí» checkbox, the Agencia desde la que despachas field and the RUC del remitente (optional) field" />
+</Frame>
+
+<Steps>
+  <Step title="Tick «Pedir las guías al courier desde aquí» (request the waybills from the courier from here)">
+    Switched off, waybills are issued in the Shalom panel and only the number is
+    noted here.
+  </Step>
+  <Step title="Choose your «Agencia desde la que despachas» (agency you dispatch from)">
+    Type your district and pick it from the list: the waybill travels with its
+    number, not with the name.
+  </Step>
+  <Step title="Type the «RUC del remitente» (sender tax ID, optional)">
+    Without a RUC, the waybill goes out in the name of the account holder; with a
+    RUC, in the name of the company according to SUNAT, after the courier
+    approves it.
+  </Step>
+  <Step title="Press «Guardar»">
+    Each shipment to dispatch now shows the **Pedir la guía al courier** button.
+  </Step>
+</Steps>
+
+<Warning>
+**The waybill that gets requested is real and billable.** There is no test mode.
+A person always presses the button, and it is never created twice on its own: if
+optiMind is not sure the waybill went through, it stops and compares against the
+list in your account.
+</Warning>
+
+### Olva Courier: no key
+
+With Olva you paste nothing: optiMind connects with its own account and you only
+switch it on for your business.
+
+<Frame caption="The Olva form: there are no credential fields.">
+  <img src="/images/envios/06-olva-formulario.png" alt="Olva Courier form with the text «optiMind se conecta a Olva Courier con su propia cuenta: no pegas ninguna llave» (optiMind connects to Olva Courier with its own account: you paste no key), the Habilitado checkbox, the Probar conexión button and the Seguimiento automático, Horario de despacho and Pedir guías desde optiMind sections" />
+</Frame>
+
+<Steps>
+  <Step title="Tick «Habilitado»" />
+  <Step title="Press «Guardar»" />
+  <Step title="Press «Probar conexión»">
+    It should say: "Conexión correcta con Olva Courier. optiMind sigue las guías
+    de Olva Courier que se anotan en tus chats." (Connection successful. optiMind
+    follows the Olva Courier waybills noted in your chats.)
+  </Step>
+</Steps>
+
+With Olva, every waybill noted in a chat is tracked (with **Subir guías**, the
+agent, or the ones optiMind requests): it is checked about every 3 hours by day
+and **instantly** when Olva reports a change. A waybill nobody noted in a chat is
+not tracked.
+
+With Olva connected, its window also brings the **Agencias y tarifas**
+("Agencies and rates") block: Olva's agencies enter your coverage as agency
+pickup, and **Cotizar tarifas** ("Quote rates") tells you what the courier
+charges to take a parcel from your agency to each department. What is quoted is
+what the courier charges you, never what your customer pays. The step by step is
+in [Shipping and courier tracking](/en/guides/shipping-and-tracking#courier-agencies-and-rates-olva).
+
+#### Request the waybill from optiMind (optional)
+
+<Frame caption="Olva's Automatic tracking and «Pedir guías desde optiMind», expanded.">
+  <img src="/images/envios/07-olva-seguimiento-y-pedir-guias.png" alt="Olva form with Seguimiento automático and Pedir guías desde optiMind expanded, with the «Pedir las guías a Olva Courier desde aquí» checkbox, Olva's notices and the DNI o RUC del remitente field" />
+</Frame>
+
+<Steps>
+  <Step title="Open «Pedir guías desde optiMind» and tick «Pedir las guías a Olva Courier desde aquí»" />
+  <Step title="Type the «DNI o RUC del remitente» (sender ID)">
+    8 digits (DNI) or 11 (RUC).
+  </Step>
+  <Step title="Check your origin agency">
+    Your origin agency has to be set in **Agencias y tarifas**: the waybill
+    leaves from it.
+  </Step>
+  <Step title="Press «Guardar»">
+    On each shipment to dispatch, **Pedir la guía al courier** creates the
+    waybill. The screen warns you first. When Olva registers it, the shipment
+    moves to dispatched with its waybill number and its pickup code, and enters
+    Seguimiento.
+  </Step>
+</Steps>
+
+What you need to know before switching it on:
+
+- **It is agency pickup and the freight is paid by whoever picks up.** If you told
+  the customer shipping is free, the charge at the agency will surprise them.
+- **Olva does not collect cash on delivery.** An order with a balance still to
+  collect is not requested with Olva: the card says so and does not show the
+  button. Collect the balance first or ship with another courier.
+- **It cannot be cancelled from optiMind**, and the waybill stays in optiMind's
+  account, so it does not show in your Olva panel either. Check the shipment
+  before pressing.
+- **The parcel goes out with fixed measures:** an extra-small box of 1 kg, with
+  the declared value equal to the order subtotal (from S/ 1 to S/ 1,500).
+
+## Step 4: test the connection and read the answer
+
+With the credential saved and **Habilitado** ticked, press **Probar conexión**.
+optiMind asks the courier and answers with one of these sentences:
+
+| What the screen says | What to do |
+| --- | --- |
+| *"Conexión correcta con … En los últimos 21 días ve N pedidos contra entrega a domicilio y M de recojo en agencia."* (Connection successful. In the last 21 days it sees N cash-on-delivery home orders and M agency pickups.) | Nothing: tracking already runs on its own |
+| *"Conexión correcta con Olva Courier. optiMind sigue las guías de Olva Courier que se anotan en tus chats."* | Nothing: every waybill noted in a chat is tracked on its own |
+| *"Guarda primero la credencial (token o contraseña) con «Habilitado» marcado y vuelve a probar."* (Save the credential first, with Habilitado ticked, and test again.) | Save the credential and tick **Habilitado** |
+| *"El courier rechazó la credencial: revisa el token, o el correo y la contraseña, y vuelve a guardarlos."* (The courier rejected the credential.) | Copy them again from your courier account and save |
+| *"El courier bloqueó la conexión antes de revisar el token (no es el token): falta que el courier habilite la integración para tu cuenta. Pídeselo y vuelve a probar."* (The courier blocked the connection before checking the token: it has to enable the integration for your account.) | Write to your courier and ask them to **enable the API integration** for your account. Meanwhile, use **Subir guías** |
+| *"Tu plan en el courier venció o no permite esta consulta: revísalo en su panel y vuelve a probar."* (Your courier plan expired or does not allow this query.) | Renew or change the plan in the courier's panel |
+| *"El courier pidió esperar un momento…"* or *"No se pudo consultar al courier ahora…"* (The courier asked to wait / could not be queried now.) | Try again in a few minutes |
+| *"optiMind todavía no tiene activa su cuenta con este courier; vuelve a probar más tarde."* (optiMind does not have its account with this courier active yet.) | Nothing on your side: try later and, if it stays the same, write to support |
+
+<Note>
+**When the courier blocks the connection, optiMind stops insisting for 24
+hours** and then tries again on its own. You do not have to delete or re-save
+anything: once the courier enables the integration, pressing **Probar conexión**
+is enough.
+</Note>
+
+## Step 5: review your shipments
+
+With the courier connected, the daily work shows in two tabs.
+
+<Frame caption="Seguimiento (Tracking): the orders from your chats the courier is moving. It updates on its own when the courier reports or every 30 seconds.">
+  <img src="/images/envios/08-pestana-seguimiento.png" alt="Seguimiento tab of Envíos, empty, with the columns Estado, Cliente, Pedido, Según el courier and Actualizado and the notice «Todavía no hay pedidos en seguimiento»" />
+</Frame>
+
+<Frame caption="Guías del courier (Courier waybills): a copy of every waybill in your courier account, to match with an optiMind shipment.">
+  <img src="/images/envios/09-pestana-guias-del-courier.png" alt="Guías del courier tab, empty, with the columns Estado, Courier, Última actualización, Nro. de orden, Contenido, Destinatario and Forma de entrega, and the buttons Ver también las resueltas and Actualizar" />
+</Frame>
+
+The screenshots come from an account with no couriers connected, which is why the
+tabs look empty: once you connect, they fill with your orders.
+
+The status you will see in Seguimiento moves like this: **Registrado** (registered)
+→ **En camino** (on its way) → **Salió a reparto** (out for delivery, home) or
+**En agencia / Por recoger** (at the agency / to pick up) → **Llegó** (arrived) →
+**Entregado** (delivered). It can also show **Devuelto** (returned). The status
+only moves forward: if the courier reports something older, it does not go back.
+
+<Warning>
+**A shipment that does not find its customer does not show in Seguimiento** and
+does not move anyone between chapters. It does appear in **Guías del courier**.
+optiMind looks for it by the order number from your store, then by the
+recipient's mobile number and, if the courier gives no mobile number, by their ID
+document. The most common causes: the customer bought with another mobile number,
+or the same number is in two chats.
+</Warning>
+
+## If your courier has no tracking (yet)
+
+If the courier blocked the connection, or it has no connector, you can load the
+waybills yourself with **Subir guías** ("Upload waybills", in **Clientes →
+Capítulos**, with the store tab chosen): upload an Excel, CSV, PDF or photos of
+the waybills, check the mark on each one (**Seguro**, **Dudoso**, **Sin pareja**,
+**Ya enviada**) and press **Enviar guías**. With Olva it is the only way to track
+waybills nobody noted in a chat. The detail is in
+[Shipping and courier tracking](/en/guides/shipping-and-tracking#uploading-waybills-when-there-is-no-automatic-tracking).
+
+## Checklist
+
+- Envíos shows in my menu.
+- I ticked the chapter checkboxes **before** connecting.
+- I connected my courier and **Habilitado** is ticked.
+- **Probar conexión** said "Conexión correcta".
+- I see my orders in **Seguimiento**.
+- If I request waybills from optiMind, I checked the rules before switching it on.

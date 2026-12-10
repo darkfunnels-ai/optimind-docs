@@ -1,0 +1,318 @@
+---
+title: "Tutorial: conecta Aliclik, Shalom u Olva"
+description: "Paso a paso y con pantallas reales: conecta tu courier en Envíos, prueba la conexión, lee la respuesta y deja que tu agente avise solo al cliente cuando su pedido llega."
+keywords:
+  - "conectar aliclik"
+  - "conectar shalom"
+  - "conectar olva"
+  - "token de aliclik"
+  - "probar conexión"
+  - "pedir la guía al courier"
+  - "horario de despacho"
+  - "seguimiento automático"
+  - "tutorial de envíos"
+---
+
+Esta guía es el recorrido corto y visual para conectar **Aliclik**, **Shalom** u
+**Olva Courier** a tu cuenta. Para el detalle de cada pieza (los datos que
+optiMind escribe en el cliente, la cobertura, los límites) está la guía
+[Envíos y seguimiento del courier](/guias/envios-y-seguimiento).
+
+<Note>
+**¿Prefieres tenerla en PDF?** Descarga el
+[tutorial en PDF](/descargas/tutorial-envios-aliclik-shalom-olva.pdf): las mismas
+pantallas, listas para imprimir o compartir con tu equipo.
+</Note>
+
+## Tres couriers, tres formas de conectar
+
+| | Aliclik | Shalom | Olva Courier |
+| --- | --- | --- | --- |
+| **Qué le das a optiMind** | El **token de la API** | El **correo** y la **contraseña** de tu cuenta | Nada: marcas **Habilitado** |
+| **Seguimiento automático** | Sí: lee tu cuenta, últimos 21 días, cada ~3 horas de día | Sí, igual que Aliclik | Sí, de las guías anotadas en tus chats, y al instante cuando Olva avisa |
+| **Pedir la guía desde optiMind** | No: la sacas en el panel de Aliclik | Sí, opcional (nace apagado) | Sí, opcional (nace apagado) |
+| **Contra entrega** | Según el distrito | Según el distrito | No cobra contra entrega |
+
+El camino completo tiene cinco pasos: **entrar a Envíos**, **preparar las casillas
+del manual**, **conectar el courier**, **probar la conexión** y **revisar tus
+envíos**. Pedir las guías desde optiMind es un paso opcional.
+
+## Paso 1: entra a Envíos → Couriers
+
+En el panel, menú **Operación → Envíos**. Arriba hay cuatro pestañas (**Envíos**,
+**Seguimiento**, **Guías del courier** y **Couriers**). Los tres couriers viven
+en la última.
+
+<Frame caption="La pestaña Couriers: una tarjeta por courier con su botón Conectar. «Otro courier» sirve para uno sin conector o para tu entrega propia.">
+  <img src="/images/envios/01-pestana-couriers.png" alt="Pestaña Couriers de Envíos con las tarjetas de Aliclik, Shalom y Olva, cada una con el estado «Sin conectar» y el botón Conectar, y una cuarta tarjeta «Otro courier o tu entrega propia»" />
+</Frame>
+
+<Note>
+**¿No ves «Envíos» en el menú?** Envíos no viene encendida en todas las cuentas.
+Quien administra tu empresa la enciende en **Administración** → **Apps**.
+</Note>
+
+<Warning>
+**Con dos o más couriers habilitados, los envíos de la pestaña Envíos dejan de
+nacer solos**: el sistema no elige courier por ti. Esto afecta a la cola de
+Envíos, no al seguimiento.
+</Warning>
+
+## Paso 2: prepara las casillas del manual antes de conectar
+
+Los capítulos de la tienda (los que se numeran desde el 101) atienden a quien
+ya compró. En su ventana **Ejecución** hay cuatro casillas, y dos de ellas son
+las que el courier «toca» cuando el paquete avanza:
+
+| Casilla | Cuándo usarla |
+| --- | --- |
+| **Pasar aquí cuando el courier avise que el paquete llegó** | Envíos a **agencia**: es el momento de cobrar |
+| **Pasar aquí cuando el courier avise que el pedido salió a reparto** | Entregas a **domicilio**: un aviso de «hoy te llega» |
+| **Al entrar, escribe al cliente** | Cuando el cliente tiene que enterarse sin haber escrito |
+| **Y recuérdale cada día mientras siga aquí** | Cuando hay algo pendiente que el cliente debe hacer, como recoger y pagar |
+
+<Warning>
+**Hazlo antes de guardar la credencial.** Los paquetes que ya estén esperando en
+la agencia cuando conectas solo mueven al cliente si la casilla del capítulo ya
+existe. Las tres ventanas de conexión te lo recuerdan. Estas casillas hacen que
+tu agente escriba solo a clientes reales: [mira cómo se arman en la guía de
+Envíos](/guias/envios-y-seguimiento#las-casillas-de-un-capitulo-de-la-tienda).
+</Warning>
+
+## Paso 3: conecta tu courier
+
+En **Couriers**, pulsa **Conectar** en la tarjeta del courier.
+
+### Aliclik: con tu token
+
+<Frame caption="El formulario de Aliclik: un token y una casilla.">
+  <img src="/images/envios/02-aliclik-formulario.png" alt="Formulario de Aliclik con el campo Token de la API, la casilla Habilitado, el botón Probar conexión, las secciones Seguimiento automático y Horario de despacho y el botón Guardar" />
+</Frame>
+
+<Steps>
+  <Step title="Pega el «Token de la API»">
+    Cópialo desde tu cuenta de Aliclik. Va directo a la bóveda de secretos y no
+    se vuelve a mostrar.
+  </Step>
+  <Step title="Marca «Habilitado»">
+    Dice «los envíos pueden usar este courier». Sin esto no se consulta nada.
+  </Step>
+  <Step title="Pulsa «Guardar»">
+    Hazlo antes de probar: la prueba usa lo guardado.
+  </Step>
+  <Step title="Pulsa «Probar conexión»">
+    Aliclik responde con lo que ve de tus últimos 21 días. Qué significa cada
+    respuesta, [más abajo](#paso-4-prueba-la-conexion-y-lee-la-respuesta).
+  </Step>
+</Steps>
+
+Con Aliclik la guía la sacas tú en el panel de Aliclik; optiMind la encuentra y
+la sigue sola.
+
+Dentro de la misma ventana hay dos ajustes opcionales:
+
+<Frame caption="Seguimiento automático y Horario de despacho, desplegados.">
+  <img src="/images/envios/03-aliclik-seguimiento-y-horario.png" alt="Formulario de Aliclik con Seguimiento automático desplegado, que explica que optiMind revisa los envíos de los últimos 21 días, y Horario de despacho desplegado, con la Hora de corte, los días L M M J V S D y los Feriados sin despacho" />
+</Frame>
+
+- **Seguimiento automático.** Cada ~3 horas, de día (de 8:00 a 20:00, hora de
+  Lima), optiMind revisa tus envíos de los últimos 21 días y los cruza con tus
+  chats por **número de pedido**, **celular** o **documento** del destinatario.
+  Cuando un paquete llega, el chat pasa solo al capítulo que tenga esa señal
+  marcada.
+- **Horario de despacho.** La **Hora de corte** manda: lo que se confirma a esa
+  hora o después sale el siguiente día de despacho (sin hora de corte, sale el
+  mismo día). Con **Días que despacha** apagas los días que no despachas y con
+  **Agregar feriado** sumas los feriados sin despacho.
+
+Si tu courier permite avisos al instante, verás también el bloque **Aviso al
+instante (webhook)**: **Crear la URL del aviso**, **Copiar** y pegarla en tu
+cuenta del courier. Se muestra una sola vez; crear otra deja sin efecto la
+anterior.
+
+### Shalom: con tu cuenta
+
+<Frame caption="El formulario de Shalom pide el correo y la contraseña con los que entras a su web.">
+  <img src="/images/envios/04-shalom-formulario.png" alt="Formulario de Shalom con los campos Correo de la cuenta y Contraseña, la casilla Habilitado, el botón Probar conexión y las secciones Seguimiento automático, Horario de despacho y Pedir guías desde optiMind" />
+</Frame>
+
+<Steps>
+  <Step title="Escribe el «Correo de la cuenta» y la «Contraseña»">
+    Son los que usas en la web de Shalom. La contraseña va directo a la bóveda
+    de secretos y no se vuelve a mostrar.
+  </Step>
+  <Step title="Marca «Habilitado» y pulsa «Guardar»" />
+  <Step title="Pulsa «Probar conexión»">
+    Si sale bien, tus guías aparecen en la pestaña **Guías del courier** unos
+    minutos después.
+  </Step>
+</Steps>
+
+El **Seguimiento automático** y el **Horario de despacho** funcionan igual que
+con Aliclik.
+
+#### Pedir la guía desde optiMind (opcional)
+
+Con Shalom, optiMind puede pedir la guía por ti. Nace apagado y lo enciendes en
+**Pedir guías desde optiMind**.
+
+<Frame caption="«Pedir guías desde optiMind», desplegado.">
+  <img src="/images/envios/05-shalom-pedir-guias.png" alt="Formulario de Shalom con Pedir guías desde optiMind desplegado: la casilla «Pedir las guías al courier desde aquí», el campo Agencia desde la que despachas y el campo RUC del remitente (opcional)" />
+</Frame>
+
+<Steps>
+  <Step title="Marca «Pedir las guías al courier desde aquí»">
+    Apagado, las guías se sacan en el panel de Shalom y aquí solo se anota el
+    número.
+  </Step>
+  <Step title="Elige tu «Agencia desde la que despachas»">
+    Escribe tu distrito y elígela de la lista: la guía viaja con su número, no
+    con el nombre.
+  </Step>
+  <Step title="Escribe el «RUC del remitente» (opcional)">
+    Sin RUC, la guía sale a nombre del titular de la cuenta; con RUC, a nombre
+    de la empresa según SUNAT, después de que el courier lo apruebe.
+  </Step>
+  <Step title="Pulsa «Guardar»">
+    En cada envío por despachar aparece el botón **Pedir la guía al courier**.
+  </Step>
+</Steps>
+
+<Warning>
+**La guía que se pide es real y cobrable.** No hay modo de prueba. Siempre la
+pulsa una persona, y nunca se crea dos veces sola: si optiMind no está seguro de
+que la guía entró, se detiene y lo compara con el listado de tu cuenta.
+</Warning>
+
+### Olva Courier: sin llave
+
+Con Olva no pegas ningún dato: optiMind se conecta con su propia cuenta y tú solo
+la enciendes para tu empresa.
+
+<Frame caption="El formulario de Olva: no hay campos de credencial.">
+  <img src="/images/envios/06-olva-formulario.png" alt="Formulario de Olva Courier con el texto «optiMind se conecta a Olva Courier con su propia cuenta: no pegas ninguna llave», la casilla Habilitado, el botón Probar conexión y las secciones Seguimiento automático, Horario de despacho y Pedir guías desde optiMind" />
+</Frame>
+
+<Steps>
+  <Step title="Marca «Habilitado»" />
+  <Step title="Pulsa «Guardar»" />
+  <Step title="Pulsa «Probar conexión»">
+    Debe decir: «Conexión correcta con Olva Courier. optiMind sigue las guías de
+    Olva Courier que se anotan en tus chats.»
+  </Step>
+</Steps>
+
+Con Olva se sigue cada guía que se anota en un chat (con **Subir guías**, el
+agente o las que pide optiMind): se revisa cada ~3 horas de día y **al instante**
+cuando Olva avisa un cambio. Una guía que nadie anotó en un chat no se sigue.
+
+Con Olva conectado, su ventana trae además el bloque **Agencias y tarifas**: las
+agencias de Olva entran a tu cobertura como recojo en agencia, y **Cotizar
+tarifas** te dice cuánto te cobra el courier por llevar un paquete desde tu
+agencia a cada departamento. Lo cotizado es lo que te cobra el courier, nunca lo
+que paga tu cliente. El paso a paso está en
+[Envíos y seguimiento](/guias/envios-y-seguimiento#agencias-y-tarifas-del-courier-olva).
+
+#### Pedir la guía desde optiMind (opcional)
+
+<Frame caption="Seguimiento automático y «Pedir guías desde optiMind» de Olva, desplegados.">
+  <img src="/images/envios/07-olva-seguimiento-y-pedir-guias.png" alt="Formulario de Olva con Seguimiento automático y Pedir guías desde optiMind desplegados, con la casilla «Pedir las guías a Olva Courier desde aquí», los avisos de Olva y el campo DNI o RUC del remitente" />
+</Frame>
+
+<Steps>
+  <Step title="Abre «Pedir guías desde optiMind» y marca «Pedir las guías a Olva Courier desde aquí»" />
+  <Step title="Escribe el «DNI o RUC del remitente»">
+    8 dígitos (DNI) u 11 (RUC).
+  </Step>
+  <Step title="Revisa tu agencia de origen">
+    En **Agencias y tarifas** tiene que estar tu agencia de origen: la guía sale
+    desde ella.
+  </Step>
+  <Step title="Pulsa «Guardar»">
+    En cada envío por despachar, **Pedir la guía al courier** crea la guía. La
+    pantalla te avisa antes. Cuando Olva la registra, el envío pasa a
+    despachado con su número de guía y su clave de retiro, y entra a
+    Seguimiento.
+  </Step>
+</Steps>
+
+Lo que tienes que saber antes de encenderlo:
+
+- **Es recojo en agencia y el flete lo paga quien recoge.** Si le dijiste al
+  cliente que el envío es gratis, el cobro en la agencia lo va a sorprender.
+- **Olva no cobra contra entrega.** Un pedido con saldo por cobrar no se pide con
+  Olva: la ficha lo dice y no muestra el botón. Cobra el saldo antes o envíalo con
+  otro courier.
+- **No se anula desde optiMind**, y la guía queda en la cuenta de optiMind, así
+  que tampoco aparece en tu panel de Olva. Revisa el envío antes de pulsar.
+- **El paquete sale con medidas fijas:** caja extrapequeña de 1 kg, con el valor
+  declarado igual al subtotal del pedido (de S/ 1 a S/ 1 500).
+
+## Paso 4: prueba la conexión y lee la respuesta
+
+Con la credencial guardada y **Habilitado** marcado, pulsa **Probar conexión**.
+optiMind le pregunta al courier y responde con una de estas frases:
+
+| Lo que dice la pantalla | Qué hacer |
+| --- | --- |
+| *«Conexión correcta con … En los últimos 21 días ve N pedidos contra entrega a domicilio y M de recojo en agencia.»* | Nada: el seguimiento ya corre solo |
+| *«Conexión correcta con Olva Courier. optiMind sigue las guías de Olva Courier que se anotan en tus chats.»* | Nada: cada guía anotada en un chat se sigue sola |
+| *«Guarda primero la credencial (token o contraseña) con «Habilitado» marcado y vuelve a probar.»* | Guarda la credencial y marca **Habilitado** |
+| *«El courier rechazó la credencial: revisa el token, o el correo y la contraseña, y vuelve a guardarlos.»* | Cópialos de nuevo desde tu cuenta del courier y guarda |
+| *«El courier bloqueó la conexión antes de revisar el token (no es el token): falta que el courier habilite la integración para tu cuenta. Pídeselo y vuelve a probar.»* | Escríbele al courier y pídele que **habilite la integración por API** para tu cuenta. Mientras, usa **Subir guías** |
+| *«Tu plan en el courier venció o no permite esta consulta: revísalo en su panel y vuelve a probar.»* | Renueva o cambia el plan en el panel del courier |
+| *«El courier pidió esperar un momento…»* o *«No se pudo consultar al courier ahora…»* | Prueba de nuevo en unos minutos |
+| *«optiMind todavía no tiene activa su cuenta con este courier; vuelve a probar más tarde.»* | No es nada de tu lado: prueba más tarde y, si sigue igual, escribe a soporte |
+
+<Note>
+**Cuando el courier bloquea la conexión, optiMind deja de insistir 24 horas** y
+luego vuelve a intentar solo. No tienes que borrar ni volver a guardar nada:
+cuando el courier habilite la integración, basta con **Probar conexión**.
+</Note>
+
+## Paso 5: revisa tus envíos
+
+Con el courier conectado, el trabajo diario se ve en dos pestañas.
+
+<Frame caption="Seguimiento: los pedidos de tus chats que el courier está moviendo. Se actualiza solo cuando el courier avisa o cada 30 segundos.">
+  <img src="/images/envios/08-pestana-seguimiento.png" alt="Pestaña Seguimiento de Envíos, vacía, con las columnas Estado, Cliente, Pedido, Según el courier y Actualizado y el aviso «Todavía no hay pedidos en seguimiento»" />
+</Frame>
+
+<Frame caption="Guías del courier: una copia de todas las guías de tu cuenta del courier, para emparejarlas con un envío de optiMind.">
+  <img src="/images/envios/09-pestana-guias-del-courier.png" alt="Pestaña Guías del courier, vacía, con las columnas Estado, Courier, Última actualización, Nro. de orden, Contenido, Destinatario y Forma de entrega, y los botones Ver también las resueltas y Actualizar" />
+</Frame>
+
+Las capturas son de una cuenta sin couriers conectados, por eso las pestañas se
+ven vacías: al conectar, se llenan con tus pedidos.
+
+El estado que verás en Seguimiento avanza así: **Registrado → En camino → Salió
+a reparto** (domicilio) o **En agencia / Por recoger** (recojo) → **Llegó →
+Entregado**. También puede salir **Devuelto**. El estado solo avanza: si el
+courier informa algo más viejo, no se retrocede.
+
+<Warning>
+**Un envío que no encuentra a su cliente no se ve en Seguimiento** ni mueve a
+nadie de capítulo. Sí aparece en **Guías del courier**. optiMind lo busca por el
+número de pedido de tu tienda, luego por el celular del destinatario y, si el
+courier no da celular, por su documento. Las causas más comunes: el cliente
+compró con otro celular, o el mismo celular está en dos chats.
+</Warning>
+
+## Si tu courier no tiene seguimiento (todavía)
+
+Si el courier bloqueó la conexión, o es uno sin conector, puedes cargar las
+guías tú con **Subir guías** (en **Clientes → Capítulos**, con la pestaña de la
+tienda elegida): sube un Excel, CSV, PDF o fotos de las guías, revisa la marca
+de cada una (**Seguro**, **Dudoso**, **Sin pareja**, **Ya enviada**) y pulsa
+**Enviar guías**. Con Olva es la única forma de seguir guías que nadie anotó en
+un chat. El detalle está en
+[Envíos y seguimiento](/guias/envios-y-seguimiento#subir-guias-cuando-no-hay-seguimiento-automatico).
+
+## Lista de verificación
+
+- Envíos aparece en mi menú.
+- Marqué las casillas de los capítulos **antes** de conectar.
+- Conecté mi courier y **Habilitado** está marcado.
+- **Probar conexión** dijo «Conexión correcta».
+- Veo mis pedidos en **Seguimiento**.
+- Si pido guías desde optiMind, revisé las reglas antes de encender.
