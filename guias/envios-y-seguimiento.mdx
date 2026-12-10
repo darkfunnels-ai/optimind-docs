@@ -45,29 +45,51 @@ de la tienda (los que se numeran desde el 101).
 | **Envíos** | La cola de paquetes de optiMind: por despachar, pidiendo guía, en camino, entregados | Los pedidos que cerró tu agente (lo cuenta [Pedidos y métricas](/guias/pedidos-y-metricas#envios-solo-si-tu-empresa-lo-tiene-activado)) |
 | **Seguimiento** | Los pedidos de tus chats que el courier conectado está moviendo, con su estado | Tu cuenta del courier, cruzada con tus chats |
 | **Guías del courier** | Todas las guías que existen en tu cuenta del courier, para emparejarlas con un envío de optiMind | Una copia del listado de tu cuenta del courier |
-| **Couriers** | Los transportistas que usas, su conexión, sus tarifas y la **Cobertura** | Lo que declaras tú |
+| **Couriers** | Los transportistas que usas: una tarjeta por courier con su estado, su conexión, sus tarifas y la **Cobertura** | Lo que conectas o declaras tú |
 
 ## Conectar un courier
 
-En **Couriers**, pulsa **Declarar courier** (o **Declarar el primero** si aún
-no tienes ninguno). Se abre la ventana **Declarar un courier**. Lo que pide
-depende del courier:
+En **Couriers** hay una tarjeta por cada courier que optiMind ya conoce
+(**Aliclik**, **Shalom** y **Olva Courier**), con su estado y su botón
+**Conectar**, y una última tarjeta, **Otro courier** (*«o tu entrega propia»*).
+Pulsa **Conectar** en la del tuyo y se abre su ventana. Lo que pide depende del
+courier:
 
 | Courier | Qué te pide |
 | --- | --- |
-| **Un courier con seguimiento automático por token** (hoy, por ejemplo, Aliclik, código `aliclik`) | Solo el **Token de la API** de tu cuenta del courier |
-| **Un courier con seguimiento automático por cuenta** (hoy, por ejemplo, Shalom, código `shalom`) | El **Correo de la cuenta** y la **Contraseña** con los que entras a su web |
+| **Aliclik** (seguimiento automático por token, código `aliclik`) | Solo el **Token de la API** de tu cuenta de Aliclik |
+| **Shalom** (seguimiento automático por cuenta, código `shalom`) | El **Correo de la cuenta** y la **Contraseña** con los que entras a su web |
 | **Olva Courier** (código `olva`) | Nada: optiMind entra a Olva con su propia cuenta. Marca **Habilitado** y guarda |
-| **Cualquier otro courier** | Un **Código** en minúsculas (por ejemplo `urbano`) y, si quieres, sus datos de cuenta. No tiene seguimiento automático |
-| **Entrega propia** (moto, mostrador) | Solo el **Código** |
+| **Cualquier otro courier** (tarjeta **Otro courier**) | El **Código del courier**, en minúsculas, de 2 a 30 caracteres y sin espacios (por ejemplo `urbano` o `mi_reparto`) y, si quieres, sus datos de cuenta. No tiene seguimiento automático |
+| **Entrega propia** (moto, mostrador) | En **Otro courier**, el código `manual`: la ventana lo ofrece con *«¿Repartes tú mismo? Usa «manual»»* y no pide cuenta ni contraseña |
 
-Al crear uno nuevo, la ventana te muestra la lista de couriers con seguimiento
-automático: *«Seguimiento automático disponible: … Basta guardar la credencial
-de la cuenta.»* Pulsar el nombre rellena el código por ti.
+En todas las ventanas está la casilla **Habilitado: los envíos pueden usar este
+courier**. Debajo hay secciones plegadas que dicen su estado a la derecha; las
+que aparecen dependen del courier:
 
-Para todos verás además la casilla **Habilitado (los envíos podrán usar este
-courier)** y el bloque **Cuándo despacha** (**Hora de corte**, **Días que
-despacha**, **Feriados sin despacho**). Termina con **Guardar courier**.
+- **Seguimiento automático** (*«Cada ~3 h, de día»*): explica qué revisa
+  optiMind.
+- **Aviso al instante (webhook)**, si el courier puede avisar al momento.
+- **Agencias y tarifas** (en Olva), con **Traer agencias** y **Cotizar tarifas**.
+- **Horario de despacho**: **Hora de corte**, **Días que despacha** y
+  **Feriados sin despacho**.
+- **Pedir guías desde optiMind** (*«Apagado»* o *«Encendido»*), en los couriers
+  que pueden pedir la guía: Shalom y Olva.
+
+Termina con **Guardar**. Con un courier de seguimiento automático la ventana
+sigue abierta después de guardar, para que pulses **Probar conexión**.
+
+La tarjeta de cada courier dice en una frase cómo está: **Sin conectar**,
+**Conectado**, **Habilitado, sin credencial** (lo habilitaste, pero falta
+guardar el token o la contraseña), **Apagado · credencial guardada** o
+**Apagado**. Con el courier conectado, pulsar su tarjeta muestra sus tarifas, y
+su botón **Configurar** reabre la ventana. Debajo de las tarjetas hay dos
+vistas: **Cobertura** y **Ver precios** (el mapa de tarifas por departamento).
+
+<Tip>
+¿Prefieres un recorrido corto y con pantallas? Mira el
+[tutorial: conecta Aliclik, Shalom u Olva](/guias/tutorial-aliclik-shalom-olva).
+</Tip>
 
 <Warning>
 **Marca las casillas del manual ANTES de guardar la credencial** (con Olva,
@@ -195,6 +217,29 @@ Lo que tienes que saber antes de encenderlo:
   pasa un día sin respuesta, el envío se detiene con **Sí existe: anotar la
   guía** (solo el número) y **No existe**. La guía no está en tu panel de
   Olva: escribe a soporte antes de elegir.
+
+## Pedir guías de Shalom desde optiMind
+
+Con Shalom, optiMind también puede pedir la guía por ti. Nace apagado y lo
+enciendes tú, en la ventana de Shalom:
+
+1. Abre **Pedir guías desde optiMind** y marca **Pedir las guías al courier
+   desde aquí**.
+2. En **Agencia desde la que despachas**, escribe tu distrito y elige tu agencia
+   de la lista: la guía viaja con su número, no con el nombre.
+3. Si quieres, escribe el **RUC del remitente**. Sin RUC, la guía sale a nombre
+   del titular de la cuenta; con RUC, a nombre de la empresa según SUNAT,
+   después de que el courier lo apruebe.
+4. Pulsa **Guardar**.
+
+Después, en cada envío por despachar, el botón **Pedir la guía al courier** crea
+la guía.
+
+<Warning>
+**La guía es real y se cobra en tu cuenta de Shalom.** Siempre la pulsa una
+persona, y la pantalla avisa antes: *«Se crea una guía real y se cobra en tu
+cuenta del courier»*.
+</Warning>
 
 ## Cómo un envío encuentra a su cliente
 
@@ -403,7 +448,7 @@ o el monto. Si el agente se lo dice al cliente lo decide tu manual. Lo que te
 cobra el courier nunca se le dice.
 
 <Warning>
-**«Encontrar cobertura» viene apagada en todos los embudos** y hoy no tiene un
+**«Encontrar cobertura» viene apagada de fábrica** y hoy no tiene un
 interruptor en la pantalla: todavía no se puede encender desde el panel. La
 pantalla Cobertura sí puedes usarla y dejarla lista.
 </Warning>

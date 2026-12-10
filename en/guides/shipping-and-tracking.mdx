@@ -14,7 +14,7 @@ keywords:
   - "cash on delivery collection"
 ---
 
-{/* es-source: guias/envios-y-seguimiento.mdx @ 53e6e92 */}
+{/* es-source: guias/envios-y-seguimiento.mdx @ 36ef14e */}
 
 When your store sells cash on delivery or ships to an agency, the work does not
 end with the sale: you have to tell the customer their order has left, that it
@@ -45,31 +45,58 @@ store chapters (the ones numbered from 101).
 | **Envíos** ("Shipments") | optiMind's parcel queue: to dispatch, requesting waybill, on its way, delivered | The orders your agent closed (covered in [Orders and metrics](/en/guides/orders-and-metrics)) |
 | **Seguimiento** ("Tracking") | The orders from your chats that the connected courier is moving, with their status | Your courier account, matched with your chats |
 | **Guías del courier** ("Courier waybills") | Every waybill in your courier account, to match it with an optiMind shipment | A copy of your courier account's list |
-| **Couriers** | The carriers you use, their connection, their rates and **Cobertura** ("Coverage") | What you declare |
+| **Couriers** | The carriers you use: one card per courier with its status, its connection, its rates and **Cobertura** ("Coverage") | What you connect or declare |
 
 ## Connecting a courier
 
-In **Couriers**, press **Declarar courier** ("Declare courier"), or **Declarar
-el primero** ("Declare the first one") if you have none yet. The **Declarar un
-courier** window opens. What it asks for depends on the courier:
+In **Couriers** there is one card for each courier optiMind already knows
+(**Aliclik**, **Shalom** and **Olva Courier**), with its status and its
+**Conectar** ("Connect") button, and a last card, **Otro courier** ("Another
+courier", *«o tu entrega propia»*, "or your own delivery"). Press **Conectar** on
+yours and its window opens. What it asks for depends on the courier:
 
 | Courier | What it asks for |
 | --- | --- |
-| **A courier with automatic tracking by token** (today, for example, Aliclik, code `aliclik`) | Only the **Token de la API** ("API token") of your courier account |
-| **A courier with automatic tracking by account** (today, for example, Shalom, code `shalom`) | The **Correo de la cuenta** ("Account email") and **Contraseña** ("Password") you use on its website |
+| **Aliclik** (automatic tracking by token, code `aliclik`) | Only the **Token de la API** ("API token") of your Aliclik account |
+| **Shalom** (automatic tracking by account, code `shalom`) | The **Correo de la cuenta** ("Account email") and **Contraseña** ("Password") you use on its website |
 | **Olva Courier** (code `olva`) | Nothing: optiMind connects to Olva with its own account. Tick **Habilitado** and save |
-| **Any other courier** | A lowercase **Código** ("Code"), for example `urbano`, and its account details if you want. It has no automatic tracking |
-| **Entrega propia** ("Own delivery": motorbike, counter) | Only the **Código** |
+| **Any other courier** (the **Otro courier** card) | The **Código del courier** ("Courier code"), lowercase, 2 to 30 characters and no spaces (for example `urbano` or `mi_reparto`), and its account details if you want. It has no automatic tracking |
+| **Entrega propia** ("Own delivery": motorbike, counter) | In **Otro courier**, the code `manual`: the window offers it with *«¿Repartes tú mismo? Usa «manual»»* ("Do you deliver yourself? Use «manual»") and asks for no account or password |
 
-When you create a new one, the window lists the couriers with automatic
-tracking: *«Seguimiento automático disponible: … Basta guardar la credencial de
-la cuenta.»* ("Automatic tracking available: … Just save the account
-credential."). Pressing the name fills in the code for you.
+Every window has the **Habilitado: los envíos pueden usar este courier**
+("Enabled: shipments can use this courier") checkbox. Below it there are
+collapsed sections that show their status on the right; which ones appear
+depends on the courier:
 
-For all of them you will also see the **Habilitado** ("Enabled") checkbox and
-the **Cuándo despacha** ("When it dispatches") block (cut-off time, dispatch
-days, holidays without dispatch). Finish with **Guardar courier** ("Save
-courier").
+- **Seguimiento automático** ("Automatic tracking", *«Cada ~3 h, de día»*):
+  explains what optiMind checks.
+- **Aviso al instante (webhook)** ("Instant notice"), if the courier can notify
+  at once.
+- **Agencias y tarifas** ("Agencies and rates", on Olva), with **Traer
+  agencias** ("Fetch agencies") and **Cotizar tarifas** ("Quote rates").
+- **Horario de despacho** ("Dispatch schedule"): **Hora de corte** (cut-off
+  time), **Días que despacha** (days it dispatches) and **Feriados sin
+  despacho** (holidays without dispatch).
+- **Pedir guías desde optiMind** ("Request waybills from optiMind", *«Apagado»*
+  or *«Encendido»*), on the couriers that can request the waybill: Shalom and
+  Olva.
+
+Finish with **Guardar** ("Save"). With an automatic-tracking courier the window
+stays open after saving, so you can press **Probar conexión**.
+
+Each courier's card tells you in one phrase how it is doing: **Sin conectar**
+(not connected), **Conectado** (connected), **Habilitado, sin credencial**
+(enabled, no credential: you enabled it but the token or password is still
+missing), **Apagado · credencial guardada** (off, credential saved) or
+**Apagado** (off). With the courier connected, pressing its card shows its
+rates, and its **Configurar** ("Configure") button reopens the window. Under the
+cards there are two views: **Cobertura** and **Ver precios** ("See prices", the
+rates map by department).
+
+<Tip>
+Want a short walkthrough with screenshots? See the
+[tutorial: connect Aliclik, Shalom or Olva](/en/guides/tutorial-aliclik-shalom-olva).
+</Tip>
 
 <Warning>
 **Tick the playbook checkboxes BEFORE saving the credential** (with Olva,
@@ -209,6 +236,31 @@ What to know before turning it on:
   anotar la guía** ("It exists: record the waybill", just the number) and **No
   existe** ("It does not exist"). The waybill is not in your Olva panel: write
   to support before choosing.
+
+## Requesting Shalom waybills from optiMind
+
+With Shalom, optiMind can also request the waybill for you. It starts switched
+off and you turn it on in Shalom's window:
+
+1. Open **Pedir guías desde optiMind** and tick **Pedir las guías al courier
+   desde aquí** ("Request the waybills from the courier from here").
+2. In **Agencia desde la que despachas** ("Agency you dispatch from"), type your
+   district and pick your agency from the list: the waybill travels with its
+   number, not with the name.
+3. If you want, type the **RUC del remitente** (sender tax ID). Without a RUC,
+   the waybill goes out in the name of the account holder; with a RUC, in the
+   name of the company according to SUNAT, after the courier approves it.
+4. Press **Guardar**.
+
+After that, on each shipment to dispatch, the **Pedir la guía al courier**
+("Request the waybill from the courier") button creates the waybill.
+
+<Warning>
+**The waybill is real and is charged to your Shalom account.** A person always
+presses the button, and the screen warns you first: *«Se crea una guía real y se
+cobra en tu cuenta del courier»* ("A real waybill is created and charged to your
+courier account").
+</Warning>
 
 ## How a shipment finds its customer
 
@@ -423,7 +475,7 @@ when the rate is 0, or the amount. Whether the agent tells the customer is up to
 your manual. What the courier charges you is never shared.
 
 <Warning>
-**«Encontrar cobertura» comes switched off in every funnel** and today has no
+**«Encontrar cobertura» comes switched off by default** and today has no
 switch on screen: it cannot be turned on from the dashboard yet. You can still
 use the Cobertura screen and get it ready.
 </Warning>
