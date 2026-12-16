@@ -1,0 +1,120 @@
+---
+title: "Community commissions"
+description: "How much a member earns when someone they invited pays their entry: a percentage of the payment or a fixed amount, never more than the price."
+---
+
+{/* es-source: guias/comisiones-de-la-comunidad.mdx @ 0ad7ac5 */}
+
+In your community, every member has a link to invite people. **When an invited
+person pays their entry, the member who invited them earns (level 1), and so does
+the member who invited that member (level 2).** On the **Comisiones**
+(*Commissions*) screen you decide how much each level earns and keep track of what
+you owe and what you have already paid.
+
+<Note>
+**Where it is.** In the left menu, under **Ventas** (*Sales*), pick your funnel in
+the selector. Then, under the **COMUNIDAD** (*Community*) divider, click
+**Comisiones**. (Direct link: `optimind.darkfunnels.ai/comunidad/comisiones`.)
+Only the company owner can change the settings.
+</Note>
+
+<Warning>
+**This is not the [referral network](/en/guides/referral-network).** That network
+rewards your funnel's customers when someone they recommended leaves a deposit.
+The commissions in this guide belong to your **community**: they are created when
+someone pays their entry.
+</Warning>
+
+## Choose how it is calculated
+
+In **Configuración** (*Settings*), under **Entrada a la comunidad** (*Community
+entry*), pick one of two options:
+
+| Option | What each level earns | Example with an S/ 290 entry |
+| --- | --- | --- |
+| **Porcentaje del pago** (*Percentage of the payment*) | A share of what the invited person paid, as a whole number from 0 to 100. | Level 1 at 30 % earns S/ 87. |
+| **Monto fijo** (*Fixed amount*) | The same amount for every paid entry, with up to two decimals. | Level 1 at S/ 60 earns S/ 60. |
+
+Enter both levels and click **Guardar porcentajes** (*Save percentages*) or
+**Guardar montos** (*Save amounts*). You will see the message «Comisiones
+guardadas» (*Commissions saved*).
+
+Both rules apply to both options:
+
+- **Level 2 cannot be higher than level 1.**
+- **A fixed amount cannot exceed the price.** Under **Monto fijo** the panel
+  reminds you of the cap, for example «Hasta S/ 290, el precio.» (*Up to S/ 290,
+  the price*). If you enter more, it will not save and says «La comisión no puede
+  ser mayor que el precio (S/ 290).» (*The commission cannot be higher than the
+  price*).
+
+<Tip>
+**Switching options does not lose your previous values.** When you switch the
+entry from percentage to fixed amount, your percentages stay saved: if you go
+back to **Porcentaje del pago**, they show up again.
+</Tip>
+
+### When someone pays less than the price
+
+With a **fixed amount**, the commission never exceeds what the invited person
+actually paid. If your entry costs S/ 290, level 1 earns S/ 60, and someone joins
+with a coupon and pays S/ 50, **level 1 earns S/ 50**, not S/ 60.
+
+With a **percentage**, the commission is already calculated on what the person
+paid: 30 % of S/ 50 is S/ 15.
+
+### Changes apply going forward
+
+A settings change applies to **new** commissions. Existing ones keep the rule they
+were created with, and the list shows it in the **Por qué** (*Why*) column: «lo
+invitó (30 %)» (invited them, 30 %) or «lo invitó (monto fijo)» (invited them,
+fixed amount).
+
+## Per course
+
+If your community has courses, each one appears under **Por curso** (*Per course*)
+with three options:
+
+- **Como la entrada** (*Same as the entry*): uses the same rule as the community
+  entry. Every course starts this way.
+- **Porcentaje del pago**: its own percentage.
+- **Monto fijo**: its own amount, capped at the price of **that course**.
+
+A course without a price only allows **Como la entrada** or **Porcentaje del
+pago**: under **Monto fijo** you will see «Este curso no tiene precio.» (*This
+course has no price*). To go back to the entry's rule, pick **Como la entrada**
+and click **Usar los de la entrada** (*Use the entry's*).
+
+<Note>
+Today commissions are only created by entry payments. Each course's rule is ready
+for when the course is sold separately.
+</Note>
+
+## What your community sees
+
+On your community's site, the **Gana por referirnos** (*Earn by referring us*) block
+shows how much a member earns for each person they invite who pays their entry.
+With a fixed amount it shows the amount (for example, S/ 60); with a percentage,
+what that percentage comes to on the entry price (for example, S/ 87). If level 1
+is set to 0, the block does not appear.
+
+## From «En espera» to «Pagada»
+
+Above the tabs, one line sums up the current rule: «Por cada entrada pagada: nivel
+1 S/ 60 · nivel 2 S/ 30» (*For each paid entry: level 1 S/ 60 · level 2 S/ 30*).
+Below, commissions are grouped by status:
+
+| Tab | What it holds |
+| --- | --- |
+| **Por pagar** (*To pay*) | Commissions that have waited their days and whose payment you marked as seen. These are what you owe. |
+| **En espera** (*On hold*) | New commissions. Under the status it says what is missing: the days left, or marking the payment with «Lo vi en mi cuenta» (*I saw it in my account*) in **Pagos** (*Payments*). |
+| **Pagada** (*Paid*) | The ones you marked as paid, with their receipt. |
+| **Anulada** (*Voided*) | The ones from a payment that was revoked. |
+
+The waiting days are set in **Configurar** (*Configure*), under **Días de espera de
+la comisión** (*Commission waiting days*): from 1 to 90, 7 by default.
+
+To pay a commission, transfer the money to the person and, in **Por pagar**, click
+**Marcar como pagada** (*Mark as paid*). Upload the receipt (PNG, JPG or WebP) and
+confirm. This step cannot be undone. Afterwards, **Ver comprobante** (*View
+receipt*) opens it whenever you need it.
