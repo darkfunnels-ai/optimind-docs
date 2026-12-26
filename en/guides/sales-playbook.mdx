@@ -10,7 +10,7 @@ keywords:
   - "WhatsApp sales automation script"
 ---
 
-{/* es-source: guias/manual.mdx @ ce1cf7a */}
+{/* es-source: guias/manual.mdx @ 6bcda53 */}
 
 The playbook is your agent's script. It is not internal documentation: it is
 what your agent obeys, word for word, every time a customer writes. The screen
@@ -1101,8 +1101,9 @@ accept only the pieces you are interested in, chapter by chapter, or use
 the changes in the editor, as if you had written them, and you have to click
 **«Guardar cambios»** for them to go in. You can look at them without fear of
 breaking anything: if they do not convince you, **Descartar** leaves it
-as it was. Careful: **Probar** answers with the saved playbook, so to test what
-you restored you have to save it first.
+as it was. And before deciding you can click **Probar** (*Test*): the test chat
+answers with what you restored without saving it. If restoring removes a
+chapter or changes its number, the chat will ask you to save first.
 </Note>
 
 In the Historial — and in the review of the copilot's proposals — the chapter's
@@ -1409,8 +1410,9 @@ The **Probar** button in the bar opens, next to the document, a test chat with
 your agent that looks like your customer's WhatsApp: your salesperson's photo
 and name at the top, **«en línea»** (*online*) or **«escribiendo…»**
 (*typing…*), and the bubbles over the wallpaper. You write as if you were the
-customer and the agent answers with the **saved** playbook: it is the same
-engine that serves WhatsApp, but nothing goes out over WhatsApp.
+customer and the agent answers with the playbook as you have it on screen,
+**even if you have not saved it**: it is the same engine that serves WhatsApp,
+but nothing goes out over WhatsApp.
 
 <Frame caption="The test phone next to the document: at the top, the chapter selector and the restart button; in the thread, the trace with the chapter and the tools the agent used.">
   <img src="/images/manual/04-probar.png" alt="WhatsApp-style test chat docked to the playbook: in the header, Sofía en línea (online), the 1 · Saludo (Greeting) selector and the restart button; in the thread, a customer asks for polo shirts in size M, the agent answers, below it the tools it used and the move to Capítulo 2 · En venta (Chapter 2 · On sale)" />
@@ -1430,10 +1432,31 @@ to it. Under the phone, a line says which chapter it is in now.
 - **Probar desde aquí**, in the ⋯ menu of a chapter heading, does the same with
   that chapter.
 - Closing and reopening **Probar** keeps the thread you had.
-- If you have **unsaved changes**, the phone says so: *«Probando la versión
-  guardada. Tienes cambios sin guardar.»* (*Testing the saved version. You have
-  unsaved changes.*) The agent does not see them until you save. **Guardar y
-  probar** (*Save and test*) saves and carries on.
+
+### Testing a change without saving it
+
+Change a price, a sentence or a rule and click **Probar** without saving. The
+phone tells you at the top: *«Probando con tus cambios sin guardar. Tus clientes
+siguen con la versión guardada.»* (*Testing with your unsaved changes. Your
+customers are still on the saved version.*) Only the test chat uses the change;
+on WhatsApp your agent stays the same until you click **Guardar cambios** (*Save
+changes*).
+
+<Frame caption="A price changed and not saved: the test chat already answers with S/ 49, and the notice reminds you that customers are still on the saved version.">
+  <img src="/images/manual/11-probar-sin-guardar.png" alt="Playbook of a clothing store with the polo shirt price changed to S/ 49 and the Guardar cambios (Save changes) button pending; on the right, the test chat with the notice that it is testing with unsaved changes and the agent's answer with the new price" />
+</Frame>
+
+- **Keep editing.** You do not have to close the chat: your next message already
+  uses the last thing you wrote.
+- **Compare.** **Probar la guardada** (*Test the saved one*) lets you talk to the
+  version that serves your customers today, and **Probar mis cambios** (*Test my
+  changes*) goes back to yours. The thread stays where it was; to compare from
+  scratch, click **Reiniciar**.
+- **Convinced?** Click **Guardar cambios**. If not, **Descartar** (*Discard*)
+  leaves it as it was.
+- **When you have to save first.** If you deleted a chapter or changed its
+  number, the phone tells you and tests the saved version. **Guardar y probar**
+  (*Save and test*) saves and carries on.
 
 <Note>
 The test thread is real: it consumes balance like any conversation and your
