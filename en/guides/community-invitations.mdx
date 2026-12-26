@@ -3,7 +3,7 @@ title: "Community invitations"
 description: "Invite your customers to your community from an Excel file, choose which day each invitation goes out, and see how each person is doing."
 ---
 
-{/* es-source: guias/invitaciones-a-la-comunidad.mdx @ 969a84f */}
+{/* es-source: guias/invitaciones-a-la-comunidad.mdx @ 64dd033 */}
 
 In **Invitaciones** (*Invitations*) you upload a list of people and your agent
 writes to each one on WhatsApp to invite them to your community. **You choose the
@@ -14,8 +14,8 @@ protect your number. You can upload the whole week's invitations today.
 **Where it is.** In the left menu, under **Ventas** (*Sales*), pick your funnel in
 the selector. Then, under the **COMUNIDAD** (*Community*) divider, click
 **Invitaciones**. (Direct link: `optimind.darkfunnels.ai/comunidad/invitaciones`.)
-Only the owner and the community's administrators can invite, move, pause and
-change the limit. Everyone else can see the list.
+Only the owner and the community's administrators can invite, edit, move, pause
+and change the limit. Everyone else can see the list.
 </Note>
 
 <Frame caption="Invitations, with sample data. At the top, how sending is going and the week; below, that day's people: first the ones about to go out.">
@@ -56,6 +56,7 @@ say how many went out («38 enviadas», *38 sent*).
 | **turno** (*turn*) | Their place in that day's queue, or how long until it goes out. If it already went out, the time it was sent, answered or joined. |
 | **última interacción** (*last interaction*) | How long ago the last message of that conversation was. |
 | **contexto** (*context*) | What you told the agent about that person. |
+| **frase de apertura** (*opening line*) | The line you wrote for that person. **«—»** = you did not write one. If it does not fit, hover over it to read it. |
 | **invitado** (*invited*) | The day you uploaded them. |
 
 If you are an administrator, clicking a row that has a conversation opens the chat
@@ -225,6 +226,29 @@ Each queued person's row also has:
   it is your funnel's «No molestar» (*Do not disturb*) time, it goes out when that ends.
 - **Quitar** (*Remove*), in the three-dot menu: they are not written to and stop counting
   as invited. You can invite them again later.
+
+## Fix the number, the context or the opening line
+
+While someone is still **En cola** (*Queued*) you can fix their invitation without
+removing it: in their row, open the three-dot menu and click **Editar** (*Edit*).
+
+<Frame caption="Editing a queued invitation, with sample data.">
+  <img src="/images/comunidad/06-editar.png" alt="Window «Editar la invitación de Rosa Medina» with the fields País, WhatsApp, Contexto de la invitación and Frase de apertura, their character counters and the Cancelar and Guardar buttons" />
+</Frame>
+
+- **You can change** the country and number, the context (up to 500 characters) and the
+  opening line (up to 300).
+- **Guardar** (*Save*) **does not send anything.** The person keeps their day and their
+  place in the queue.
+- **If you change the number,** the free entry and the pass move to the new one. That
+  number is checked just like when you invite: if it does not exist, is already a
+  member, already has a live invitation, belongs to your team or asked not to be
+  messaged, it is not saved and the screen tells you why.
+- **The name and the title (Sr., Sra.) cannot be edited,** because they are written on
+  the pass. To change them, remove the person and invite them again.
+
+Once the invitation has gone out, **Editar** no longer shows up: the agent has already
+written to them.
 
 ## The daily limit
 
