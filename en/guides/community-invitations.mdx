@@ -1,0 +1,275 @@
+---
+title: "Community invitations"
+description: "Invite your customers to your community from an Excel file, choose which day each invitation goes out, and see how each person is doing."
+---
+
+{/* es-source: guias/invitaciones-a-la-comunidad.mdx @ 969a84f */}
+
+In **Invitaciones** (*Invitations*) you upload a list of people and your agent
+writes to each one on WhatsApp to invite them to your community. **You choose the
+day; the agent chooses the time**, leaving 3 to 5 minutes between messages to
+protect your number. You can upload the whole week's invitations today.
+
+<Note>
+**Where it is.** In the left menu, under **Ventas** (*Sales*), pick your funnel in
+the selector. Then, under the **COMUNIDAD** (*Community*) divider, click
+**Invitaciones**. (Direct link: `optimind.darkfunnels.ai/comunidad/invitaciones`.)
+Only the owner and the community's administrators can invite, move, pause and
+change the limit. Everyone else can see the list.
+</Note>
+
+<Frame caption="Invitations, with sample data. At the top, how sending is going and the week; below, that day's people: first the ones about to go out.">
+  <img src="/images/comunidad/01-invitaciones.png" alt="Invitaciones screen with the status line «Siguiente mensaje en 3:05», the Pausar envíos, Pases and Invitar a la comunidad buttons, the notice «2 del mar 29 no salieron y pasaron al mié 30», the week with the room left each day, the status tabs and the table of people" />
+</Frame>
+
+## The screen, top to bottom
+
+### How sending is going
+
+The first line says what is happening right now: how long until the next message
+(«Siguiente mensaje en 3:05», *next message in 3:05*), how many went out today,
+how many people you have invited in total, how many replied and how many joined.
+At the end you see today's AI cost and what it would cost to send what is still
+queued.
+
+If sending is stopped, it says **«Envíos en pausa»** (*Sending paused*) or the
+reason it paused on its own.
+
+### The week
+
+Each day shows how many invitations it has and how many fit: **«35/40»** means 35
+people out of a maximum of 40. A day with no room says «lleno» (*full*). Past days
+say how many went out («38 enviadas», *38 sent*).
+
+- **Click a day** to see only that day's people. The list always opens on today.
+- **Todos los días** (*Every day*) removes that filter.
+- The arrows take you to the **Semana anterior** (*Previous week*) and the
+  **Semana siguiente** (*Next week*).
+
+### The table
+
+| Column | What it says |
+| --- | --- |
+| **persona** (*person*) | Their WhatsApp photo, name and number. **«nuevo»** (*new*) = they have never written to your number. **«sin regalo»** (*no gift*) = you invited them without the free entry. |
+| **estado** (*status*) | Where their invitation stands. They are all in the table below. |
+| **envío** (*sending*) | The day it goes out or went out. **«jue 31 ← mié 30»** means their day was Wednesday the 30th and it moved to Thursday the 31st: hover over it to see why. **«lo antes posible»** (*as soon as possible*) = it has no fixed day. |
+| **turno** (*turn*) | Their place in that day's queue, or how long until it goes out. If it already went out, the time it was sent, answered or joined. |
+| **última interacción** (*last interaction*) | How long ago the last message of that conversation was. |
+| **contexto** (*context*) | What you told the agent about that person. |
+| **invitado** (*invited*) | The day you uploaded them. |
+
+If you are an administrator, clicking a row that has a conversation opens the chat
+on the side, without leaving the screen.
+
+<Accordion title="Why does someone show their initials instead of their photo?">
+Because WhatsApp did not give us their photo. That happens when the person keeps it
+private or has none. For someone who has never written to you, we look for it when
+their invitation goes out, so seeing their initials while they are queued is
+normal.
+</Accordion>
+
+### The statuses
+
+| Status | What it means |
+| --- | --- |
+| **En cola** (*Queued*) | The agent is going to write to them. They are waiting for their day and their turn. |
+| **Enviado** (*Sent*) | The agent wrote to them and they have not replied yet. |
+| **Sin escribirle** (*Not contacted*) | They are not written to: the agent recognizes them when they write. |
+| **Respondió** (*Replied*) | They are already talking to the agent. |
+| **Entró** (*Joined*) | They are already in your community. |
+| **No se pudo** (*Failed*) | The message did not arrive. |
+| **Omitido** (*Skipped*) | They were not written to. Hover over it to see why. |
+| **Vencida** (*Expired*) | Their time ran out before they joined. |
+
+The tabs above the table show only the people in one status, within the day you
+have selected.
+
+## Invite a list of people
+
+Click **Invitar a la comunidad** (*Invite to the community*). There are three
+steps: **Personas** (*People*), **Revisar** (*Review*) and **Confirmar**
+(*Confirm*). Nothing is saved or sent until the last button.
+
+<Steps>
+  <Step title="Choose what each person gets">
+    - **Mensaje del agente** (*Agent's message*): always included. Your agent writes
+      it using the entry chapter of the «Comunidad» group in your playbook.
+    - **Entrada regalada** (*Gifted entry*): checked by default. The person gets in
+      free for 4 hours from when the message arrives. The hours between 10 p.m. and
+      8 a.m. do not count.
+    - **Pase de invitación** (*Invitation pass*): a picture with the person's name. If
+      you have it turned on, it is made for you in the **Revisar** step.
+    - **Otros archivos por persona** (*Other files per person*): optional, to send
+      each one a different file, for example their quote.
+  </Step>
+  <Step title="Choose which day they go out">
+    In **Día de envío de esta lista** (*Sending day for this list*) enter the date:
+    today or any of the next 21 days. It is repeated in words next to it («Jueves 31
+    de diciembre») so you can confirm it is right. **If you leave it empty, they go
+    out as soon as possible:** starting today, on the first day with room.
+
+    <Frame caption="Step 1, with sample data: what each person gets and which day the list goes out.">
+      <img src="/images/comunidad/03-que-recibe-y-que-dia.png" alt="First step of Invitar a la comunidad: Mensaje del agente, Entrada regalada checked, Pase de invitación, Otros archivos por persona and the Día de envío de esta lista field with 31/12/2026 and «Jueves 31 de diciembre»" />
+    </Frame>
+  </Step>
+  <Step title="Load the people">
+    With **Importar Excel** (*Import Excel*), with **Pegar desde una hoja** (*Paste
+    from a sheet*) or by hand with **Agregar fila** (*Add row*). Up to **1000 people
+    per list**.
+
+    <Frame caption="The list once loaded, with sample data. The counters say how many characters you have used.">
+      <img src="/images/comunidad/04-a-quien-invitas.png" alt="«A quién invitas» table with the columns País, WhatsApp, Trato, Nombre, Contexto de la invitación, Frase de apertura and Fecha de envío, and the buttons Descargar plantilla, Importar Excel, Pegar desde una hoja and Agregar fila" />
+    </Frame>
+  </Step>
+  <Step title="Review and fix">
+    Click **Revisar**. You will see which day each person goes out and which rows have
+    a problem. Fix them right there, then click **Revisar de nuevo** (*Review again*).
+    Whatever you do not fix is left out.
+  </Step>
+  <Step title="Confirm">
+    Click **Seguir con … personas** (*Continue with … people*), read the summary and
+    click **Invitar a … personas** (*Invite … people*). Only then are they saved. If
+    they carry a pass, **do not close the tab** until «Guardando los pases» (*Saving
+    the passes*) finishes.
+  </Step>
+</Steps>
+
+### The Excel columns
+
+Click **Descargar plantilla** (*Download template*) to get the sheet with its
+headers and a sample row. You can upload an `.xlsx`, `.xls` or `.csv` file of up to
+5 MB. The order of the columns does not matter, but the headers do.
+
+| Column | What goes in it | Required? |
+| --- | --- | --- |
+| **País** (*Country*) | The country code: `+51`, `+591`… | Yes, unless the number already starts with «+». |
+| **WhatsApp** | The person's number. | Yes |
+| **Nombre** (*Name*) | What they are called. Up to 80 characters. | No |
+| **Contexto de la invitación** (*Invitation context*) | What the agent should know before writing: «Took the March course». Up to 500 characters. | No |
+| **Frase de apertura** (*Opening line*) | A line of yours for that person, which the agent says when your playbook asks for it. Up to 300 characters. Links and some symbols are removed. | No |
+| **Trato** (*Form of address*) | «Sr.», «Sra.» or empty. It is used on the pass. | No |
+| **Fecha de envío** (*Sending date*) | That person's day, as `DD/MM/YYYY`. **It wins over the list's day.** Empty = the list's day. | No |
+
+<Tip>
+**One sheet for the whole week.** Write each person's day in **Fecha de envío** and
+upload it once. There is no need to split it into several lists.
+</Tip>
+
+**Does your sheet have more columns?** They are not lost. They show up under **Otras
+columnas de tu hoja** (*Other columns in your sheet*), unchecked: check up to 12 that
+the agent should know about.
+
+**Is there someone who should not be written to?** Add a column called **¿Le escribe
+el agente?** (*Does the agent write to them?*) to your Excel file and put «No» in
+their row. They are recorded, and the agent recognizes them when they write. Without
+that column, the agent writes to everyone.
+
+### What «Revisar» tells you
+
+<Frame caption="Review, with sample data: Thursday filled up, so one person moved to Friday. Row 5 has an incomplete number.">
+  <img src="/images/comunidad/05-revisar.png" alt="Revisar step with «6 listas · 1 por corregir», the «Qué día sale cada una» box with Thursday the 31st full and Friday the 1st with room for 39, the notice «1 persona pasa a otro día porque el suyo se llena» with her name, and the table with row 5 to be fixed" />
+</Frame>
+
+- **Qué día sale cada una** (*Which day each one goes out*): how many people each day
+  already had, how many are added and how much room is left.
+- **Who moves to another day,** by name.
+- **Lista** (*Ready*), **Por corregir** (*To fix*) or **Se omite** (*Skipped*), row by
+  row.
+
+| If it says… | What to do |
+| --- | --- |
+| **Falta el país** or **El número no existe para ese país** | Fix the country or the number. |
+| **Repetido** | The same number is in another row: keep only one. |
+| **El contexto pasa de 500 letras** or **La frase de apertura pasa de 300 letras** | Shorten the text. |
+| **La fecha de envío va como DD/MM/AAAA** | Write the day like this: `30/12/2026`. |
+| **La fecha de envío va de hoy a 21 días adelante** | Choose a closer day. |
+| **No queda sitio en los próximos 21 días** | Raise the daily limit or remove someone from the queue. |
+| **Se omite** | Nothing to do. It is one of your team's numbers, they are already a member, they already have a valid invitation, or they asked not to receive messages. |
+
+## If a day fills up
+
+The first people on the list stay on that day and **the rest move on their own to the
+next day with room**. You see them by name before inviting. Whatever moves on its own
+never lands on a Sunday; if you choose a Sunday yourself, it is respected.
+
+**Example:** Wednesday already has 35 of 40 and you load 10 people for that day. 5 go
+out on Wednesday and the other 5 move to Thursday.
+
+## If something did not go out on its day
+
+It can happen if sending was paused, if your WhatsApp got disconnected or if there was
+not enough time. When the day changes, whatever did not go out moves to the first day
+with room. **Nobody else is moved.**
+
+You find out in two ways:
+
+- A notice on this screen, for example «2 del mar 29 no salieron y pasaron al mié 30».
+  Click **Ver quiénes** (*See who*) to read the reason and the names.
+- A WhatsApp from Kipu to the owner, if your company uses it: **one a day at most**, and
+  only if something changed.
+
+## Change the day of someone who is queued
+
+Check one or more people who are **En cola**, choose the date in **Nuevo día de envío**
+(*New sending day*) and click **Mover** (*Move*). If that day fills up, the ones that do
+not fit move to the next one with room, and the screen tells you who.
+
+<Frame caption="Two people checked, with sample data: the tabs give way to «Mover de día».">
+  <img src="/images/comunidad/02-mover-de-dia.png" alt="Two queued rows checked and the bar «Mover de día: 2 personas elegidas» with the Nuevo día de envío field and the Mover and Cancelar buttons" />
+</Frame>
+
+Each queued person's row also has:
+
+- **Enviar ahora** (*Send now*): the agent writes to them right away, without waiting for
+  their turn. It counts toward today's limit and frees their place on the other day. If
+  it is your funnel's «No molestar» (*Do not disturb*) time, it goes out when that ends.
+- **Quitar** (*Remove*), in the three-dot menu: they are not written to and stop counting
+  as invited. You can invite them again later.
+
+## The daily limit
+
+It starts at **40 invitations a day**. To change it, click **Límite 40 · Cambiar**
+(*Limit 40 · Change*) and enter a number **from 1 to 100**. If you lower it, before
+saving you see how many people change days and where they move.
+
+<Warning>
+**Above 40 the risk goes up.** Writing to many people who have never written to you can
+make WhatsApp block your number. Raise it little by little.
+</Warning>
+
+The agent only writes outside your funnel's «No molestar» hours, which you change in
+[Funnel settings](/en/guides/funnel-settings#behavior).
+
+## Pause and resume
+
+**Pausar envíos** (*Pause sending*) stops everything: whatever you upload during the pause
+also stays queued. **Reanudar envíos** (*Resume sending*) starts **the whole queue** again,
+not just the latest list. Look it over before you click.
+
+Sending pauses on its own, to protect your number, when:
+
+- your WhatsApp gets disconnected;
+- the last two messages did not arrive;
+- someone asks not to receive more messages.
+
+The first line tells you which one it was. Fix it and click **Reanudar envíos**.
+
+## If you cannot invite
+
+The **Invitar a la comunidad** button stays off until everything is ready. A yellow notice
+tells you what is missing:
+
+| The notice says… | What to do |
+| --- | --- |
+| El manual todavía no tiene el grupo «Comunidad» | Create it in the [playbook](/en/guides/sales-playbook), under **Avanzado → Duplicar capítulos para la comunidad…** (*Advanced → Duplicate chapters for the community…*). |
+| «Invitados de la comunidad» está apagado | Turn it on in the playbook, under the «Comunidad» group's label. |
+| El agente todavía no ve esta comunidad | Publish your community and ask support to turn on «El agente sabe quién entró». |
+
+If it says **«Envíos apagados»** (*Sending is off*), you can still upload your list, but
+everyone stays **En cola** and no message goes out until sending is turned on.
+
+## Where to go next
+
+- [Community commissions](/en/guides/community-commissions): how much a member earns when
+  someone they invited pays their entry.
+- [Conversations](/en/guides/conversations): where you follow the chat with each person.
