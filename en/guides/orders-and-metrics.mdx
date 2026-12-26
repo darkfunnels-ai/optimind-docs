@@ -10,7 +10,7 @@ keywords:
   - "attributed revenue"
   - "shipments and couriers"
 ---
-{/* es-source: guias/pedidos-y-metricas.mdx @ da42181 */}
+{/* es-source: guias/pedidos-y-metricas.mdx @ cf6c65d */}
 
 Your agent closes the sale in the chat. From there on the work is yours: get
 paid, dispatch and know whether the month is going well. This guide is the tour
@@ -1010,24 +1010,27 @@ type **BORRAR** ("DELETE") to confirm.
 ## Results: what each number really measures
 
 `optimind.darkfunnels.ai/resultados`. It is the "how is my business doing"
-screen.
+screen. From top to bottom: the score and where its points come from, **Qué
+revisar** ("What to check") and the figures, in two rows: **Lo que logró**
+("What it achieved") and **Cómo se atendió** ("How customers were served").
 
 At the top there are three controls: the **period**, the **scope** and, if it
 applies, the **country**. The scope is two tabs: the one carrying the name of
 your selected funnel and **Toda la organización** ("The whole organization").
-The verdict writes out what you are looking at, for example *«Veredicto · Moda
-Sol · 120 conversaciones»* ("Verdict · Moda Sol · 120 conversations").
+Above the score it says what you are looking at, for example *«Moda Sol»*, and
+below it what happened, in one line: *«120 conversaciones nuevas, 9 ventas y
+S/ 1,240.00.»* ("120 new conversations, 9 sales and S/ 1,240.00.").
 
 <Warning>
 **Do not try to reconcile the two views.** The sum of your funnels individually
 does NOT give the "Toda la organización" ("The whole organization") number, and
 that is on purpose: a conversation that was not assigned to any funnel does not
 belong to any of them, but it does count in the organization's total. And
-percentages and latency do not add up.
+percentages and times do not add up.
 </Warning>
 
-<Frame caption="Resultados with Semana 43 (week 43) and the «Toda la organización» (Whole organization) scope: the 0-to-100 verdict (here 77, «Bueno», Good) and the «Resultado de venta» (Sales outcome) cards. The «Operativo» (Operational) and «Calidad» (Quality) groups show no cards here.">
-  <img src="/images/apps/06-resultados-con-datos.png" alt="Dashboard Resultados screen with the week selector, the Toda la organización scope, the verdict 77 «Bueno» and the Tasa de conversión, Conversiones and Ingreso atribuido cards" />
+<Frame caption="Resultados for one funnel over a week: the 0-to-100 score with its points, what is worth checking and the figures with their change and chart.">
+  <img src="/images/apps/06-resultados-con-datos.png" alt="Dashboard Resultados screen: the score with the sentence «Atiende bien, pero convierte poco», the points for Convierte, Atiende and Conversa, the Qué revisar list and the Lo que logró cards" />
 </Frame>
 
 ### The date selector
@@ -1040,11 +1043,16 @@ time it opens on **Esta semana** ("This week"). After that it remembers, in that
 browser, the last period you chose. The most that can be asked for is a little
 under 400 days.
 
+The days are your business's: they start and end at midnight in the **time zone**
+you chose in **Configuración** ("Settings"), wherever you are looking from.
+
 <Note>
-**The "change against the previous period" is calculated by shape, not by
-days.** The previous period for March is February — 28 days —, not "March minus
-31 days". That is why the change percentage does not add up if you try to
-reproduce it with a subtraction by hand.
+**What it is compared with.** Above the cards it says so, with dates:
+*«Comparado con la semana anterior hasta esta misma altura (14–19 dic)»*
+("Compared with the previous week up to this same point"). A period that has not
+finished is compared with the previous one **up to the same point**, not whole.
+And the previous one goes by shape, not by days: March's is February, not "March
+minus 31 days".
 </Note>
 
 ### Filtering by country
@@ -1052,10 +1060,10 @@ reproduce it with a subtraction by hand.
 If the customers in the scope are from two or more countries, a **Todos los
 países** ("All countries") button appears next to the period. Choose one and
 **all the figures and their charts are trimmed to that country's customers**:
-conversations, sales, quality and what the agent did in those conversations
-(handovers, tools and latency). The verdict says so, for example *«Veredicto ·
-Moda Sol · Bolivia · 40 conversaciones»* ("Verdict · Moda Sol · Bolivia · 40
-conversations") (with its flag).
+conversations, sales, quality and what the agent did in those conversations.
+Above the score it says so, for example *«Moda Sol · Bolivia»* (with its flag).
+**Qué revisar** ("What to check") cannot be split by country: with one chosen,
+it does not show.
 
 - The country is the customer's (that of their number), not your business's.
 - The list carries no counts, on purpose: here the figures belong to the period.
@@ -1064,29 +1072,40 @@ conversations") (with its flag).
 
 ### The big number
 
-A verdict from 0 to 100 with three bands: **Bueno** ("Good", 75 or more),
-**Regular** ("Fair", 50 to 74) and **Malo** ("Poor", under 50). It is not a mark
-the AI gives: it is a weighted average of the seven indicators below, with these
-weights:
+A score from 0 to 100 with three bands: **Bueno** ("Good", 75 or more),
+**Regular** ("Fair", 50 to 74) and **Malo** ("Poor", under 50). The AI does
+not give it: it is a weighted average of the seven indicators below. Each one
+gives all its points on reaching its target, and a share of them if it falls
+short:
 
-| Indicator | Weight |
-| --- | --- |
-| Tasa de conversión ("Conversion rate") | 30 % |
-| Latencia de respuesta ("Response latency") | 13 % |
-| Conversiones ("Conversions") | 12 % |
-| Derivación a humano ("Handover to a human") | 12 % |
-| Calidad de venta ("Sales quality") | 12 % |
-| Éxito de herramientas ("Tool success") | 11 % |
-| Ingreso atribuido ("Attributed revenue") | 10 % |
+| Indicator | Points | Target |
+| --- | --- | --- |
+| Tasa de conversión ("Conversion rate") | 30 | 20 conversions per 100 new conversations |
+| Tiempo de respuesta ("Response time") | 13 | 1 minute or less |
+| Conversiones ("Conversions") | 12 | 25 in the period |
+| Pasó a una persona ("Passed to a person") | 12 | None |
+| Calidad de venta ("Sales quality") | 12 | A mark of 100 |
+| Acciones sin fallo ("Actions without failures") | 11 | All of them |
+| Ingresos ("Revenue") | 10 | 1,000 in the currency of your sales |
+
+Next to the score you see the points in three groups: **Convierte** ("Converts":
+rate, conversions and revenue), **Atiende** ("Serves": time, handovers and
+actions) and **Conversa** ("Talks": quality). **Cómo se calcula la nota** ("How
+the score is calculated") opens the detail.
+
+<Note>
+**The targets are the same for a day as for a year.** That is why, looking only
+at **Hoy** ("Today"), it is normal to score lower than looking at the month.
+Compare scores from the same kind of period.
+</Note>
 
 Indicators that could not be calculated are discarded and their weight is
-shared out among the rest. **Ingreso atribuido** ("Attributed revenue") is also
-discarded when there were sales in more than one currency during the period,
+shared out among the rest. **Ingresos** ("Revenue") is also discarded when there were sales in more than one currency during the period,
 because that sum would not mean anything.
 
 <Note>
 **When it does not grade you.** If in the period there was not a single new
-conversation or a single conversion, instead of the verdict you see a notice
+conversation or a single conversion, instead of the score you see a notice
 that tells you why. For example, *«Sin actividad en este período»* ("No activity
 in this period") (with a button to see the last 90 days, if you chose a shorter
 period) or *«Conecta WhatsApp para empezar a medir»* ("Connect WhatsApp to start
@@ -1094,12 +1113,29 @@ measuring"). It is deliberate: we do not want to grade an agent badly when it
 simply had nobody to talk to.
 </Note>
 
+### What to check
+
+**Qué revisar** ("What to check") turns the figures into something you can fix:
+up to three mistakes your agent repeated in the period (in three conversations or
+more), with how many chats and a **Ver un ejemplo** ("See an example") button
+that opens the exact message. When you open it, the request to correct the
+playbook is left written in the assistant, **not sent**. If your agent passed 10 %
+of its chats or more to your team, it says so too, with **Ver los que esperan
+respuesta** ("See the ones waiting for a reply").
+
+<Warning>
+**An automatic review finds these and it can be wrong.** Look at the example
+before changing the playbook.
+</Warning>
+
 ### The seven indicators, without frills
 
-They are grouped in three blocks: **Resultado de venta** ("Sales outcome" —
-Conversion rate, Conversions, Attributed revenue), **Operativo** ("Operational"
-— Handover to a human, Tool success, Response latency) and **Calidad**
-("Quality" — Sales quality).
+Each card gives the figure, how many cases it comes from (*«271 de 2,069 que
+atendió»*, "271 of the 2,069 it served"), how much it changed and what it was
+before, and how it was spread over the period: point at or tap a bar to read its
+day and its value. Days still to come have no bar. The first card,
+**Conversaciones nuevas** ("New conversations"), counts people who wrote for the
+first time; it gives no points.
 
 This table is the most important thing on this page. There are indicators whose
 name suggests one thing and which measure another:
@@ -1107,11 +1143,11 @@ name suggests one thing and which measure another:
 | Indicator | What it really measures | When NOT to trust it |
 | --- | --- | --- |
 | **Tasa de conversión** ("Conversion rate") | The outcomes recorded in the period divided by the **new** conversations of the period | **It can go over 100 %** and that is not an error: a sale made today can close on a chat that started last week. It is shown raw on purpose |
-| **Conversiones** ("Conversions") | **All** the outcomes of the period: sales, appointments, services and leads. Voided ones and your test chat are left out | If your funnel books appointments or captures leads, **these are not sales**. The number is bigger than what you sold |
-| **Ingreso atribuido** ("Attributed revenue") | The sum of the amounts of those outcomes, **in the currency they were recorded in**, not in dollars | An appointment or a service with an amount also swells the number. And if the period crossed two currencies, the number comes out with no symbol, with no comparison and with the note *«varias monedas — sin convertir»* ("several currencies — not converted") |
-| **Derivación a humano** ("Handover to a human") | Of the conversations your agent genuinely worked, in how many it tried to pass you the chat. Less is better, and it does not go above 100 % | It is **a ceiling, not an exact figure**: attempts the system rejected or that changed nothing count just the same. Real handovers may be fewer |
-| **Éxito de herramientas** ("Tool success") | Of the actions your agent tried to carry out (search the catalog, book, record a sale), how many went well | The ones the system stopped on policy grounds count as failures, on purpose. If it drops, your playbook is asking it for things it cannot do |
-| **Latencia de respuesta** ("Response latency") | The **median** time from the customer's last message to the first reply, including the agent's deliberate wait | It only measures replies to a customer. The reminders and re-engagement the agent sends on its own are left out, so a campaign does not wreck the number |
+| **Conversiones** ("Conversions") | **All** the outcomes of the period: sales, appointments, services and leads. Voided ones and your test chat are left out | If your funnel books appointments or captures leads, **not all of them are sales**: below the number it says how many there are of each kind |
+| **Ingresos** ("Revenue") | The sum of the amounts of those outcomes, **in the currency they were recorded in**, not in dollars | An appointment or a service with an amount also swells the number. And if the period crossed two currencies, each one comes out separately, with no comparison and with the note *«varias monedas — sin convertir»* ("several currencies — not converted") |
+| **Pasó a una persona** ("Passed to a person") | Of the conversations your agent served in the period, the ones it passed to your team. Less is better, and it does not go above 100 % | It is measured over **all** the ones it served, including those that started earlier: that is why it does not match the new conversations |
+| **Acciones sin fallo** ("Actions without failures") | Of the actions your agent tried to carry out (search the catalog, book, record a sale), how many went well | The ones the system stopped on policy grounds count as failures, on purpose. If it drops, your playbook is asking it for things it cannot do |
+| **Tiempo de respuesta** ("Response time") | The **median** time from the customer's last message to the first reply, including the agent's deliberate wait | It only measures replies to a customer. The reminders and re-engagement the agent sends on its own are left out, so a campaign does not wreck the number |
 | **Calidad de venta** ("Sales quality") | A 0-to-100 mark that an AI judge gives on the conversation: whether it qualifies the customer before offering, whether it persuades, whether it stays in character and whether it closes with a next step | The platform gives it on its own; it is not switched on from the dashboard. It only marks conversations of 6 messages or more, that have been still for 2 hours and are from the last 72 hours, and it does not repeat the same one within 24 hours. If your account runs out of balance, it does not mark. **In a slow period it can come out empty** |
 
 ### How to read a card with no data
@@ -1119,20 +1155,21 @@ name suggests one thing and which measure another:
 <Note>
 **A dash means "there is no data". A 0 means "there is data and it is zero".**
 No fake 0 is painted in to fill the gap. When the data is missing, the card's
-value is a dash **—** and where the comparison with the previous period would go
-it says *«sin datos»* ("no data").
+value is a dash **—** and below it says *«Sin datos en este período»* ("No data in
+this period"). If what is missing is the previous period, it says *«Sin datos de
+antes»* ("No earlier data").
 
-**Ingreso atribuido** ("Attributed revenue") with several currencies is the case
-apart: the card stays on — there is data — and what it says is *«sin comparar»*
-("no comparison").
+**Ingresos** ("Revenue") with several currencies is the case apart: the card
+stays on — there is data — and what it says is *«Sin comparar: cambian las
+monedas»* ("Not compared: the currencies change").
 </Note>
 
 <Check>
 **Your test chat does not count as a conversation or as a sale.** Neither the
 conversations nor the conversions of the simulation go into Resultados. Careful:
-what your agent does in those tests can weigh on **Derivación a humano**
-("Handover to a human"), **Éxito de herramientas** ("Tool success") and
-**Latencia de respuesta** ("Response latency"). Your balance is another matter:
+what your agent does in those tests can weigh on **Pasó a una persona**
+("Passed to a person"), **Acciones sin fallo** ("Actions without failures") and
+**Tiempo de respuesta** ("Response time"). Your balance is another matter:
 your agent answers the test turns, and that
 [consumes credits](/en/getting-started/credits-and-top-ups) like any other turn.
 </Check>
@@ -1155,8 +1192,8 @@ are for.
   <img src="/images/inicio/03-graficas.png" alt="Home charts section with Personas nuevas, Facturación and Avance por capítulo" />
 </Frame>
 
-**Facturación** ("Revenue") adds up the same as **Ingreso atribuido**
-("Attributed revenue") in Resultados (the recorded, non-voided amounts),
+**Facturación** ("Revenue") adds up the same as **Ingresos** ("Revenue") in
+Resultados (the recorded, non-voided amounts),
 separated by currency: it does not add soles to dollars. One difference: there
 the sales your test chat records also go in, which Resultados leaves out.
 [Your first look](/en/getting-started/first-look) tells you all about Inicio.
@@ -1467,8 +1504,8 @@ Details that avoid misunderstandings when you ask it for numbers:
   <Accordion title="«No data» is not zero">
     The indicators that could not be measured arrive set aside in a list of
     their own, precisely so that your assistant **does not read them as zeros**.
-    Careful: **Éxito de herramientas** ("Tool success"), **Latencia de
-    respuesta** ("Response latency") and **Calidad de venta** ("Sales quality")
+    Careful: **Acciones sin fallo** ("Actions without failures"), **Tiempo de
+    respuesta** ("Response time") and **Calidad de venta** ("Sales quality")
     always reach your assistant in that list, because they are not measured
     through this route. To see them, look at **Resultados** in the dashboard.
     Apart from those three, in a just-switched-on funnel or a dead week all the

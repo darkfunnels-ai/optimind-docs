@@ -910,21 +910,24 @@ Con 10 o más seleccionadas, te pide escribir **BORRAR** para confirmar.
 ## Resultados: qué mide de verdad cada número
 
 `optimind.darkfunnels.ai/resultados`. Es la pantalla de «cómo va mi negocio».
+De arriba abajo: la nota y de dónde salen sus puntos, **Qué revisar** y las
+cifras, en dos filas: **Lo que logró** y **Cómo se atendió**.
 
 Arriba hay tres controles: el **período**, el **ámbito** y, si aplica, el
 **país**. El ámbito son dos pestañas: la que lleva el nombre de tu embudo
-seleccionado y **Toda la organización**. El veredicto escribe qué estás
-mirando, por ejemplo *«Veredicto · Moda Sol · 120 conversaciones»*.
+seleccionado y **Toda la organización**. Encima de la nota dice qué estás
+mirando, por ejemplo *«Moda Sol»*, y debajo lo que pasó, en una línea: *«120
+conversaciones nuevas, 9 ventas y S/ 1,240.00.»*
 
 <Warning>
 **No intentes cuadrar las dos vistas.** La suma de tus embudos por separado NO
 da el número de «Toda la organización», y es a propósito: una conversación que
 no quedó asignada a ningún embudo no le toca a ninguno, pero sí cuenta en el
-total de la organización. Y los porcentajes y la latencia no se suman.
+total de la organización. Y los porcentajes y los tiempos no se suman.
 </Warning>
 
-<Frame caption="Resultados con la Semana 43 y el ámbito «Toda la organización»: el veredicto de 0 a 100 (aquí 77, «Bueno») y las tarjetas de «Resultado de venta». Los grupos «Operativo» y «Calidad» salen aquí sin tarjetas.">
-  <img src="/images/apps/06-resultados-con-datos.png" alt="Pantalla Resultados del panel con el selector de semana, el ámbito Toda la organización, el veredicto 77 «Bueno» y las tarjetas Tasa de conversión, Conversiones e Ingreso atribuido" />
+<Frame caption="Resultados de un embudo en una semana: la nota de 0 a 100 con sus puntos, lo que conviene revisar y las cifras con su cambio y su gráfica.">
+  <img src="/images/apps/06-resultados-con-datos.png" alt="Pantalla Resultados del panel: la nota con la frase «Atiende bien, pero convierte poco», los puntos de Convierte, Atiende y Conversa, la lista Qué revisar y las tarjetas de Lo que logró" />
 </Frame>
 
 ### El selector de fechas
@@ -935,10 +938,15 @@ primera vez entra en **Esta semana**. Después recuerda, en ese navegador, el
 último período que elegiste. Lo máximo que se puede pedir es algo menos de 400
 días.
 
+Los días son los de tu negocio: empiezan y terminan a la medianoche de la **zona
+horaria** que elegiste en **Configuración**, mires desde donde mires.
+
 <Note>
-**El «cambio frente al período anterior» se calcula por forma, no por días.** El
-anterior de marzo es febrero —28 días—, no «marzo menos 31 días». Por eso el
-porcentaje de cambio no cuadra si lo intentas reproducir con una resta a mano.
+**Contra qué se compara.** Encima de las tarjetas lo dice con sus fechas:
+*«Comparado con la semana anterior hasta esta misma altura (14–19 dic)»*. Un
+período que no ha terminado se compara con el anterior **hasta el mismo punto**,
+no entero. Y el anterior va por forma, no por días: el de marzo es febrero, no
+«marzo menos 31 días».
 </Note>
 
 ### Filtrar por país
@@ -946,9 +954,9 @@ porcentaje de cambio no cuadra si lo intentas reproducir con una resta a mano.
 Si los clientes del ámbito son de dos o más países, junto al período aparece un
 botón **Todos los países**. Elige uno y **todas las cifras y sus gráficas se
 recortan a los clientes de ese país**: conversaciones, ventas, calidad y lo que
-hizo el agente en esas conversaciones (derivaciones, herramientas y latencia).
-El veredicto lo dice, por ejemplo *«Veredicto · Moda Sol ·
-Bolivia · 40 conversaciones»* (con su bandera).
+hizo el agente en esas conversaciones. Encima de la nota lo dice, por ejemplo
+*«Moda Sol · Bolivia»* (con su bandera). **Qué revisar** no se puede separar por
+país: con uno elegido, no sale.
 
 - El país es el del cliente (el de su número), no el de tu negocio.
 - La lista no lleva cantidades, a propósito: aquí las cifras son del período.
@@ -956,38 +964,65 @@ Bolivia · 40 conversaciones»* (con su bandera).
 
 ### El número grande
 
-Un veredicto de 0 a 100 con tres bandas: **Bueno** (75 o más), **Regular** (50 a
-74) y **Malo** (menos de 50). No es una nota que ponga la IA: es una media
-ponderada de los siete indicadores de abajo, con estos pesos:
+Una nota de 0 a 100 con tres bandas: **Bueno** (75 o más), **Regular** (50 a
+74) y **Malo** (menos de 50). No la pone la IA: es una media ponderada de los
+siete indicadores de abajo. Cada uno da todos sus puntos al llegar a su meta, y
+una parte si se queda corto:
 
-| Indicador | Peso |
-| --- | --- |
-| Tasa de conversión | 30 % |
-| Latencia de respuesta | 13 % |
-| Conversiones | 12 % |
-| Derivación a humano | 12 % |
-| Calidad de venta | 12 % |
-| Éxito de herramientas | 11 % |
-| Ingreso atribuido | 10 % |
+| Indicador | Puntos | Meta |
+| --- | --- | --- |
+| Tasa de conversión | 30 | 20 conversiones por cada 100 conversaciones nuevas |
+| Tiempo de respuesta | 13 | 1 minuto o menos |
+| Conversiones | 12 | 25 en el período |
+| Pasó a una persona | 12 | Ninguna |
+| Calidad de venta | 12 | Nota 100 |
+| Acciones sin fallo | 11 | Todas |
+| Ingresos | 10 | 1,000 en la moneda de tus ventas |
+
+Al lado de la nota ves los puntos en tres grupos: **Convierte** (tasa,
+conversiones e ingresos), **Atiende** (tiempo, pases a una persona y acciones) y
+**Conversa** (calidad). **Cómo se calcula la nota** abre el detalle.
+
+<Note>
+**Las metas son las mismas para un día que para un año.** Por eso, mirando solo
+**Hoy**, es normal sacar menos nota que mirando el mes. Compara notas del mismo
+tipo de período.
+</Note>
 
 Los indicadores que no se pudieron calcular se descartan y su peso se reparte
-entre los demás. El **Ingreso atribuido** también se descarta cuando en el
-período hubo ventas en más de una moneda, porque esa suma no significaría nada.
+entre los demás. Los **Ingresos** también se descartan cuando en el período hubo
+ventas en más de una moneda, porque esa suma no significaría nada.
 
 <Note>
 **Cuándo no te califica.** Si en el período no hubo ninguna conversación nueva
-ni ninguna conversión, en vez del veredicto ves un aviso que te dice por qué.
+ni ninguna conversión, en vez de la nota ves un aviso que te dice por qué.
 Por ejemplo, *«Sin actividad en este período»* (con un botón para ver los
 últimos 90 días, si elegiste un período más corto) o *«Conecta WhatsApp para
 empezar a medir»*. Es deliberado: no
 queremos calificar mal a un agente que simplemente no tuvo con quién hablar.
 </Note>
 
+### Qué revisar
+
+Convierte las cifras en algo que puedes arreglar: hasta tres errores que tu
+agente repitió en el período (en tres conversaciones o más), con cuántos chats y
+un botón **Ver un ejemplo** que abre el mensaje exacto. Al abrirlo, el pedido
+para corregir el manual queda escrito en el asistente, **sin enviar**. Si tu
+agente pasó a tu equipo el 10 % de sus chats o más, también lo dice, con **Ver
+los que esperan respuesta**.
+
+<Warning>
+**Lo encuentra una revisión automática y puede equivocarse.** Mira el ejemplo
+antes de cambiar el manual.
+</Warning>
+
 ### Los siete indicadores, sin adornos
 
-Están agrupados en tres bloques: **Resultado de venta** (Tasa de conversión,
-Conversiones, Ingreso atribuido), **Operativo** (Derivación a humano, Éxito de
-herramientas, Latencia de respuesta) y **Calidad** (Calidad de venta).
+Cada tarjeta dice la cifra, de cuántos casos sale (*«271 de 2,069 que
+atendió»*), cuánto cambió con lo que era antes, y cómo se repartió en el período:
+señala o toca una barra para leer su día y su valor. Los días que aún no llegan
+no tienen barra. La primera tarjeta, **Conversaciones nuevas**, cuenta a quienes
+escribieron por primera vez; no puntúa.
 
 Esta tabla es lo más importante de esta página. Hay indicadores cuyo nombre
 sugiere una cosa y miden otra:
@@ -995,11 +1030,11 @@ sugiere una cosa y miden otra:
 | Indicador | Qué mide de verdad | Cuándo NO te fíes |
 | --- | --- | --- |
 | **Tasa de conversión** | Los resultados registrados en el período divididos entre las conversaciones **nuevas** del período | **Puede pasar del 100 %** y no es un error: una venta de hoy puede cerrarse sobre un chat que empezó la semana pasada. Se muestra en crudo a propósito |
-| **Conversiones** | **Todos** los resultados del período: ventas, citas, servicios y leads. Fuera quedan los anulados y tu chat de prueba | Si tu embudo agenda citas o capta leads, **esto no son ventas**. El número es mayor que lo que vendiste |
-| **Ingreso atribuido** | La suma de los importes de esos resultados, **en la moneda en que se registraron**, no en dólares | Una cita o un servicio con importe también engordan el número. Y si el período cruzó dos monedas, el número sale sin símbolo, sin comparación y con la nota *«varias monedas — sin convertir»* |
-| **Derivación a humano** | De las conversaciones que tu agente trabajó de verdad, en cuántas intentó pasarte el chat. Menos es mejor, y no pasa del 100 % | Es **un techo, no una cifra exacta**: los intentos que el sistema rechazó o que no cambiaron nada cuentan igual. Los traspasos reales pueden ser menos |
-| **Éxito de herramientas** | De las acciones que tu agente intentó ejecutar (buscar en el catálogo, agendar, registrar una venta), cuántas salieron bien | Las que el sistema le frenó por política cuentan como fallo, a propósito. Si baja, tu manual le está pidiendo cosas que no puede hacer |
-| **Latencia de respuesta** | El tiempo **mediano** desde el último mensaje del cliente hasta la primera respuesta, incluyendo la espera deliberada del agente | Solo mide respuestas a un cliente. Los recordatorios y el re-enganche que manda el agente por su cuenta quedan fuera, para que una campaña no destroce el número |
+| **Conversiones** | **Todos** los resultados del período: ventas, citas, servicios y leads. Fuera quedan los anulados y tu chat de prueba | Si tu embudo agenda citas o capta leads, **no todas son ventas**: debajo del número dice cuántas son de cada tipo |
+| **Ingresos** | La suma de los importes de esos resultados, **en la moneda en que se registraron**, no en dólares | Una cita o un servicio con importe también engordan el número. Y si el período cruzó dos monedas, sale cada una por separado, sin comparación y con la nota *«varias monedas — sin convertir»* |
+| **Pasó a una persona** | De las conversaciones que tu agente atendió en el período, las que pasó a tu equipo. Menos es mejor, y no pasa del 100 % | Se mide sobre **todas** las que atendió, también las que empezaron antes: por eso no cuadra con las conversaciones nuevas |
+| **Acciones sin fallo** | De las acciones que tu agente intentó ejecutar (buscar en el catálogo, agendar, registrar una venta), cuántas salieron bien | Las que el sistema le frenó por política cuentan como fallo, a propósito. Si baja, tu manual le está pidiendo cosas que no puede hacer |
+| **Tiempo de respuesta** | El tiempo **mediano** desde el último mensaje del cliente hasta la primera respuesta, incluyendo la espera deliberada del agente | Solo mide respuestas a un cliente. Los recordatorios y el re-enganche que manda el agente por su cuenta quedan fuera, para que una campaña no destroce el número |
 | **Calidad de venta** | Una nota de 0 a 100 que pone un juez de IA sobre la conversación: si califica al cliente antes de ofrecer, si persuade, si mantiene el personaje y si cierra con un próximo paso | La pone la plataforma sola, no se enciende desde el panel. Solo califica conversaciones de 6 mensajes o más, que lleven 2 horas quietas y sean de las últimas 72 horas, y no repite la misma antes de 24 horas. Si tu cuenta se queda sin saldo, no califica. **En un período flojo puede salir vacía** |
 
 ### Cómo leer una tarjeta apagada
@@ -1007,18 +1042,18 @@ sugiere una cosa y miden otra:
 <Note>
 **Una raya significa «no hay dato». Un 0 significa «hay dato y es cero».** No se
 pinta un 0 falso donde no hay dato. Cuando falta el dato, el valor de la
-tarjeta es una raya **—** y donde iría la comparación con el período anterior
-pone *«sin datos»*.
+tarjeta es una raya **—** y debajo pone *«Sin datos en este período»*. Si lo que
+falta es el período anterior, dice *«Sin datos de antes»*.
 
-El **Ingreso atribuido** con varias monedas es el caso aparte: la tarjeta sigue
-encendida —datos hay— y lo que dice es *«sin comparar»*.
+Los **Ingresos** con varias monedas son el caso aparte: la tarjeta sigue
+encendida —datos hay— y lo que dice es *«Sin comparar: cambian las monedas»*.
 </Note>
 
 <Check>
 **Tu chat de prueba no cuenta como conversación ni como venta.** Ni las
 conversaciones ni las conversiones de la simulación entran en Resultados. Ojo:
-lo que hace tu agente en esas pruebas sí puede pesar en **Derivación a
-humano**, **Éxito de herramientas** y **Latencia de respuesta**. Otra cosa es
+lo que hace tu agente en esas pruebas sí puede pesar en **Pasó a una
+persona**, **Acciones sin fallo** y **Tiempo de respuesta**. Otra cosa es
 el saldo: los turnos de
 prueba los responde tu agente, y eso
 [consume créditos](/primeros-pasos/creditos-y-recarga) como cualquier otro turno.
@@ -1040,7 +1075,7 @@ propio selector de período, y con **Gráficas de** eliges de qué embudo son.
   <img src="/images/inicio/03-graficas.png" alt="Sección de gráficas del Inicio con Personas nuevas, Facturación y Avance por capítulo" />
 </Frame>
 
-**Facturación** suma lo mismo que el **Ingreso atribuido** de Resultados (los
+**Facturación** suma lo mismo que los **Ingresos** de Resultados (los
 importes registrados y no anulados), separado por moneda: no suma soles con
 dólares. Una diferencia: ahí también entran las ventas que registre tu chat de
 prueba, que Resultados deja fuera. Todo el Inicio te lo cuenta
@@ -1322,7 +1357,7 @@ Detalles que evitan malentendidos cuando le pides números:
   <Accordion title="«Sin datos» no es cero">
     Los indicadores que no se pudieron medir llegan apartados en una lista
     propia, justo para que tu asistente **no los lea como ceros**. Ojo:
-    **Éxito de herramientas**, **Latencia de respuesta** y **Calidad de venta**
+    **Acciones sin fallo**, **Tiempo de respuesta** y **Calidad de venta**
     le llegan siempre a tu asistente en esa lista, porque por esta vía no se
     miden. Para verlos, mira **Resultados** en el panel. Fuera de esos tres, en
     un embudo recién encendido o en una semana muerta pueden llegar todos los
