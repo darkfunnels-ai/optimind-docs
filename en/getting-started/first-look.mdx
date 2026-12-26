@@ -9,7 +9,7 @@ keywords:
   - "trial banner"
   - "credit balance"
 ---
-{/* es-source: primeros-pasos/tu-primer-inicio.mdx @ bd4f490 */}
+{/* es-source: primeros-pasos/tu-primer-inicio.mdx @ ecf42ef */}
 
 Right after sign-up, the dashboard leaves you on **Inicio** ("Home"), the screen
 you are going to look at every day. To the side, the copilot opens by itself so
@@ -89,7 +89,7 @@ The order is the same on every visit:
    screen it is a column on the right that stays with you as you scroll; on a
    narrower one or on the phone it is a single line above the figures, which opens
    when you tap it.
-5. **Calendario** ("Calendar"). The pulse of today's appointments.
+5. **Calendario** ("Calendar"). The appointments for today and the next six days.
 6. **At the bottom.** **Ver con datos de ejemplo** ("View with sample data"),
    when most of the charts are empty, and the **Vota las próximas funciones**
    ("Vote on upcoming features") bar.
@@ -374,7 +374,7 @@ choose which funnel the charts are for. By default it is the one that brought th
 most new people.
 
 <Frame caption="The Ventas charts: new people, revenue and progress by chapter for the chosen funnel.">
-  <img src="/images/inicio/03-graficas.png" alt="Home charts with «Gráficas de» set to Agente de Ventas: Personas nuevas and Facturación with one bar per hour, Avance por capítulo with the chapters Saludo, Cotización and Cierre plus Compraron, and the start of Pulso de citas" />
+  <img src="/images/inicio/03-graficas.png" alt="Home charts with «Gráficas de» set to Agente de Ventas: Personas nuevas and Facturación with one bar per hour, Avance por capítulo with the chapters Saludo, Cotización and Cierre plus Compraron" />
 </Frame>
 
 - **Personas nuevas** ("New people"). How many new people wrote to that funnel in
@@ -385,11 +385,17 @@ most new people.
 - **Avance por capítulo** ("Progress by chapter"). Of the new people in the
   period, how many reached each chapter of that funnel's playbook and how many
   bought. It marks the step where
-  the most people drop off.
-- **Pulso de citas** ("Appointment pulse") (if you have Calendario), in its own
-  section, below the Ventas charts. Today's appointments hour by hour, compared
-  with yesterday. It does not follow the period or the funnel button: it adds up
-  all your calendars and shows today.
+  the most people drop off. If your playbook has **chapter groups**, or handles your
+  store's orders, you will see one block per group: how many people went through it,
+  how many through each chapter and how many are still there. Someone who went
+  through two groups counts in both.
+- **Citas de la semana** ("Appointments this week") (if you have Calendario), in
+  its own section, below the Ventas charts. A seven-day calendar, starting today,
+  with the time and name of each appointment, and how many your agents booked in the
+  last 7 days. Tap an appointment to open that chat. It shows the ones in Calendario
+  and also the ones your agent recorded in the chat without holding the slot in
+  Calendario; a note at the bottom points those out. It does not follow the period or
+  the funnel button: it adds up all your funnels.
 
 The first three are compared with the previous period. If yours has not ended yet,
 the comparison goes **up to the same point**: at 3 in the afternoon, today is
