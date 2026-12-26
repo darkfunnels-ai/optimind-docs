@@ -54,7 +54,7 @@ manual, ni nombrarlo en ningún capítulo, ni encender nada más. En cuanto lo
 guardas, el agente ya puede encontrarlo y ofrecerlo. Dos matices honestos: lo
 que cambias puede tardar **hasta un minuto** en llegarle al agente, y si en el
 producto marcas embudos concretos, los demás dejan de verlo (lo cuenta
-[Visible y Activo](#visible-y-activo-no-son-lo-mismo)).
+[En venta y En WhatsApp](#en-venta-y-en-whatsapp-no-son-lo-mismo)).
 </Tip>
 
 ## Las palabras de esta pantalla
@@ -65,8 +65,8 @@ producto marcas embudos concretos, los demás dejan de verlo (lo cuenta
 | **Variante** | Cada versión vendible de ese producto: la talla M negra, el frasco de 500 ml. Cada una tiene **su propio precio y su propio código**. |
 | **SKU** | El código con el que tú identificas una variante (`POLO-NEGR-M`). Es opcional; sirve para buscar. |
 | **Tipo** | Si eso que vendes es **Producto físico**, **Servicio** o **Infoproducto**. Se elige lo primero y cambia el resto del formulario. |
-| **Activo** | Si el agente puede encontrarlo al buscar. |
-| **Visible en el catálogo** | Si sale en el catálogo que WhatsApp muestra dentro del perfil de tu negocio. **No es lo mismo que Activo.** |
+| **En venta** | Si el agente lo ofrece y lo cotiza. Apagado, deja de encontrarlo al buscar. |
+| **En WhatsApp** | Si sale en el catálogo que WhatsApp muestra dentro del perfil de tu negocio. Dentro del producto se llama **En el catálogo de WhatsApp**. **No es lo mismo que En venta.** |
 
 ## Tu primer producto, clic por clic
 
@@ -124,32 +124,35 @@ producto marcas embudos concretos, los demás dejan de verlo (lo cuenta
 
     La primera foto lleva la etiqueta **Principal**. Cualquiera, también la
     principal, se quita con la **×**. **No se pueden reordenar arrastrando**:
-    para cambiar la principal hay que quitar las que estén delante.
+    para cambiar la principal, pulsa **Hacer principal** en la foto que quieras
+    poner primero.
 
-    <Warning>
-    **Las fotos no esperan al botón Guardar.** Se suben en el acto, y quitar una
-    la borra del almacenamiento en ese mismo momento. Si subes una foto y luego
-    cancelas el producto, la foto ya se subió. Si quitas una foto de un producto
-    que ya existía y luego cancelas, la foto ya se borró de verdad, pero su ficha
-    la sigue nombrando: quedará como una foto rota. Ábrelo, quita esa foto y
-    guarda.
-    </Warning>
+    <Note>
+    **Lo que hagas con las fotos cuenta al pulsar Guardar.** Si quitas una foto,
+    cambias la principal o subes una nueva y sales sin guardar, el producto se
+    queda con las fotos que tenía.
+    </Note>
   </Step>
 
   <Step title="Pon el precio">
-    En **Precios** hay dos campos: **Precio \*** y **Moneda**. La moneda tiene
-    **solo dos opciones —«PEN (S/)» y «USD (\$)»— y viene puesta en PEN**. Desde
-    esta pantalla no hay más monedas.
+    En **Precios** hay dos campos: **Precio \*** y **Moneda**. La moneda se
+    elige de una lista: soles («PEN (S/)»), dólares («USD (US\$)»), euros,
+    bolivianos y pesos colombianos, mexicanos, chilenos o argentinos. Un
+    producto nuevo empieza con la moneda de los que ya tienes en la lista; si
+    es el primero, en PEN.
 
-    Para el polo: `79` y `PEN (S/)`. Si llevas céntimos, escríbelos con punto,
-    no con coma: `79.90`. Si te dejas el precio vacío o escribes algo que no es
-    un número, al guardar sale *«Pon un precio válido.»*
+    Para el polo: `79` y `PEN (S/)`. Los céntimos van con punto o con coma, como
+    prefieras: `79.90` y `79,90` son lo mismo. Con los miles igual: `9,900`,
+    `9.900` y `9900` son nueve mil novecientos. Debajo del campo el panel te
+    dice qué entendió: *«Se guarda como S/ 79.00.»* Si te dejas el precio vacío
+    o escribes algo que no es un número, al guardar sale *«Pon un precio
+    válido.»*
 
     Debajo verás el interruptor **Precios por cantidad**. Déjalo apagado por
     ahora: lo vemos en [su propia sección](#precios-por-cantidad-el-mayoreo).
 
-    <Frame caption="El formulario de un producto físico, de arriba hasta Precios: Tipo, Título y descripción con el polo, Medios, y Precios con 79 en PEN (S/) y «Precios por cantidad» apagado.">
-      <img src="/images/catalogo/03-formulario-fisico.png" alt="Panel Nuevo producto con el tipo Producto físico, el nombre Polo oversize de algodón pima y su descripción, la zona de Medios, el precio 79 en PEN (S/) y el interruptor Precios por cantidad apagado" />
+    <Frame caption="El formulario de un producto físico, de arriba hasta Precios: Tipo, Título y descripción con el polo, Medios, y Precios con 79 en PEN (S/) y, debajo, el aviso «Se guarda como S/ 79.00.»">
+      <img src="/images/catalogo/03-formulario-fisico.png" alt="Panel Nuevo producto con el tipo Producto físico, el nombre Polo oversize de algodón pima y su descripción, la zona de Medios, y el precio 79 en PEN (S/) con el aviso «Se guarda como S/ 79.00.»" />
     </Frame>
   </Step>
 
@@ -179,22 +182,24 @@ producto marcas embudos concretos, los demás dejan de verlo (lo cuenta
   </Step>
 
   <Step title="Guarda — y comprueba que salió en la tabla">
-    El último bloque es **Disponibilidad**, con **Visible en el catálogo** y
-    **Activo** encendidos. Déjalos así y pulsa **Guardar**.
+    El último bloque es **Dónde se vende**, con **En venta** y **En el catálogo
+    de WhatsApp** encendidos. Déjalos así y pulsa **Guardar**.
 
     El producto aparece arriba del todo en la tabla, con sus columnas:
-    *producto, sku, precio, inventario, embudos, visible, origen* y una última
-    con las acciones.
+    *producto, precio, inventario, en venta, en WhatsApp* y una última con el
+    botón **Editar**. Si tienes más de un embudo sale también *embudos*, y si
+    trajiste productos de una tienda, *origen*.
 
-    <Frame caption="La tabla con tres productos: cada fila con su SKU, su precio, su inventario («Sin control»), los embudos que lo venden («Todos»), el interruptor «visible» encendido y el botón Editar.">
-      <img src="/images/catalogo/05-tabla-con-producto.png" alt="Tabla del catálogo con tres productos, Polo cuello V de algodón pima, Pack 3 polos básicos pima y Polo oversize de algodón pima, con inventario Sin control, embudos Todos, visible encendido y origen Propio" />
+    <Frame caption="La tabla con tres productos: cada fila con su SKU debajo del nombre, su precio, su inventario («Sin control»), los interruptores «en venta» y «en WhatsApp» encendidos, los embudos que lo venden («Todos») y el botón Editar.">
+      <img src="/images/catalogo/05-tabla-con-producto.png" alt="Tabla del catálogo con tres productos, Polo cuello V de algodón pima, Pack 3 polos básicos pima y Polo oversize de algodón pima, con el SKU debajo del nombre, el precio en soles, inventario Sin control, los interruptores en venta y en WhatsApp encendidos y embudos Todos" />
     </Frame>
 
     <Warning>
-    **Cerrar el panel tira todo lo escrito, sin avisar.** Da igual que pulses
-    **Cerrar** arriba, **Cancelar** abajo, la tecla **Esc** o que hagas clic
-    fuera del panel, en la zona oscura: no hay confirmación ni borrador
-    guardado. Lo único que conserva tu trabajo es **Guardar**.
+    **Si cierras el panel con cambios sin guardar, te pregunta antes.** Da igual
+    que pulses **Cerrar** arriba, **Cancelar** abajo, la tecla **Esc** o que
+    hagas clic fuera del panel, en la zona oscura: sale *«¿Salir sin guardar?»*,
+    con **Seguir editando** y **Salir sin guardar**. No hay borrador: si sales,
+    lo escrito se pierde. Lo único que conserva tu trabajo es **Guardar**.
     </Warning>
   </Step>
 </Steps>
@@ -207,17 +212,26 @@ dudas dan:
 | Lo que ves | Dónde | Qué significa |
 | --- | --- | --- |
 | **«Desde …»** delante del precio | precio | El producto tiene variantes y ese es el precio de la más barata. |
-| **«· 3 tramos»** detrás del precio | precio | Tiene [precios por cantidad](#precios-por-cantidad-el-mayoreo). El precio que ves es el de 1 unidad. |
-| **«PROMO»** delante del precio | precio | Hay una promoción vigente, y ese es su precio de 1 unidad. |
+| **«3 precios por cantidad»** debajo del precio | precio | Tiene [precios por cantidad](#precios-por-cantidad-el-mayoreo). El precio que ves es el de 1 unidad. |
+| **«Promoción»** debajo del precio | precio | Hay una promoción vigente, y ese es su precio de 1 unidad. |
+| **«Sin precio»**, en rojo | precio | Su precio está en 0. Ábrelo y ponle uno. |
+| Un código bajo el nombre | producto | Su SKU. Si tiene variantes, el de la más barata. |
 | **«12 variantes»** bajo el nombre | producto | Cuántas versiones tiene. En un servicio dice **«Servicio · 3 modalidades»**. |
 | **«Infoproducto · ⚠️ sin entrega»** | producto | Es un infoproducto sin archivo ni enlace de entrega. Ver [Entrega automática](#si-vendes-un-curso-o-un-ebook-entrega-automatica). |
-| Un número, **«Agotado»** o **«Sin control»** | inventario | Lo explica [Stock: cuándo encenderlo](#stock-cuando-encenderlo). |
+| Un número, **«Agotado»** (en rojo), **«Sin contar»** o **«Sin control»** | inventario | Lo explica [Stock: cuándo encenderlo](#stock-cuando-encenderlo). |
 | **«Todos»** | embudos | No le marcaste embudos: lo venden todos tus embudos. |
-| Nombres de embudos | embudos | Solo esos embudos lo venden. |
+| Nombres de embudos | embudos | Solo esos embudos lo venden. Si son más de dos, sale el primero y cuántos más: «y 2 más». |
 | **«Embudo eliminado»** | embudos | Estaba marcado para un embudo que ya no está en tu lista. Ábrelo y marca los embudos que sí deben venderlo. |
 
-Las filas atenuadas, con el texto más claro, son productos con **Activo**
+Las filas atenuadas, con el texto más claro, son productos con **En venta**
 apagado.
+
+Los interruptores **en venta** y **en WhatsApp** se cambian ahí mismo, sin abrir
+el producto. Para abrirlo, pulsa su fila.
+
+**En el teléfono, la lista sale en tarjetas**: cada una con el nombre, el
+precio, el stock (si lo controlas) y el interruptor **En venta**, que apagado
+dice **Pausado**. Toca la tarjeta para abrir el producto y cambiar lo demás.
 
 ## Los tres tipos, y en qué se diferencian de verdad
 
@@ -275,7 +289,7 @@ puede cobrar algo que después no sabe entregar.
 
 Elegido el tipo, el panel muestra **siete bloques**. Seis son los mismos para
 los tres tipos; el séptimo depende del tipo y va entre **Inventario** y
-**Disponibilidad**.
+**Dónde se vende**.
 
 | Orden | Bloque | Para qué es |
 | --- | --- | --- |
@@ -285,7 +299,7 @@ los tres tipos; el séptimo depende del tipo y va entre **Inventario** y
 | 4 | **Precios** | Precio, moneda, la escala por cantidad y el descuento que el agente puede aplicar. |
 | 5 | **Inventario** | El interruptor de control de stock y el SKU. |
 | 6 | **Variantes** / **Modalidades** / **Entrega automática** | Según el tipo. El infoproducto no tiene variantes. |
-| 7 | **Disponibilidad** | Visible, Activo y —si tienes más de un embudo— qué embudos lo venden. |
+| 7 | **Dónde se vende** | En venta, En el catálogo de WhatsApp y —si tienes más de un embudo— qué embudos lo venden. |
 
 ### Qué es obligatorio de verdad
 
@@ -304,15 +318,16 @@ campo de arriba se bloquea y el que hay que completar pasa a ser la fila de **1
 unidad** de la escala. El aviso también cambia: te pedirá el precio de 1
 unidad, no *«Pon un precio válido»*.
 
-**Con variantes, el precio se pide en cada una**, no arriba. Lo cuenta
+**Con dos o más variantes, el precio se pide en cada una**, no arriba. Lo cuenta
 [Variantes](#variantes-tallas-y-colores).
 </Note>
 
 <Warning>
-**No dejes productos con precio 0.** Se guardan sin protestar, pero el agente
-vería un precio de 0 y, además, **no aparecen en el desplegable de productos**
-cuando registras una venta o un pedido a mano: ese desplegable solo trae
-productos activos cuyas variantes cuesten más de 0. Ojo con las variantes
+**No dejes productos con precio 0.** Se guardan sin protestar y en la tabla
+salen como **«Sin precio»**, en rojo, pero el agente vería un precio de 0 y,
+además, **no aparecen en el desplegable de productos** cuando registras una
+venta o un pedido a mano: ese desplegable solo trae productos en venta cuyas
+variantes cuesten más de 0. Ojo con las variantes
 generadas sin precio base: nacen en 0.
 </Warning>
 
@@ -457,10 +472,11 @@ y no hace falta escribirlas una a una.
 </Steps>
 
 <Note>
-**Con variantes, el precio de arriba ya no se escribe.** El campo pasa a
+**Con dos o más variantes, el precio de arriba ya no se escribe.** El campo pasa a
 llamarse **Desde (el más barato)**, se bloquea y enseña el precio de la
 variante más barata. Debajo te lo explica: *«Lo lleva cada variante. Para
 cambiarlo, edítalo abajo en Variantes.»* Al **SKU** de arriba le pasa lo mismo.
+Si solo hay una variante, el precio y el SKU sí se escriben arriba.
 
 **La moneda sí se cambia arriba**, y vale para todas las variantes. Pero no
 convierte nada; el panel te lo advierte: *«La moneda se aplica a las 12
@@ -492,8 +508,9 @@ enciendes y nunca cargas existencias, el agente creerá que no te queda nada.
 | Lo que ves en la columna **inventario** | Qué significa |
 | --- | --- |
 | Un número | Llevas control y te quedan esas unidades. |
-| **Agotado** | Llevas control y estás en 0 (o por debajo): al agente le llega marcado como agotado, con la orden de no prometerlo. |
-| **Sin control** | No llevas la cuenta: el agente puede ofrecerlo sin mirar existencias. Ojo: también sale así si encendiste **Controlar stock** y todavía no registraste ningún movimiento en Inventario. En ese caso el agente lo trata como **agotado**: haz la carga inicial. |
+| **Agotado**, en rojo | Llevas control y estás en 0 (o por debajo): al agente le llega marcado como agotado, con la orden de no prometerlo. |
+| **Sin control** | No llevas la cuenta: el agente puede ofrecerlo sin mirar existencias. |
+| **Sin contar** | Encendiste **Controlar stock** y todavía no registraste ningún movimiento en Inventario. El agente lo trata como **agotado**: haz la carga inicial. |
 
 Con **Controlar stock** apagado (en la tabla se lee **Sin control**) no hay nada
 que se agote: es la opción correcta para un servicio que puedes dar sin límite
@@ -517,23 +534,24 @@ Inventario»**, la app está encendida pero tu usuario no la tiene: pide que te 
 den en **Administración → Personas y accesos**.
 
 En los dos casos, resuélvelo **antes** de encender **Controlar stock**. Si no,
-el agente tratará el producto como **agotado** (aunque en la columna inventario
-se lea «Sin control») y no podrás cargarle unidades.
+el agente tratará el producto como **agotado** (en la columna inventario se lee
+«Sin contar») y no podrás cargarle unidades.
 </Warning>
 
-## Visible y Activo no son lo mismo
+## En venta y En WhatsApp no son lo mismo
 
-Esta es la confusión más cara de la pantalla. Los dos interruptores están en
-**Disponibilidad** y **solo uno calla al agente**.
+Esta es la confusión más cara de la pantalla. Los dos interruptores están en la
+tabla y también dentro del producto, en **Dónde se vende**, cada uno con su
+explicación debajo. Y **solo uno calla al agente**.
 
 | Interruptor | Qué hace al apagarlo |
 | --- | --- |
-| **Activo** | El agente **deja de encontrarlo** al buscar en el catálogo. Es la forma correcta de retirar algo. |
-| **Visible en el catálogo** | Lo saca del catálogo que WhatsApp enseña en el perfil de tu negocio, **pero el agente lo sigue encontrando** y lo puede seguir ofreciendo en la conversación. |
+| **En venta** | El agente **deja de encontrarlo** al buscar en el catálogo. Es la forma correcta de retirar algo. |
+| **En WhatsApp** (dentro del producto, **En el catálogo de WhatsApp**) | Lo saca del catálogo que WhatsApp enseña en el perfil de tu negocio, **pero el agente lo sigue encontrando** y lo puede seguir ofreciendo en la conversación. |
 
 <Warning>
-**Para retirar un producto, apaga «Activo».** Apagar solo «Visible en el
-catálogo» no impide que el agente lo siga vendiendo por chat.
+**Para retirar un producto, apaga «En venta».** Apagar solo «En WhatsApp» no
+impide que el agente lo siga vendiendo por chat.
 </Warning>
 
 ### Embudos que lo venden
@@ -593,8 +611,8 @@ formulario uno a uno no sirve. El botón **Plantilla CSV** (junto a «Añadir
 producto») abre el cuadro **«Editar catálogo en bloque (CSV)»**, con dos pasos
 numerados.
 
-<Frame caption="El cuadro «Editar catálogo en bloque (CSV)»: primero descargas, editas en tu hoja de cálculo, y luego subes.">
-  <img src="/images/catalogo/06-plantilla-csv.png" alt="Ventana «Editar catálogo en bloque (CSV)» con los pasos Descarga la plantilla y Sube tus cambios" />
+<Frame caption="El cuadro «Editar catálogo en bloque (CSV)»: primero descargas, editas en tu hoja de cálculo, y luego subes. La ayuda «Cómo llenar cada columna» viene plegada.">
+  <img src="/images/catalogo/06-plantilla-csv.png" alt="Ventana «Editar catálogo en bloque (CSV)» con los pasos Descarga la plantilla y Sube tus cambios, y la ayuda plegada «Cómo llenar cada columna»" />
 </Frame>
 
 <Steps>
@@ -602,12 +620,15 @@ numerados.
     Botón **Descargar plantilla (.csv)**. Baja un archivo con tus productos
     actuales, que puedes abrir en Excel o en Google Sheets.
 
-    Ojo con lo que trae. El propio cuadro lo dice: *«los productos editables de
-    la lista que tienes debajo»*. O sea, **solo los del embudo que tengas
-    abierto**, y como mucho **1000 productos, los más recientes**.
+    Ojo con lo que trae. El propio cuadro lo dice: *«Trae los productos de esta
+    lista.»* O sea, **solo los del embudo que tengas abierto** —todos, aunque
+    tengas puesta una búsqueda o un filtro—, y como mucho **1000 productos, los
+    más recientes**.
   </Step>
   <Step title="Edítala en tu hoja de cálculo">
-    Cambia lo que necesites y guarda como CSV. No borres ninguna columna. Las
+    Cambia lo que necesites y guarda como CSV. Si dudas qué va en cada columna,
+    el cuadro lo explica en **Cómo llenar cada columna**: púlsalo y se
+    despliega. No borres ninguna columna. Las
     de `id`, `handle` y `variant_id` son las que permiten actualizar lo que ya
     existe, y si falta la de `handle`, `name` o `currency`, el archivo entero se
     rechaza.
@@ -731,16 +752,16 @@ Se llena solo, pero con condiciones:
 - Se publica **una entrada por cada variante**, no por producto. Por eso el polo
   de 12 combinaciones aparece 12 veces, cada una con la foto principal del
   producto.
-- Solo entran los productos que estén **a la vez «Activo» y «Visible en el
-  catálogo»**, y solo si tienen precio y moneda.
+- Solo entran los productos que tengan encendidos **a la vez «En venta» y «En
+  WhatsApp»**, y solo si tienen precio y moneda.
 - Con precios por cantidad se publica el de **1 unidad de la lista**, no el de
   la promoción.
 - Si marcaste embudos en el producto, cada número publica lo suyo. **Un producto
   sin embudos marcados —que es lo normal— lo publican todos tus números.**
 
 <Note>
-**Desactivar u ocultar también lo borra de WhatsApp.** No queda ahí colgado. Y
-tranquilo: solo se tocan los productos que publicó el panel; los que tú hubieras
+**Pausar la venta u ocultarlo de WhatsApp también lo borra de ese catálogo.** No
+queda ahí colgado. Y tranquilo: solo se tocan los productos que publicó el panel; los que tú hubieras
 creado a mano en WhatsApp se quedan como están.
 </Note>
 
@@ -769,61 +790,59 @@ que el agente los consulte ahí.
 
 <AccordionGroup>
   <Accordion title="Editar un producto que ya existe">
-    En la columna de acciones de su fila, pulsa **Editar**. **Pulsar la fila no
-    abre el producto** —en esta tabla solo se abre con esa acción—, así que si
-    haces clic encima y no se abre, no está roto: usa la acción.
+    Pulsa su fila, en cualquier parte que no sea la casilla o un interruptor, o
+    el botón **Editar** del final. En el teléfono, toca su tarjeta.
   </Accordion>
 
   <Accordion title="Retirar un producto sin borrarlo (lo recomendado)">
-    Marca la casilla de su fila y pulsa **Desactivar** en la barra que aparece
-    arriba. El producto sigue en tu catálogo con todo su historial, pero el
-    agente deja de encontrarlo.
+    Apaga su interruptor **en venta**, en la misma tabla. El producto sigue en tu
+    catálogo con todo su historial, pero el agente deja de encontrarlo.
 
-    En esa misma barra (*«N seleccionado(s)»*) tienes las cuatro acciones en
-    bloque —**Activar**, **Desactivar**, **Mostrar** y **Ocultar**—, que se
-    aplican al momento sobre todo lo que hayas marcado. Es la forma rápida de
-    retirar una temporada entera. **Limpiar** quita la selección.
+    Para varios a la vez, marca sus casillas. En la barra que aparece arriba
+    (*«N seleccionado(s)»*) tienes cuatro acciones en bloque —**Poner en
+    venta**, **Pausar venta**, **Mostrar en WhatsApp** y **Ocultar de
+    WhatsApp**—, que se aplican al momento sobre todo lo que hayas marcado. Es
+    la forma rápida de retirar una temporada entera. **Limpiar** quita la
+    selección.
   </Accordion>
 
   <Accordion title="Borrar un producto de verdad">
     Dentro del panel del producto no hay papelera ni botón de borrar. Desde el
     panel se borra así: **marca la casilla de la fila y pulsa «Eliminar»** (en
-    rojo) en la barra de selección.
+    rojo) en la barra de selección. Antes de borrar, el panel te enseña los
+    nombres de lo que marcaste y te pide confirmarlo con otro **Eliminar**.
 
     <Warning>
-    **Ese botón no pide confirmación y no se puede deshacer.** Un solo clic y el
-    producto desaparece con sus variantes; no se archiva. Que tenga pedidos o
-    ventas ya registrados **no** lo frena: el producto se borra igual y esos
-    registros pierden el enlace con él. Por eso, casi siempre, lo que quieres es
-    **Desactivar**, no **Eliminar**.
+    **Una vez que confirmas, no se puede deshacer.** El producto desaparece con
+    sus variantes; no se archiva. Que tenga pedidos o ventas ya registrados
+    **no** lo frena: el producto se borra igual y esos registros pierden el
+    enlace con él. Por eso, casi siempre, lo que quieres es **Pausar venta**, no
+    **Eliminar**.
     </Warning>
   </Accordion>
 
   <Accordion title="Encontrar algo en un catálogo grande">
-    Funcionan dos herramientas: el buscador **«Buscar productos...»** (busca por
-    nombre del producto y por el SKU de sus variantes; no busca en la
-    descripción) y el botón **Filtrar**, que abre **«Filtrar catálogo»** con
-    tres filtros: **Tipo**, **Visibilidad** (Visible / Oculto) y **Estado**
-    (Activo / Inactivo).
+    Tienes tres herramientas:
+
+    - **El buscador «Buscar productos...»**: busca por nombre del producto y por
+      el SKU de sus variantes; no busca en la descripción.
+    - **Filtrar**: abre **«Filtrar catálogo»** con tres filtros: **Tipo**, **En
+      WhatsApp** (Sí / No) y **Estado** (En venta / Pausado). Los que pongas
+      quedan a la vista junto al buscador; pulsa uno para quitarlo.
+    - **Ordenar**: por **Nombre**, **Precio**, **Inventario** o **Fecha de
+      creación**, en los dos sentidos. En la tabla también puedes pulsar la
+      cabecera *producto*, *precio* o *inventario*; si la pulsas otra vez, se
+      invierte. Por inventario, los que no llevan cuenta del stock van siempre
+      al final. Si no eliges nada, salen del más reciente al más antiguo.
 
     La lista carga **de 50 en 50** según bajas, sin números de página, y al pie
     pone **«Mostrando N de M productos»**.
-
-    <Warning>
-    **Dos controles de esta pantalla hoy no hacen nada, y preferimos decírtelo.**
-    Las pestañas **Todos · Manual · Shopify** no filtran: cambiar de pestaña no
-    cambia lo que ves. Y el botón **Ordenar** abre su cuadro con «Nombre»,
-    «Precio», «Inventario» y «Actualizado», pero la lista no cambia de orden:
-    sale del producto más reciente al más antiguo (las cabeceras de las
-    columnas tampoco ordenan). Usa el buscador y **Filtrar**, que sí funcionan.
-    </Warning>
   </Accordion>
 
   <Accordion title="¿Quién de mi equipo puede tocar el catálogo?">
     **Quien tenga acceso a la app Ventas.** Dentro de Ventas no hay permisos más
     finos para el catálogo: esa persona puede crear, editar, ocultar y también
-    **borrar** productos, con el botón **Eliminar** que no pide confirmación.
-    Quien no tiene Ventas no ve el catálogo.
+    **borrar** productos. Quien no tiene Ventas no ve el catálogo.
 
     Los accesos de cada persona se dan en **Administración → Personas y
     accesos**. Lo cuenta [Invita a tu equipo](/primeros-pasos/invita-a-tu-equipo).
@@ -837,7 +856,7 @@ que el agente los consulte ahí.
     Lo que sí es público es lo que publicas: **la foto principal de cada
     producto que entra en el catálogo de WhatsApp la ve cualquiera que abra el
     perfil de tu negocio**. Si una foto no debe verla nadie de fuera, no la
-    pongas de principal en un producto activo y visible.
+    pongas de principal en un producto que esté en venta y en WhatsApp.
   </Accordion>
 
   <Accordion title="Cosas que esta pantalla no tiene">
@@ -853,27 +872,28 @@ que el agente los consulte ahí.
 | --- | --- | --- |
 | **«… no tiene nada que vender»** con el nombre de tu embudo, y tú sabes que cargaste productos | La lista va recortada al embudo que tienes elegido y esos productos son de otro | Cambia de embudo en el selector, justo debajo de **Ventas** en el menú de la izquierda |
 | **«Sin resultados»** | Tienes puesta una búsqueda o un filtro | Pulsa **Limpiar filtros** |
+| Al abrir un producto sale **«No pudimos abrir este producto»** | Falló la conexión. No se cambió nada, y **Guardar** queda apagado | Pulsa **Reintentar** |
 | El panel se abre **casi vacío** | Todavía no elegiste el tipo | Elige **Producto físico**, **Servicio** o **Infoproducto** |
 | **No me deja escribir el precio** y el campo dice **«Precio (1 unidad, de la escala)»** | Tienes **Precios por cantidad** encendido | Escríbelo en la fila de **1 unidad** de la escala |
-| El precio de arriba está bloqueado y dice **«Desde (el más barato)»** | El producto tiene variantes: cada una lleva su precio | Cámbialo en la fila de la variante, o usa **Mismo precio para las N variantes** y **Aplicar a todas** |
+| El precio de arriba está bloqueado y dice **«Desde (el más barato)»** | El producto tiene dos o más variantes: cada una lleva su precio | Cámbialo en la fila de la variante, o usa **Mismo precio para las N variantes** y **Aplicar a todas** |
 | **Cambié de PEN a USD y los números siguen iguales** | La moneda no convierte precios | Corrige los precios a mano |
 | **No me deja escribir la cantidad de stock** | Aquí solo se declara *si* lleva control | Registra el movimiento en **Inventario** |
 | El enlace a Inventario abre **«App no activa»** | La app Inventario está apagada en tu empresa | Actívala en **Administración → Apps**, o pídeselo a quien administra |
 | El enlace a Inventario abre **«No tienes acceso a Inventario»** | La app está encendida, pero tu usuario no la tiene | Pide que te la den en **Administración → Personas y accesos** |
-| **Perdí lo que estaba escribiendo** | Cerraste el panel (con **Cerrar**, **Cancelar**, **Esc** o un clic fuera) sin guardar | No hay borrador: hay que rehacerlo. Pulsa siempre **Guardar** |
+| **Perdí lo que estaba escribiendo** | Cerraste el panel y elegiste **Salir sin guardar**, o cerraste la página | No hay borrador: hay que rehacerlo. Pulsa siempre **Guardar** |
 | **Guardé y el producto desapareció** de la tabla | Se lo quitaste al embudo que tienes abierto | No se borró: cámbiate a un embudo que sí lo venda |
 | Al guardar sale un **aviso de error** y el panel **se queda abierto** | Pudo fallar el segundo paso del guardado (los embudos): el producto quizá ya se guardó | Si era nuevo, no pulses **Guardar** otra vez. Cierra, recarga la página y, si el producto ya está en la tabla, ábrelo con **Editar** y vuelve a marcar los embudos |
 | **«Embudo eliminado»** en la columna embudos | Estaba marcado para un embudo que ya no está | Ábrelo y marca los embudos que sí deben venderlo |
 | El agente **sigue sin nombrar** un producto recién creado | Los cambios pueden tardar hasta un minuto en llegarle | Espera un minuto y vuelve a probar |
-| El agente **no lo encuentra** aunque está activo | El cliente lo nombra distinto a como se llama | Renombra el producto con las palabras que usa el cliente |
-| **Apagué «Visible» y el agente lo sigue ofreciendo** | «Visible» no calla al agente | Apaga **Activo** |
-| **Desaparecieron el buscador y los filtros** | Marcaste la casilla de un producto: los reemplaza la barra de selección | Pulsa **Limpiar** |
+| El agente **no lo encuentra** aunque está en venta | El cliente lo nombra distinto a como se llama | Renombra el producto con las palabras que usa el cliente |
+| **Apagué «En WhatsApp» y el agente lo sigue ofreciendo** | «En WhatsApp» no calla al agente | Apaga **En venta** |
+| **Desaparecieron el buscador, los filtros y «Añadir producto»** | Marcaste la casilla de un producto: los reemplaza la barra de selección | Pulsa **Limpiar** |
 | Al subir el CSV, un producto da un error que dice que **«tiene N variantes»** | A la hoja le faltan sus filas de variante, o su `variant_id` | Baja la plantilla otra vez y edita sobre ella, sin quitar esas filas ni esa columna |
 | Al subir el CSV, un producto se omite con **«el precio de la fila maestra no se aplica…»** | Pusiste `price` en la fila del producto y tiene variantes | Pon el precio en `variant_price` y deja `price` vacío |
 | **Subí el CSV y se mezclaron dos productos** | Repetiste el **handle** de otro | Para crear, id vacío y handle nuevo |
 | **Edité el stock en el CSV y no cambió nada** | Esa columna se exporta pero al importar se ignora | Regístralo en **Inventario** |
 | **«Infoproducto · ⚠️ sin entrega»** en la lista | No le pusiste ni archivo ni enlace de entrega | Ábrelo y completa **Entrega automática** |
-| **No sale en el desplegable** al registrar una venta | Lo vende otro embudo, está inactivo o su precio es 0 | Cambia al embudo que lo vende en el selector del menú (o márcalo también para este), actívalo o ponle un precio mayor que 0 |
+| **No sale en el desplegable** al registrar una venta | Lo vende otro embudo, su venta está pausada o su precio es 0 | Cambia al embudo que lo vende en el selector del menú (o márcalo también para este), ponlo en venta o ponle un precio mayor que 0 |
 
 ## Lo mismo, desde tu asistente
 

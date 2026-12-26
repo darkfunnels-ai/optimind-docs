@@ -10,7 +10,7 @@ keywords:
   - "AI agent human handoff"
 ---
 
-{/* es-source: guias/herramientas.mdx @ 25edcc8 */}
+{/* es-source: guias/herramientas.mdx @ 87f6e39 */}
 
 Your agent does not only write. In the middle of a conversation it **does
 things**: it looks up the price in your catalog, sends a photo, saves the
@@ -66,7 +66,7 @@ herramientas** (*Tool success*). More below, in
 | **Avisar a un tercero** (*Notify a third party*) | Sends a WhatsApp message to your team or to another person, outside the chat with the customer. | Written into the playbook. | Whom to notify: **«Equipo de ventas»** (*Sales team*), a contact from **Números frecuentes** (*Frequent numbers*) or a number with its country code. |
 | **Consultar conocimiento** (*Consult knowledge*) | Searches what the agent studied (policies, warranties, frequently asked questions). | Written into the playbook; the agent also uses it on its own. | Files with the **Memoria del agente** (*Agent memory*) permission, or your **Memoria a Largo Plazo** (*Long-Term Memory*). |
 | **Enviar un archivo** (*Send a file*) | Sends the customer a photo, a PDF or an audio from the Library. | Written into the playbook with a marker. | The file with the **Enviar por WhatsApp** (*Send via WhatsApp*) permission. |
-| **Buscar en el catálogo** (*Search the catalog*) | Gives the exact price and the total per quantity. | Used on its own. | Active products in the catalog. |
+| **Buscar en el catálogo** (*Search the catalog*) | Gives the exact price and the total per quantity. | Used on its own. | Products for sale in the catalog. |
 | **Enviar la ubicación** (*Send the location*) | Sends your premises as a WhatsApp map pin. | Used on its own. | A location saved under **Librería → Ubicaciones** (*Library → Locations*). |
 | **Consultar stock** (*Check stock*) | Checks how many units there really are before promising them. | Used on its own. | The **Inventario** (*Inventory*) app, its switch in **Configuración**, and a catalog. |
 | **Citas** (*Appointments*: see the calendar, book, move, cancel) | Four tools for booking in your calendar. | Used on their own. | The **Calendario** (*Calendar*) app, with your services and opening hours loaded. |
@@ -580,7 +580,7 @@ said how many units they want, it receives the total already calculated, with
 quantity pricing and promotions. **It is ordered not to invent prices or
 calculate totals on its own.**
 
-If your business has no active products in the catalog, the agent does not
+If your business has no products for sale in the catalog, the agent does not
 receive this tool. The same search gives it each variant's identifier, which is
 what **Record a sale** uses to tie the sale to the right product.
 
@@ -810,8 +810,8 @@ calls went well. It is explained in
     repeated within 24 hours.
   </Accordion>
   <Accordion title="The agent does not give prices, does not send the location or does not check stock">
-    They are tools that depend on something of yours. Prices: active products in
-    the catalog. Location: premises under **Librería → Ubicaciones** for that
+    They are tools that depend on something of yours. Prices: products for sale
+    in the catalog. Location: premises under **Librería → Ubicaciones** for that
     funnel. Stock: the **Inventario** app, the **Consultar stock** switch in that
     funnel's Configuración, and the catalog.
   </Accordion>

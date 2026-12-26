@@ -10,7 +10,7 @@ keywords:
   - "bulk edit products CSV"
   - "stock tracking"
 ---
-{/* es-source: guias/catalogo.mdx @ f8374f0 */}
+{/* es-source: guias/catalogo.mdx @ 1148cc9 */}
 
 Your agent does not know what anything costs until you tell it. **The catalog is
 where you tell it**: a product, a price, its sizes, its photo. That is where it
@@ -69,7 +69,7 @@ the sales playbook, to name it in any chapter, or to switch anything else on. As
 soon as you save it, the agent can already find it and offer it. Two honest
 caveats: what you change can take **up to a minute** to reach the agent, and if
 you tick specific funnels on the product, the others stop seeing it (see
-[Visible and Active](#visible-and-active-are-not-the-same)).
+[For sale and On WhatsApp](#for-sale-and-on-whatsapp-are-not-the-same)).
 </Tip>
 
 ## The words on this screen
@@ -80,8 +80,8 @@ you tick specific funnels on the product, the others stop seeing it (see
 | **Variante** (*Variant*) | Each sellable version of that product: the black size M, the 500 ml bottle. Each one has **its own price and its own code**. |
 | **SKU** | The code you use to identify a variant (`POLO-NEGR-M`). It is optional; it is there for searching. |
 | **Tipo** (*Type*) | Whether what you sell is a **Producto físico** (*Physical product*), a **Servicio** (*Service*) or an **Infoproducto** (*Info product*). It is chosen first and it changes the rest of the form. |
-| **Activo** (*Active*) | Whether the agent can find it when it searches. |
-| **Visible en el catálogo** (*Visible in the catalog*) | Whether it appears in the catalog WhatsApp shows inside your business profile. **It is not the same as Activo.** |
+| **En venta** (*For sale*) | Whether the agent offers it and quotes it. Switched off, the agent stops finding it when it searches. |
+| **En WhatsApp** (*On WhatsApp*) | Whether it appears in the catalog WhatsApp shows inside your business profile. Inside the product it is called **En el catálogo de WhatsApp** (*In the WhatsApp catalog*). **It is not the same as En venta.** |
 
 ## Your first product, click by click
 
@@ -144,37 +144,37 @@ you tick specific funnels on the product, the others stop seeing it (see
 
     The first photo carries the **Principal** (*Main*) label. Any of them, the
     main one included, is removed with the **×**. **They cannot be reordered by
-    dragging**: to change the main one you have to remove the ones in front of
-    it.
+    dragging**: to change the main one, click **Hacer principal** (*Make main*)
+    on the photo you want to put first.
 
-    <Warning>
-    **Photos do not wait for the Guardar button.** They are uploaded on the
-    spot, and removing one deletes it from storage at that same moment. If you
-    upload a photo and then cancel the product, the photo has already been
-    uploaded. If you remove a photo from a product that already existed and
-    then cancel, the photo really has already been deleted, but the product's
-    record still names it: it will be left as a broken photo. Open the product,
-    remove that photo and save.
-    </Warning>
+    <Note>
+    **What you do with the photos counts when you click Guardar.** If you remove
+    a photo, change the main one or upload a new one and leave without saving,
+    the product keeps the photos it had.
+    </Note>
   </Step>
 
   <Step title="Set the price">
     In **Precios** (*Prices*) there are two fields: **Precio \*** (*Price*) and
-    **Moneda** (*Currency*). The currency has **only two options — «PEN (S/)»
-    and «USD (\$)» — and comes set to PEN**. From this screen there are no other
-    currencies.
+    **Moneda** (*Currency*). The currency is chosen from a list: soles («PEN
+    (S/)»), dollars («USD (US\$)»), euros, bolivianos, and Colombian, Mexican,
+    Chilean or Argentine pesos. A new product starts with the currency of the
+    ones you already have in the list; if it is the first one, in PEN.
 
-    For the T-shirt: `79` and `PEN (S/)`. If you have cents, type them with a
-    point, not a comma: `79.90`. If you leave the price empty or type something
-    that is not a number, on saving you get *«Pon un precio válido.»* (*Enter a
-    valid price.*)
+    For the T-shirt: `79` and `PEN (S/)`. Cents go with a point or a comma,
+    whichever you prefer: `79.90` and `79,90` are the same. The same goes for
+    thousands: `9,900`, `9.900` and `9900` are nine thousand nine hundred. Below
+    the field, the panel tells you what it understood: *«Se guarda como S/
+    79.00.»* (*It is saved as S/ 79.00.*) If you leave the price empty or type
+    something that is not a number, on saving you get *«Pon un precio válido.»*
+    (*Enter a valid price.*)
 
     Below it you will see the **Precios por cantidad** (*Quantity pricing*)
     switch. Leave it off for now: we cover it in
     [its own section](#quantity-pricing-wholesale).
 
-    <Frame caption="The form for a physical product, from the top down to Precios: Tipo, Título y descripción with the polo shirt, Medios, and Precios with 79 in PEN (S/) and «Precios por cantidad» off.">
-      <img src="/images/catalogo/03-formulario-fisico.png" alt="Nuevo producto panel with the Producto físico type, the name Polo oversize de algodón pima and its description, the Medios area, the price 79 in PEN (S/) and the Precios por cantidad switch off" />
+    <Frame caption="The form for a physical product, from the top down to Precios: Tipo, Título y descripción with the polo shirt, Medios, and Precios with 79 in PEN (S/) and, below it, the «Se guarda como S/ 79.00.» notice.">
+      <img src="/images/catalogo/03-formulario-fisico.png" alt="Nuevo producto panel with the Producto físico type, the name Polo oversize de algodón pima and its description, the Medios area, and the price 79 in PEN (S/) with the «Se guarda como S/ 79.00.» notice" />
     </Frame>
   </Step>
 
@@ -208,25 +208,29 @@ you tick specific funnels on the product, the others stop seeing it (see
   </Step>
 
   <Step title="Save — and check that it shows up in the table">
-    The last block is **Disponibilidad** (*Availability*), with **Visible en el
-    catálogo** and **Activo** switched on. Leave them like that and click
-    **Guardar**.
+    The last block is **Dónde se vende** (*Where it is sold*), with **En venta**
+    and **En el catálogo de WhatsApp** switched on. Leave them like that and
+    click **Guardar**.
 
     The product appears at the very top of the table, with its columns:
-    *producto, sku, precio, inventario, embudos, visible, origen* (*product,
-    SKU, price, inventory, funnels, visible, source*) and a last one with the
-    actions.
+    *producto, precio, inventario, en venta, en WhatsApp* (*product, price,
+    inventory, for sale, on WhatsApp*) and a last one with the **Editar**
+    (*Edit*) button. If you have more than one funnel, *embudos* (*funnels*)
+    shows up too, and if you brought in products from a store, *origen*
+    (*source*).
 
-    <Frame caption="The table with three products: each row with its SKU, its price, its inventory («Sin control»), the funnels that sell it («Todos»), the «visible» switch on and the Editar button.">
-      <img src="/images/catalogo/05-tabla-con-producto.png" alt="Catalog table with three products, Polo cuello V de algodón pima, Pack 3 polos básicos pima and Polo oversize de algodón pima, with inventario Sin control, embudos Todos, visible on and origen Propio" />
+    <Frame caption="The table with three products: each row with its SKU under the name, its price, its inventory («Sin control»), the «en venta» and «en WhatsApp» switches on, the funnels that sell it («Todos») and the Editar button.">
+      <img src="/images/catalogo/05-tabla-con-producto.png" alt="Catalog table with three products, Polo cuello V de algodón pima, Pack 3 polos básicos pima and Polo oversize de algodón pima, with the SKU under the name, the price in soles, inventario Sin control, the en venta and en WhatsApp switches on and embudos Todos" />
     </Frame>
 
     <Warning>
-    **Closing the panel throws away everything you typed, with no warning.** It
-    makes no difference whether you click **Cerrar** at the top, **Cancelar**
-    at the bottom, press the **Esc** key or click outside the panel, on the
-    dark area: there is no confirmation and no saved draft. The only thing that
-    keeps your work is **Guardar**.
+    **If you close the panel with unsaved changes, it asks you first.** It makes
+    no difference whether you click **Cerrar** at the top, **Cancelar** at the
+    bottom, press the **Esc** key or click outside the panel, on the dark area:
+    you get *«¿Salir sin guardar?»* (*Leave without saving?*), with **Seguir
+    editando** (*Keep editing*) and **Salir sin guardar** (*Leave without
+    saving*). There is no draft: if you leave, what you typed is lost. The only
+    thing that keeps your work is **Guardar**.
     </Warning>
   </Step>
 </Steps>
@@ -239,16 +243,25 @@ ones that raise the most questions:
 | What you see | Where | What it means |
 | --- | --- | --- |
 | **«Desde …»** (*From …*) before the price | precio | The product has variants and that is the price of the cheapest one. |
-| **«· 3 tramos»** (*· 3 tiers*) after the price | precio | It has [quantity pricing](#quantity-pricing-wholesale). The price you see is the 1-unit price. |
-| **«PROMO»** before the price | precio | There is a promotion in force, and that is its 1-unit price. |
+| **«3 precios por cantidad»** (*3 quantity prices*) below the price | precio | It has [quantity pricing](#quantity-pricing-wholesale). The price you see is the 1-unit price. |
+| **«Promoción»** (*Promotion*) below the price | precio | There is a promotion in force, and that is its 1-unit price. |
+| **«Sin precio»** (*No price*), in red | precio | Its price is 0. Open it and give it one. |
+| A code under the name | producto | Its SKU. If it has variants, the cheapest one's. |
 | **«12 variantes»** (*12 variants*) under the name | producto | How many versions it has. On a service it says **«Servicio · 3 modalidades»** (*Service · 3 options*). |
 | **«Infoproducto · ⚠️ sin entrega»** (*Info product · ⚠️ no delivery*) | producto | It is an info product with no delivery file or link. See [Automatic delivery](#if-you-sell-a-course-or-an-ebook-automatic-delivery). |
-| A number, **«Agotado»** (*Out of stock*) or **«Sin control»** (*Not tracked*) | inventario | Explained in [Stock: when to turn it on](#stock-when-to-turn-it-on). |
+| A number, **«Agotado»** (*Out of stock*, in red), **«Sin contar»** (*Not counted*) or **«Sin control»** (*Not tracked*) | inventario | Explained in [Stock: when to turn it on](#stock-when-to-turn-it-on). |
 | **«Todos»** (*All*) | embudos | You did not tick any funnels: all your funnels sell it. |
-| Funnel names | embudos | Only those funnels sell it. |
+| Funnel names | embudos | Only those funnels sell it. If there are more than two, you see the first one and how many more: «y 2 más» (*and 2 more*). |
 | **«Embudo eliminado»** (*Funnel deleted*) | embudos | It was ticked for a funnel that is no longer in your list. Open it and tick the funnels that should sell it. |
 
-The dimmed rows, with lighter text, are products with **Activo** switched off.
+The dimmed rows, with lighter text, are products with **En venta** switched off.
+
+The **en venta** and **en WhatsApp** switches are changed right there, without
+opening the product. To open it, click its row.
+
+**On the phone, the list comes as cards**: each one with the name, the price,
+the stock (if you track it) and the **En venta** switch, which reads **Pausado**
+(*Paused*) when it is off. Tap the card to open the product and change the rest.
 
 ## The three types, and how they really differ
 
@@ -316,7 +329,7 @@ can charge for something it then does not know how to deliver.
 
 Once the type is chosen, the panel shows **seven blocks**. Six are the same for
 all three types; the seventh depends on the type and sits between
-**Inventario** and **Disponibilidad**.
+**Inventario** and **Dónde se vende**.
 
 | Order | Block | What it is for |
 | --- | --- | --- |
@@ -326,7 +339,7 @@ all three types; the seventh depends on the type and sits between
 | 4 | **Precios** (*Prices*) | Price, currency, the quantity scale and the discount the agent can apply. |
 | 5 | **Inventario** (*Inventory*) | The stock-tracking switch and the SKU. |
 | 6 | **Variantes** / **Modalidades** / **Entrega automática** | Depending on the type. The info product has no variants. |
-| 7 | **Disponibilidad** (*Availability*) | Visible, Activo and — if you have more than one funnel — which funnels sell it. |
+| 7 | **Dónde se vende** (*Where it is sold*) | En venta, En el catálogo de WhatsApp and — if you have more than one funnel — which funnels sell it. |
 
 ### What is really required
 
@@ -346,15 +359,16 @@ top is locked and the one you have to fill in becomes the **1 unit** row of the
 scale. The warning changes too: it will ask you for the 1-unit price, not
 *«Pon un precio válido»*.
 
-**With variants, the price is asked for on each one**, not at the top. See
+**With two or more variants, the price is asked for on each one**, not at the top. See
 [Variants](#variants-sizes-and-colors).
 </Note>
 
 <Warning>
-**Do not leave products with a price of 0.** They are saved without complaint,
-but the agent would see a price of 0 and, on top of that, **they do not appear
-in the product dropdown** when you record a sale or an order by hand: that
-dropdown only brings in active products whose variants cost more than 0. Watch
+**Do not leave products with a price of 0.** They are saved without complaint
+and show up in the table as **«Sin precio»**, in red, but the agent would see a
+price of 0 and, on top of that, **they do not appear in the product dropdown**
+when you record a sale or an order by hand: that dropdown only brings in
+products that are for sale and whose variants cost more than 0. Watch
 out for variants generated without a base price: they are born at 0.
 </Warning>
 
@@ -508,12 +522,13 @@ variants**, and there is no need to type them one by one.
 </Steps>
 
 <Note>
-**With variants, the price at the top is no longer typed.** The field is
+**With two or more variants, the price at the top is no longer typed.** The field is
 renamed **Desde (el más barato)** (*From (the cheapest)*), it is locked and it
 shows the price of the cheapest variant. Underneath it explains: *«Lo lleva
 cada variante. Para cambiarlo, edítalo abajo en Variantes.»* (*Each variant
 carries it. To change it, edit it below in Variantes.*) The **SKU** at the top
-gets the same treatment.
+gets the same treatment. If there is only one variant, the price and the SKU are
+indeed typed at the top.
 
 **The currency is changed at the top**, and it applies to all the variants. But
 it does not convert anything; the panel warns you: *«La moneda se aplica a las
@@ -549,8 +564,9 @@ left.
 | What you see in the **inventario** column | What it means |
 | --- | --- |
 | A number | You are tracking and you have that many units left. |
-| **Agotado** (*Out of stock*) | You are tracking and you are at 0 (or below): it reaches the agent marked as out of stock, with the instruction not to promise it. |
-| **Sin control** (*Not tracked*) | You are not keeping count: the agent can offer it without looking at stock. Careful: it also shows like this if you turned on **Controlar stock** and have not yet recorded any movement in Inventario. In that case the agent treats it as **out of stock**: do the initial load. |
+| **Agotado** (*Out of stock*), in red | You are tracking and you are at 0 (or below): it reaches the agent marked as out of stock, with the instruction not to promise it. |
+| **Sin control** (*Not tracked*) | You are not keeping count: the agent can offer it without looking at stock. |
+| **Sin contar** (*Not counted*) | You turned on **Controlar stock** and have not yet recorded any movement in Inventario. The agent treats it as **out of stock**: do the initial load. |
 
 With **Controlar stock** off (the table reads **Sin control**) there is nothing
 that can run out: it is the right option for a service you can provide with no
@@ -577,24 +593,24 @@ have it: ask to be given it in **Administración → Personas y accesos**
 (*Administration → People and access*).
 
 In both cases, sort it out **before** turning on **Controlar stock**. Otherwise
-the agent will treat the product as **out of stock** (even though the
-inventario column reads «Sin control») and you will not be able to load units
-into it.
+the agent will treat the product as **out of stock** (the inventario column
+reads «Sin contar») and you will not be able to load units into it.
 </Warning>
 
-## Visible and Active are not the same
+## For sale and On WhatsApp are not the same
 
-This is the costliest confusion on the screen. Both switches are in
-**Disponibilidad** and **only one of them silences the agent**.
+This is the costliest confusion on the screen. Both switches are in the table
+and also inside the product, under **Dónde se vende**, each with its explanation
+below. And **only one of them silences the agent**.
 
 | Switch | What it does when you turn it off |
 | --- | --- |
-| **Activo** (*Active*) | The agent **stops finding it** when it searches the catalog. It is the right way to withdraw something. |
-| **Visible en el catálogo** (*Visible in the catalog*) | It takes it out of the catalog WhatsApp shows on your business profile, **but the agent still finds it** and can carry on offering it in the conversation. |
+| **En venta** (*For sale*) | The agent **stops finding it** when it searches the catalog. It is the right way to withdraw something. |
+| **En WhatsApp** (*On WhatsApp*; inside the product, **En el catálogo de WhatsApp**) | It takes it out of the catalog WhatsApp shows on your business profile, **but the agent still finds it** and can carry on offering it in the conversation. |
 
 <Warning>
-**To withdraw a product, turn off «Activo».** Turning off only «Visible en el
-catálogo» does not stop the agent from carrying on selling it over chat.
+**To withdraw a product, turn off «En venta».** Turning off only «En WhatsApp»
+does not stop the agent from carrying on selling it over chat.
 </Warning>
 
 ### Funnels that sell it
@@ -657,8 +673,8 @@ one-by-one form is no use. The **Plantilla CSV** button (next to «Añadir
 producto») opens the **«Editar catálogo en bloque (CSV)»** (*Bulk-edit catalog
 (CSV)*) box, with two numbered steps.
 
-<Frame caption="The «Editar catálogo en bloque (CSV)» box: first you download, you edit in your spreadsheet, and then you upload.">
-  <img src="/images/catalogo/06-plantilla-csv.png" alt="«Editar catálogo en bloque (CSV)» window with the Descarga la plantilla and Sube tus cambios steps" />
+<Frame caption="The «Editar catálogo en bloque (CSV)» box: first you download, you edit in your spreadsheet, and then you upload. The «Cómo llenar cada columna» (How to fill in each column) help comes collapsed.">
+  <img src="/images/catalogo/06-plantilla-csv.png" alt="«Editar catálogo en bloque (CSV)» window with the Descarga la plantilla and Sube tus cambios steps, and the collapsed «Cómo llenar cada columna» help" />
 </Frame>
 
 <Steps>
@@ -667,13 +683,15 @@ producto») opens the **«Editar catálogo en bloque (CSV)»** (*Bulk-edit catal
     downloads a file with your current products, which you can open in Excel or
     Google Sheets.
 
-    Watch what it contains. The box itself says so: *«los productos editables
-    de la lista que tienes debajo»* (*the editable products in the list you
-    have below*). In other words, **only those of the funnel you have open**,
-    and at most **1000 products, the most recent ones**.
+    Watch what it contains. The box itself says so: *«Trae los productos de esta
+    lista.»* (*It brings the products in this list.*) In other words, **only
+    those of the funnel you have open** — all of them, even if you have a search
+    or a filter set — and at most **1000 products, the most recent ones**.
   </Step>
   <Step title="Edit it in your spreadsheet">
-    Change what you need and save as CSV. Do not delete any column. The `id`,
+    Change what you need and save as CSV. If you are not sure what goes in each
+    column, the box explains it under **Cómo llenar cada columna** (*How to fill
+    in each column*): click it and it unfolds. Do not delete any column. The `id`,
     `handle` and `variant_id` columns are the ones that let what already exists
     be updated, and if the `handle`, `name` or `currency` column is missing,
     the whole file is rejected.
@@ -803,7 +821,7 @@ itself, but with conditions:
   chat all the same).
 - **One entry is published per variant**, not per product. That is why the
   12-combination T-shirt appears 12 times, each with the product's main photo.
-- Only the products that are **both «Activo» and «Visible en el catálogo»** get
+- Only the products with **both «En venta» and «En WhatsApp»** switched on get
   in, and only if they have a price and a currency.
 - With quantity pricing, the 1-unit **list** price is published, not the
   promotion.
@@ -812,7 +830,7 @@ itself, but with conditions:
   all your numbers.**
 
 <Note>
-**Deactivating or hiding also deletes it from WhatsApp.** It is not left
+**Pausing the sale or hiding it from WhatsApp also deletes it from that catalog.** It is not left
 hanging there. And do not worry: only the products the dashboard published are
 touched; the ones you had created by hand in WhatsApp stay as they are.
 </Note>
@@ -843,66 +861,66 @@ in the catalog and let the agent look them up there.
 
 <AccordionGroup>
   <Accordion title="Editing a product that already exists">
-    In the actions column of its row, click **Editar** (*Edit*). **Clicking the
-    row does not open the product** — in this table it only opens with that
-    action — so if you click on it and it does not open, it is not broken: use
-    the action.
+    Click its row, anywhere other than the checkbox or a switch, or the
+    **Editar** (*Edit*) button at the end. On the phone, tap its card.
   </Accordion>
 
   <Accordion title="Withdrawing a product without deleting it (recommended)">
-    Tick the checkbox on its row and click **Desactivar** (*Deactivate*) in the
-    bar that appears at the top. The product stays in your catalog with all its
-    history, but the agent stops finding it.
+    Turn off its **en venta** (*for sale*) switch, right in the table. The
+    product stays in your catalog with all its history, but the agent stops
+    finding it.
 
-    In that same bar (*«N seleccionado(s)»*, *N selected*) you have the four
-    bulk actions — **Activar** (*Activate*), **Desactivar** (*Deactivate*),
-    **Mostrar** (*Show*) and **Ocultar** (*Hide*) — which apply straight away to
-    everything you have ticked. It is the quick way to withdraw a whole season.
-    **Limpiar** (*Clear*) removes the selection.
+    For several at once, tick their checkboxes. In the bar that appears at the
+    top (*«N seleccionado(s)»*, *N selected*) you have four bulk actions —
+    **Poner en venta** (*Put up for sale*), **Pausar venta** (*Pause sale*),
+    **Mostrar en WhatsApp** (*Show on WhatsApp*) and **Ocultar de WhatsApp**
+    (*Hide from WhatsApp*) — which apply straight away to everything you have
+    ticked. It is the quick way to withdraw a whole season. **Limpiar**
+    (*Clear*) removes the selection.
   </Accordion>
 
   <Accordion title="Really deleting a product">
     There is no trash can and no delete button inside the product panel. From
     the dashboard you delete it like this: **tick the checkbox on the row and
-    click «Eliminar»** (*Delete*, in red) in the selection bar.
+    click «Eliminar»** (*Delete*, in red) in the selection bar. Before deleting,
+    the dashboard shows you the names of what you ticked and asks you to confirm
+    with another **Eliminar**.
 
     <Warning>
-    **That button does not ask for confirmation and cannot be undone.** One
-    click and the product disappears with its variants; it is not archived.
-    Having orders or sales already recorded does **not** stop it: the product is
-    deleted anyway and those records lose their link to it. That is why, almost
-    always, what you want is **Desactivar**, not **Eliminar**.
+    **Once you confirm, it cannot be undone.** The product disappears with its
+    variants; it is not archived. Having orders or sales already recorded does
+    **not** stop it: the product is deleted anyway and those records lose their
+    link to it. That is why, almost always, what you want is **Pausar venta**,
+    not **Eliminar**.
     </Warning>
   </Accordion>
 
   <Accordion title="Finding something in a large catalog">
-    Two tools work: the **«Buscar productos...»** (*Search products...*) search
-    box (it searches by product name and by the SKU of its variants; it does
-    not search the description) and the **Filtrar** (*Filter*) button, which
-    opens **«Filtrar catálogo»** (*Filter catalog*) with three filters: **Tipo**
-    (*Type*), **Visibilidad** (*Visibility*: Visible / Oculto, *Hidden*) and
-    **Estado** (*Status*: Activo / Inactivo, *Active / Inactive*).
+    You have three tools:
+
+    - **The «Buscar productos...»** (*Search products...*) **search box**: it
+      searches by product name and by the SKU of its variants; it does not
+      search the description.
+    - **Filtrar** (*Filter*): it opens **«Filtrar catálogo»** (*Filter catalog*)
+      with three filters: **Tipo** (*Type*), **En WhatsApp** (*On WhatsApp*: Sí
+      / No, *Yes / No*) and **Estado** (*Status*: En venta / Pausado, *For sale
+      / Paused*). The ones you set stay in view next to the search box; click
+      one to remove it.
+    - **Ordenar** (*Sort*): by **Nombre** (*Name*), **Precio** (*Price*),
+      **Inventario** (*Inventory*) or **Fecha de creación** (*Creation date*),
+      in both directions. In the table you can also click the *producto*,
+      *precio* or *inventario* header; click it again and the order is reversed.
+      By inventory, the ones with no stock count always go last. If you choose
+      nothing, they come out from the most recent to the oldest.
 
     The list loads **50 at a time** as you scroll down, with no page numbers,
     and at the foot it says **«Mostrando N de M productos»**.
-
-    <Warning>
-    **Two controls on this screen do nothing today, and we would rather tell
-    you.** The **Todos · Manual · Shopify** (*All · Manual · Shopify*) tabs do
-    not filter: switching tabs does not change what you see. And the
-    **Ordenar** (*Sort*) button opens its box with «Nombre», «Precio»,
-    «Inventario» and «Actualizado» (*Name, Price, Inventory, Updated*), but the
-    list does not change order: it comes out from the most recent product to
-    the oldest (the column headers do not sort either). Use the search box and
-    **Filtrar**, which do work.
-    </Warning>
   </Accordion>
 
   <Accordion title="Who on my team can touch the catalog?">
     **Anyone with access to the Ventas app.** Inside Ventas there are no finer
     permissions for the catalog: that person can create, edit, hide and also
-    **delete** products, with the **Eliminar** button that does not ask for
-    confirmation. Anyone without Ventas does not see the catalog.
+    **delete** products. Anyone without Ventas does not see the catalog.
 
     Each person's access is granted in **Administración → Personas y accesos**.
     See [Invite your team](/en/getting-started/invite-your-team).
@@ -916,7 +934,7 @@ in the catalog and let the agent look them up there.
     What is public is what you publish: **the main photo of each product that
     goes into the WhatsApp catalog can be seen by anyone who opens your
     business profile**. If a photo must not be seen by anyone outside, do not
-    make it the main one on an active, visible product.
+    make it the main one on a product that is for sale and on WhatsApp.
   </Accordion>
 
   <Accordion title="Things this screen does not have">
@@ -932,27 +950,28 @@ in the catalog and let the agent look them up there.
 | --- | --- | --- |
 | **«… no tiene nada que vender»** (*… has nothing to sell*) with your funnel's name, and you know you loaded products | The list is trimmed to the funnel you have chosen and those products belong to another one | Switch funnels in the selector, just below **Ventas** in the left-hand menu |
 | **«Sin resultados»** (*No results*) | You have a search or a filter set | Click **Limpiar filtros** (*Clear filters*) |
+| On opening a product you get **«No pudimos abrir este producto»** (*We could not open this product*) | The connection failed. Nothing was changed, and **Guardar** stays greyed out | Click **Reintentar** (*Retry*) |
 | The panel opens **almost empty** | You have not chosen the type yet | Choose **Producto físico**, **Servicio** or **Infoproducto** |
 | **It will not let me type the price** and the field says **«Precio (1 unidad, de la escala)»** | You have **Precios por cantidad** on | Type it into the **1 unit** row of the scale |
-| The price at the top is locked and says **«Desde (el más barato)»** | The product has variants: each one carries its own price | Change it on the variant's row, or use **Mismo precio para las N variantes** and **Aplicar a todas** |
+| The price at the top is locked and says **«Desde (el más barato)»** | The product has two or more variants: each one carries its own price | Change it on the variant's row, or use **Mismo precio para las N variantes** and **Aplicar a todas** |
 | **I switched from PEN to USD and the numbers stayed the same** | The currency does not convert prices | Correct the prices by hand |
 | **It will not let me type the stock quantity** | Here you only declare *whether* it is tracked | Record the movement in **Inventario** |
 | The Inventario link opens **«App no activa»** | The Inventario app is switched off in your company | Switch it on in **Administración → Apps**, or ask whoever manages the account |
 | The Inventario link opens **«No tienes acceso a Inventario»** | The app is on, but your user does not have it | Ask to be given it in **Administración → Personas y accesos** |
-| **I lost what I was typing** | You closed the panel (with **Cerrar**, **Cancelar**, **Esc** or a click outside) without saving | There is no draft: it has to be redone. Always click **Guardar** |
+| **I lost what I was typing** | You closed the panel and chose **Salir sin guardar**, or you closed the page | There is no draft: it has to be redone. Always click **Guardar** |
 | **I saved and the product disappeared** from the table | You took it away from the funnel you have open | It was not deleted: switch to a funnel that does sell it |
 | On saving, an **error message** appears and the panel **stays open** | The second step of the save (the funnels) may have failed: the product may already be saved | If it was new, do not click **Guardar** again. Close, reload the page and, if the product is already in the table, open it with **Editar** and tick the funnels again |
 | **«Embudo eliminado»** in the embudos column | It was ticked for a funnel that no longer exists | Open it and tick the funnels that should sell it |
 | The agent **still does not name** a product you just created | Changes can take up to a minute to reach it | Wait a minute and try again |
-| The agent **does not find it** even though it is active | The customer calls it something different from its name | Rename the product with the words the customer uses |
-| **I turned «Visible» off and the agent still offers it** | «Visible» does not silence the agent | Turn off **Activo** |
-| **The search box and the filters disappeared** | You ticked a product's checkbox: the selection bar replaces them | Click **Limpiar** |
+| The agent **does not find it** even though it is for sale | The customer calls it something different from its name | Rename the product with the words the customer uses |
+| **I turned «En WhatsApp» off and the agent still offers it** | «En WhatsApp» does not silence the agent | Turn off **En venta** |
+| **The search box, the filters and «Añadir producto» disappeared** | You ticked a product's checkbox: the selection bar replaces them | Click **Limpiar** |
 | On uploading the CSV, a product gives an error saying it **«tiene N variantes»** (*has N variants*) | The sheet is missing its variant rows, or its `variant_id` | Download the template again and edit on top of it, without removing those rows or that column |
 | On uploading the CSV, a product is skipped with **«el precio de la fila maestra no se aplica…»** | You put `price` in the product row and it has variants | Put the price in `variant_price` and leave `price` empty |
 | **I uploaded the CSV and two products got mixed up** | You repeated another product's **handle** | To create one, empty id and a new handle |
 | **I edited the stock in the CSV and nothing changed** | That column is exported but ignored on import | Record it in **Inventario** |
 | **«Infoproducto · ⚠️ sin entrega»** in the list | You gave it neither a delivery file nor a link | Open it and fill in **Entrega automática** |
-| **It does not appear in the dropdown** when recording a sale | Another funnel sells it, it is inactive or its price is 0 | Switch to the funnel that sells it in the menu selector (or tick it for this one too), activate it or give it a price greater than 0 |
+| **It does not appear in the dropdown** when recording a sale | Another funnel sells it, its sale is paused or its price is 0 | Switch to the funnel that sells it in the menu selector (or tick it for this one too), put it up for sale or give it a price greater than 0 |
 
 ## The same thing, from your assistant
 
