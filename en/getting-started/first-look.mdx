@@ -9,7 +9,7 @@ keywords:
   - "trial banner"
   - "credit balance"
 ---
-{/* es-source: primeros-pasos/tu-primer-inicio.mdx @ 44df08b */}
+{/* es-source: primeros-pasos/tu-primer-inicio.mdx @ ad0fb08 */}
 
 Right after sign-up, the dashboard leaves you on **Inicio** ("Home"), the screen
 you are going to look at every day. To the side, the copilot opens by itself so
@@ -81,23 +81,25 @@ The order is the same on every visit:
    pasa hoy en tu negocio: conversaciones, ventas y avance por capítulo, en
    vivo."* ("What is happening in your business today: conversations, sales and
    progress by chapter, live.")
-   Just below, on the right: **Cómo funciona** ("How it works"), the text
-   "Actualizado hace …" ("Updated … ago") and a refresh button (**Actualizar
-   datos**, "Refresh data").
 2. **Notices and start-up.** The banner for your trial or your balance, a funnel
    someone shared with you, and the start-up list.
-3. **Pendientes** ("Pending"). What is waiting for an action from you.
-4. **Ventas** ("Sales"). Your funnels, their figures and the charts.
+3. **Ventas** ("Sales"). Your funnels, their figures and the charts: it is the
+   first thing you see.
+4. **Pendientes** ("Pending"). What is waiting for an action from you. On a wide
+   screen it is a column on the right that stays with you as you scroll; on a
+   narrower one or on the phone it is a single line above the figures, which opens
+   when you tap it.
 5. **Calendario** ("Calendar"). The pulse of today's appointments.
 6. **At the bottom.** **Ver con datos de ejemplo** ("View with sample data"),
    when most of the charts are empty, and the **Vota las próximas funciones**
    ("Vote on upcoming features") bar.
 
 The charts, your funnels and their figures refresh themselves every minute while
-the tab is in view, and new people, sales and appointments also arrive live. The
-refresh button fetches them instantly. **Esperan respuesta** ("Waiting for a
-reply") is read when you open Home: to see it up to date, go back into Home or
-reload the page.
+the tab is in view, and new people, sales and appointments also arrive live. If
+you left the tab for a while, they catch up as soon as you come back. At the top
+right are **Cómo funciona** ("How it works"), the text "Actualizado hace …"
+("Updated … ago") and the refresh button (**Actualizar datos**, "Refresh data"),
+which fetches them instantly.
 
 ## The banner at the top: your trial
 
@@ -238,20 +240,27 @@ the number.
 
 ## "Pendientes" (Pending): what is waiting for your answer
 
-Below the notices, the **Pendientes** card appears when something is waiting for
-**an action from you**. If there is nothing, the card does not appear.
+Beside your figures, the **Pendientes** card appears when something is waiting for
+**an action from you**. If there is nothing, the card does not appear and the
+figures use the full width. On the phone it is a line with the summary: tap it to
+open it.
 
 For example, a **copilot proposal** waiting for your approval: a change to the
 playbook that you asked for, or an action that asks for your confirmation, such
-as creating your funnel. Each row shows the title, the detail, which app it comes
-from and how long ago it arrived.
+as creating your funnel.
 
-Tapping a row takes you straight to resolving it. If it is a proposal, the
+**The ones you resolve the same way go together**, in one row with their name, how
+many there are and how long ago the last one arrived: *"Propuestas por aprobar ·
+2"* ("Proposals to approve · 2"). Tap it and it opens right there, with each task,
+its detail and when it arrived. Some have **Abrir todas** ("Open all"), which takes
+you to the screen where all of them are. If there is only one of its kind, you see
+it directly.
+
+Tapping a task takes you straight to resolving it. If it is a proposal, the
 copilot opens in the conversation where it is waiting, with its **Aprobar**
 ("Approve") and **Rechazar** ("Reject") buttons.
 
-- Five are shown at a time; the rest, with **Ver N más** ("View N more"). The
-  number in the header is the total.
+- The number in the header is the total. From 200 on it says *"200+"*.
 - A proposal leaves the list when you approve or reject it. If you do not answer
   it, it leaves the list in about **7 days**, but it is not lost: it stays in its
   copilot conversation, where you can still approve or reject it. And if the
@@ -277,9 +286,9 @@ embudos"* ("No funnels yet").
 
 **Once you have funnels**, the headline counts their agents' work in the chosen
 period:
-*"Tu agente atendió 12 conversaciones."* ("Your agent handled 12 conversations.")
-or *"Tus agentes atendieron 54 conversaciones."* ("Your agents handled 54
-conversations."). If there were no conversations in the period, it says
+*"Tu agente atendió 12 conversaciones nuevas."* ("Your agent handled 12 new
+conversations.") or *"Tus agentes atendieron 54 conversaciones nuevas."* ("Your
+agents handled 54 new conversations."). If there were no conversations in the period, it says
 *"Personas que venden por ti."*.
 
 The period starts on **Hoy** ("Today"). Tapping it lets you choose another
@@ -288,8 +297,8 @@ The period starts on **Hoy** ("Today"). Tapping it lets you choose another
 either side move you to the previous or next period. Your browser remembers the
 last one you chose.
 
-<Frame caption="The Ventas section: the headline with the period, the «Esperan respuesta» card with «Responder», the five figures and your funnels' cards.">
-  <img src="/images/inicio/01-panel-inicio.png" alt="Dashboard Home with the side menu, the headline «Tus agentes atendieron 54 conversaciones.» with the period Hoy, the «Esperan respuesta» card showing 2 with Responder, the strip of five figures and the cards of two funnels next to «Crear embudo»" />
+<Frame caption="The Ventas section: the headline with the period, the «Esperan respuesta» card with «Responder», the five figures, your funnels one per row and «Pendientes» on the side.">
+  <img src="/images/inicio/01-panel-inicio.png" alt="Dashboard Home with the side menu, the headline «Tus agentes atendieron 54 conversaciones nuevas.» with the period Hoy, the «Esperan respuesta» card showing 2 with Responder, the five figures, two funnels in rows with «Crear embudo» below and, on the right, «Pendientes» with Permisos y vacaciones and Propuestas por aprobar" />
 </Frame>
 
 ### The strip of figures
@@ -298,10 +307,13 @@ The first figure is **the only one that asks for action**: **Esperan respuesta**
 ("Waiting for a reply"), the conversations from the last 30 days whose last
 message is from the customer. It does not depend on the period.
 
-- **In amber**, with the number, *"la más antigua hace …"* ("the oldest one …
-  ago") and **Responder** ("Reply"), which takes you to the inbox of the funnel on
-  the first card. The figure adds up the chats of all your funnels: if you have
-  several and do not see the one that is waiting, switch funnel above the menu.
+- **In amber**, with the number and **Responder** ("Reply"). The figure adds up the
+  chats of all your funnels, and **Responder** opens the inbox of the one with the
+  most people waiting, already filtered to **Esperando respuesta** ("Waiting for a
+  reply"). For the others, each funnel has its own **N por responder** ("N to
+  reply") button in the list below.
+- **"en 30 días · N en total"** ("in 30 days · N in total") adds the ones waiting
+  since before: that total is the one the inbox counts. Test chats do not count.
 - **In green**, *"Todo al día"* ("All caught up"), when nobody is waiting.
 - If it says *"No se pudo leer · reintentar"* ("Could not be read · retry"), tap
   it to try again.
@@ -320,19 +332,21 @@ If the dashboard could not read the figures of some funnel, *"Faltan las métric
 de N de M embudos: las cifras son un mínimo"* ("Metrics are missing for N of M
 funnels: the figures are a minimum") appears, with **Reintentar** ("Retry").
 
-### Your funnels' cards
+### The list of your funnels
 
-Each funnel has its card, with its name, its WhatsApp number if it is connected
-and switched on, and its own figures for the period. Tapping the name takes you
-to its **Conversaciones** ("Conversations").
+Each funnel goes in a row, with its name, its WhatsApp number if it is connected
+and switched on, and its own figures for the period in columns, so you can compare
+them at a glance. Where there is no width, as on the phone, each one is a card.
+Tapping the name takes you to its **Conversaciones** ("Conversations").
 
-- **The switch** turns the funnel on or pauses it; the badge says **Activo**
-  ("Active") or **Pausado** ("Paused"). When paused, its agent stops answering
+- **N por responder** ("N to reply") appears if that funnel has customers waiting,
+  and takes you to them.
+- **The switch** turns the funnel on or pauses it. When paused, its agent stops answering
   and the funnel frees up its slot.
 - **The ⋯ menu** has **Duplicar embudo** ("Duplicate funnel"), **Compartir
   embudo…** ("Share funnel…") and **Eliminar embudo…** ("Delete funnel…"). All
   three are explained in [Your funnels](/en/guides/your-funnels).
-- **The dotted Crear embudo card** opens the copilot to add another one.
+- **Crear embudo**, at the end of the list, opens the copilot to add another one.
 
 <Tip>
 **Crear embudo** resumes your setup if it was left open. To start a new one,
@@ -351,7 +365,7 @@ The slots are in [Pricing](/en/getting-started/pricing).
 
 ## The Home charts
 
-Below the cards, **"Gráficas de"** ("Charts for") has one button per funnel: you
+Below the list, **"Gráficas de"** ("Charts for") has one button per funnel: you
 choose which funnel the charts are for. By default it is the one that brought the
 most new people.
 
@@ -550,8 +564,8 @@ Home is the same, but a few things change:
   magnifying glass and the helper's octopus are hidden; the helper is still in
   **Ayuda**. On a phone, the **Saldo** chip shows only the colored dot and the
   figure.
-- **"Cómo funciona"** becomes a ▶ icon, and the live activity in the middle is
-  not shown.
+- **Pendientes** is a line above your figures; tap it to open it.
+- **The live activity** in the middle is not shown.
 
 ## Common problems
 
