@@ -10,7 +10,7 @@ keywords:
   - "MCP connector permissions"
 ---
 
-{/* es-source: seguridad.mdx @ f2067ce */}
+{/* es-source: seguridad.mdx @ 9e5b843 */}
 
 You are about to connect the WhatsApp number your customers buy from. Before
 that you deserve concrete answers, not a brochure. This page gives them, the
@@ -226,7 +226,7 @@ you turn it on"** does not happen until you switch it on.
 | **WhatsApp** | The messages your agent receives and sends, just as if you were typing them yourself from WhatsApp Web | Every time a message comes in or goes out through your WhatsApp line; the test chat and Telegram or Slack don't go through it |
 | **Culqi** (the gateway that charges you) | **Your** email, **your** name and **your** phone. Nothing from your customers | When you pay the subscription or top up your balance |
 | **Meta: the pixel** — *only if you turn it on* | From the buyer: phone, first name, last name, country and a code from their record, **all hashed one way**. Unhashed: amount, currency, product and order number; and if the conversation started from an ad, the identifier of that click and the one of the WhatsApp Business account | When one of your rules is met, for example when a sale is recorded |
-| **Meta: your ads** — *only if you connect your ad account in Anuncios (Ads)* | Nothing from your customers. DarkFunnels reads from Meta, with **read-only** permission, the spend, the names and the images of your ads | When you connect, and once a day |
+| **Meta: your ads** — *only if you connect your ad account in Anuncios (Ads)* | Nothing from your customers. DarkFunnels reads from Meta, with **read-only** permission, the spend, the names and the images of your ads | When you connect, every hour, and when you open the Anuncios page |
 | **Telegram and Slack** — *only if you connect your funnel in Personalizar → Canales (Customize → Channels)* | The messages your agent receives and sends through that channel. In Slack, also the team notifications you choose | While it is connected |
 | **ElevenLabs and HeyGen** (voice and avatar; on DarkFunnels' account, or with your key if you add your own) | ElevenLabs: the text of the sample you hear when testing a voice, and what the copilot reads out loud to you. HeyGen: the text the avatar will say | When you test a voice or generate a video in the dashboard, when the copilot speaks to you, or when your playbook asks the agent for an avatar video |
 | **Your own tools** — *only if you add a server in Personalizar → Herramientas (Customize → Tools)* | Whatever your agent passes to that tool when it uses it in a conversation | When your agent uses it |

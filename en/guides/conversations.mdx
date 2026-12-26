@@ -11,7 +11,7 @@ keywords:
   - "test chat"
   - "undelivered WhatsApp messages"
 ---
-{/* es-source: guias/conversaciones.mdx @ 43d7885 */}
+{/* es-source: guias/conversaciones.mdx @ 6fc6f33 */}
 
 Your agent replies on its own, but you are going to want to look. And every now
 and then you are going to want to step in yourself: the customer asks for
@@ -51,14 +51,15 @@ On a computer screen you start out seeing **two**, not three:
 | **Center** | The open conversation | Press a row in the list |
 | **Right** | The customer's record and its tabs | **It starts closed**: press **Menú** (*Menu*) in the chat header, or the customer's photo or name |
 
-<Frame caption="The inbox with conversations: on the left, the search box, the «Esperando respuesta» (Waiting for a reply), «Conversiones» (Conversions) and «País» (Country) filters, and the list with each chat's chapter and the «Manual» mark where the autopilot is off. Until you open a chat, the rest of the screen says «Selecciona un chat para comenzar» (Select a chat to start).">
-  <img src="/images/conversaciones/02-bandeja-con-conversaciones.png" alt="Centro de mensajería (Messaging center) with five conversations in the list, the Esperando respuesta, Conversiones and País filters, and the «Selecciona un chat para comenzar» notice instead of an open chat" />
+<Frame caption="The inbox with conversations: on the left, the search box, the «Esperando respuesta» (Waiting for a reply), «Conversiones» (Conversions) and «País» (Country) filters, and the list with each chat's chapter and the «Manual» mark where the autopilot is off. Until you open a chat, the rest of the screen says «Elige una conversación» (Choose a conversation).">
+  <img src="/images/conversaciones/02-bandeja-con-conversaciones.png" alt="Centro de mensajería (Messaging center) with six conversations in the list, the Esperando respuesta, Conversiones and País filters, and the «Elige una conversación» notice instead of an open chat" />
 </Frame>
 
-Until you open a conversation, the center says *«Selecciona un chat para
-comenzar»* (*Select a chat to start*). If your WhatsApp is not connected yet,
-the center may show the QR code or a connection notice instead of the
-conversation: that is not an inbox error, it is that you still have to
+Until you open a conversation, the center says *«Elige una
+conversación»* (*Choose a conversation*). If your WhatsApp is not connected yet,
+above the list you will see the **Vincular WhatsApp** (*Link WhatsApp*) button: it
+opens the QR code in the center, and its X closes it. That is not an inbox error,
+it is that you still have to
 [connect your WhatsApp](/en/getting-started/connect-whatsapp).
 
 <Note>
@@ -91,18 +92,18 @@ to **Menú** (with a narrow header, it goes in the three-dot menu as
 **Recordatorios** section of their record.
 </Note>
 
-<Warning>
-**If the browser window is 1280 px wide or less, opening the record COVERS the
-conversation.** Small laptop or tablet: you press **Menú**, the record appears
-and the chat seems to have vanished. It has not gone; it comes back when you
-close the record. Below 768 px (the phone) you will see one zone at a time, full
-screen.
+<Note>
+**If the three zones do not fit, the list folds away, not the conversation.** On a
+small laptop or a tablet, when you open the record the list of chats hides and the
+conversation stays in view. To bring the list back, close the record with its X or
+press the **Volver** (*Back*) arrow in the chat header.
 
-And there is one case that throws people: in a wider window, with the copilot
-open as a column, the window still measures the same, so the record does
-**not** replace the chat — it squashes it. If everything looks cramped, close
-the copilot.
-</Warning>
+In a very narrow window the record takes everything, and its X returns you to the
+conversation. On the phone you will see one zone at a time, full screen.
+
+What counts is the room left for the inbox, not the size of your screen: with the
+copilot open beside it there is less. If everything looks cramped, close it.
+</Note>
 
 The columns can be widened: between the list and the chat, and between the chat
 and the record, there are dividers you can drag (*«Arrastra para ajustar el
@@ -111,27 +112,31 @@ to reset*). The chat does not go below 380 px and the list does not go below
 300 px, however hard you push.
 
 <Warning>
-**Two buttons in the list header do not do what they look like. Read this
-before pressing them, because neither of the two asks for confirmation.**
+**The list's three-dot menu touches your funnel's WhatsApp line.** It has two
+options, and both leave your agent without receiving or answering messages until
+someone scans a QR code:
 
-- **«Cerrar sesión»** (*Log out*), in the list's three-dot menu, **does not take
-  you out of the dashboard**: it disconnects your funnel's WhatsApp. Afterwards
-  you will have to scan the QR code again.
-- **The circular arrow** next to it restarts the funnel's WhatsApp session (it
-  warns *«Reiniciando sesión…»* — *Restarting session…*).
+- **Volver a vincular WhatsApp** (*Link WhatsApp again*) closes the current session
+  and brings up a new QR code.
+- **Cerrar sesión de WhatsApp** (*Log out of WhatsApp*) disconnects the number. **It
+  does not take you out of the dashboard.**
 
-**Only whoever administers your organization can use them.** If that is not
-you, the app tells you so with a notice and the line stays as it was.
+Before doing anything, the app explains what is going to happen and asks you to
+confirm. If you got there by mistake, press **Cancelar** (*Cancel*) and the line
+stays as it was.
 
-The two appear once WhatsApp is connected: while the connection is missing, up
-there you will see the QR code icon in their place. With the funnel paused, or
-if that funnel has no WhatsApp line, none of them appears.
+**Only whoever administers your organization can use them.** If that is not you,
+the app tells you so with a notice and nothing changes.
+
+With the funnel paused, or if that funnel has no WhatsApp line, the menu does not
+appear. And while the connection is missing, **Vincular WhatsApp** (*Link WhatsApp*)
+is there in its place.
 
 To leave the dashboard do not use this screen: it is your account menu, in the
 top bar, where it also says **Cerrar sesión**.
 </Warning>
 
-A third button can appear in that same header, **Seleccionar** (*Select*). It is
+The **Seleccionar** (*Select*) button can also appear in that same header. It is
 the door to [Responder con IA](#reply-with-ai-to-customers-left-waiting)
 (*Reply with AI*).
 
@@ -141,10 +146,10 @@ Without opening anything, a row in the list gives you this:
 
 | What you see | What it means |
 | --- | --- |
-| **Photo and name** | The contact's name, with their country's little flag. The number only accompanies the name when the country is known |
+| **Photo and name** | The contact's name, with their country's little flag. If they have no WhatsApp photo, or hide it, their initials appear. The number only accompanies the name when the country is known |
 | **A small logo on the photo** | The conversation came in through another channel, not through WhatsApp |
-| **A halo around the photo** | That customer has at least one conversion recorded and not voided: a sale, a service, an appointment or a lead. Leave the cursor over it and it tells you how many |
-| **Time and preview** | When the last message was and how it starts |
+| **A colored ring around the photo** | That customer has at least one conversion recorded and not voided: a sale, a service, an appointment or a lead. Leave the cursor over it and it tells you how many |
+| **Time and preview** | When the last message was and how it starts. If it was a file, an icon comes first: voice note, photo, video, document or location |
 | **A robot with the word «Manual»** (bottom right) | That conversation's **Piloto automático** (*Autopilot*) is off: a person is handling it, not the agent |
 | **⚠ N sin entregar** (*N undelivered*, in red) | N sends to that customer were blocked. The section [When a message does not arrive](#when-a-message-does-not-arrive) covers it |
 | **The chapter chip** | Where in the script that conversation is |
@@ -171,10 +176,8 @@ too.
 
 <Warning>
 **The inbox does not count the messages you have left to read.** There is no
-unread counter and no reliable «new» mark: a row's icon turns blue when **you**
-press that conversation, and only until you reload the page or change the
-search, the filters or the sort order. It is not a fault you can fix; that is
-how it is.
+unread counter and no «new» mark: the tinted row, with a bar on its left, is only
+the conversation you have open. It is not a fault you can fix; that is how it is.
 
 What does help you not leave anyone without a reply: the **Esperando
 respuesta** (*Waiting for a reply*) view (you will see it in the next section),
@@ -244,6 +247,39 @@ shared too: open it and copy the address.
 The list brings 25 conversations and asks for more as you scroll down. Every
 search, every filter and every view start again from the top, because they are
 resolved by the server and not by the browser.
+
+## Reading the conversation, just like in WhatsApp
+
+The thread reads the same as on your phone:
+
+<Frame caption="A chat with sample data: the customer replies to the photo the agent sent, and the reply shows what it is quoting on top. Links and PDFs come with their preview.">
+  <img src="/images/conversaciones/03-hilo-como-whatsapp.png" alt="Conversation open in the Centro de mensajería (Messaging center) with a reply quoting a photo, a link with its card and a PDF with its first page" />
+</Frame>
+
+| What is in the chat | How you see it |
+| --- | --- |
+| **The customer replied to a message** | On top, what they are quoting, with who wrote it and its photo if it was a photo. Below, only what they answered |
+| **A link** | You can press it, and the first one in the message carries a card with the photo, the title and the site. If that page offers nothing to show, only the link is left |
+| **A PDF** | Its first page, its name and a button to download it. Press it and it opens right there, without leaving the chat |
+| **A Word or Excel file** | A card with its name. Press it and it downloads |
+| **The day** | A label with **Hoy** (*Today*), **Ayer** (*Yesterday*), the day of the week or the date, which stays on top while you read that day |
+
+<Note>
+**If the customer quotes a photo and it only says «Foto»** (*Photo*), the dashboard
+did not find the image. It happens with photos without text that were quoted before
+December 26, 2026, and with those further back than what is loaded in the chat.
+</Note>
+
+**If you scroll up to read something old,** a round button with an arrow takes you
+back to the end. If the customer wrote in the meantime, it tells you how many
+messages there are.
+
+**What you leave half written stays in its chat.** If you switch conversations, your
+draft is waiting when you come back and does not show up in the next customer's. It
+is lost if you reload the page or close the tab.
+
+If the header says **Chat de prueba** (*Test chat*), those messages were written by a
+test, not by a customer. That is why that conversation is not in the list.
 
 ## Reply with AI to customers left waiting
 
@@ -791,10 +827,10 @@ spelled out in [Pricing](/en/getting-started/pricing).
 | **I write to them and nothing reaches them** | The contact is unsubscribed | Open it: the **Ficha** says so at the top, with **Reactivar contacto** |
 | **«Reactivar contacto» will not let me** | Reactivating belongs to whoever administers your organization | Ask that person for it |
 | **I search for a word from the chat and it does not come up** | The search box does not go into the messages | Ask the **copilot** |
-| **The chat vanished on me when I opened the record** | A window of 1280 px or less: there the record takes the chat's place | Close the record with its X. (If your window is wider and the chat looks squashed, close the copilot.) |
+| **The list of chats vanished on me when I opened the record** | The three zones do not fit, and the list folds away to leave you the conversation | Close the record with its X or press **Volver** (*Back*) in the chat header. If you have the copilot open, closing it also makes room |
 | **"My changes were lost" in the record** | **Datos capturados** does not save on its own | Press **Guardar** |
 | **My note does not appear in the other funnel** | Each funnel has its own record of the customer | Write it in the other funnel too |
-| **The preview says «🎵 Audio» and it was a text** | Known defect: it happens when the message has the word «audio» written in lower case | Open the conversation: the message is fine |
+| **A customer shows initials instead of their photo** | They have no WhatsApp photo or they hide it | Nothing: it is not a fault |
 | **I cannot find how to sort by name** | The inbox sorts in three ways: **Más reciente**, **Costo de IA: más caro primero** and **Costo de IA: más barato primero** | To look someone up by name, use **Buscar** |
 
 ## Shortcuts and details that save time
@@ -848,8 +884,7 @@ spelled out in [Pricing](/en/getting-started/pricing).
     that chat.** If your team's list fails to load, the option does not appear.
   </Accordion>
   <Accordion title="How the thread is put together">
-    It separates by days (**Hoy** (*Today*), **Ayer** (*Yesterday*), the date),
-    puts in a divider when the conversation changes chapter, marks the bubbles a
+    It separates by days, puts in a divider when the conversation changes chapter, marks the bubbles a
     person wrote rather than the AI, and shows in a small line the tools the
     agent used. If you have the **Órdenes** (*Orders*) app, it also draws the
     state of the payment proof when the customer sends a screenshot of their
