@@ -9,7 +9,7 @@ keywords:
   - "cost per chat"
   - "ROAS"
 ---
-{/* es-source: guias/anuncios-de-meta.mdx @ 069ed91 */}
+{/* es-source: guias/anuncios-de-meta.mdx @ 8be19cc */}
 
 The **Anuncios** (*Ads*) page brings together two things that until now lived in
 different places: what you spent on Meta on each click-to-WhatsApp ad, and what
@@ -71,10 +71,10 @@ Ventas.
     </Frame>
   </Step>
   <Step title="Click «Conectar Meta»">
-    Top right, next to **Capítulo calificado** (*Qualified chapter*).
+    At the top, on the line that says **Meta sin conectar** (*Meta not connected*).
 
-    <Frame caption="Without a connection, the button says «Conectar Meta» (Connect Meta). Once connected, it will say «Meta conectado» (Meta connected).">
-      <img src="/images/anuncios-de-meta/02-boton-conectar-meta.png" alt="Anuncios page toolbar with the search, the funnel, the period and the Conectar Meta button" />
+    <Frame caption="Without a connection, the top line says «Meta sin conectar» (Meta not connected). Once connected, it says «Meta conectado» (Meta connected) and how old the spend is.">
+      <img src="/images/anuncios-de-meta/02-boton-conectar-meta.png" alt="Anuncios page without a connection, with the Meta sin conectar line and the Conectar Meta button" />
     </Frame>
 
     The **Conexión con Meta** (*Connection with Meta*) sheet opens. Click
@@ -110,10 +110,7 @@ Ventas.
     each account with its name, its ID and its currency. At first you'll see
     *«Estamos trayendo el gasto de los últimos 93 días. Vuelve en unos minutos.»*
     (*We're bringing in the spend for the last 93 days. Come back in a few
-    minutes.*); when it finishes, it says when the spend was updated. At the top
-    it says *Conectada como «DarkFunnels System User»* (*Connected as
-    «DarkFunnels System User»*): that's the user Meta creates in your portfolio
-    for this connection. From this same sheet you reconnect or disconnect.
+    minutes.*); when it finishes, it says when the spend was updated. From this same sheet you reconnect or disconnect.
   </Step>
 </Steps>
 
@@ -132,24 +129,38 @@ that account's first chat, if you gave it to DarkFunnels when you connected.
 
 ## What you see once it's connected
 
-<Frame caption="The page with Meta connected (demo data). At the top, the spend and the cost per chat; below, «Dónde invertir» (Where to invest) and the table sorted by «rinde» (yield).">
-  <img src="/images/anuncios-de-meta/08-pagina-con-gasto.png" alt="Anuncios page with the figures strip, the Dónde invertir sentence and the table with the anuncio, rinde, embudo, gasto, reacciones, comentarios and compartidos columns" />
+<Frame caption="The page with Meta connected (demo data). At the top, whether it is up to date and the figures; below, «Dónde invertir» (Where to invest) and the table sorted by «rinde» (yield).">
+  <img src="/images/anuncios-de-meta/08-pagina-con-gasto.png" alt="Anuncios page with the figures strip, the Dónde invertir sentence and the table with the anuncio, rinde, gasto, what it brought and calificados columns" />
 </Frame>
 
-- **The top strip** adds two figures, **Gasto en Meta** (*Meta spend*) and
-  **Costo por chat** (*Cost per chat*: all the spend divided by all the chats
-  from those ads), to the four you see without connecting: **Chats de
-  anuncios** (*Ad chats*), **Calificados** (*Qualified*), **Ventas** (*Sales*)
-  and **Sin segundo mensaje** (*No second message*).
-- **Each ad** shows its name in Meta and its thumbnail, what it **spent** in the
-  period (with its clicks underneath), the **reactions, comments and shares** it
-  brought in the period (underneath, with a purple dot, its post's organic ones:
-  those that came on their own, unpaid, since it was published), and what **each
-  chat, each qualified lead and each sale** cost you, plus the **ROAS** (what it
-  sold divided by what it spent).
-- **Ads from those accounts that spent without bringing in any chat also show
-  up, with 0 chats** (for example, campaigns that aren't click-to-WhatsApp), when
-  you look at all funnels. Their spend counts toward your average.
+- **The first line** tells you whether Meta is connected, how old the spend is and
+  which account it comes from. If something fails, it says so right there.
+  **Actualizar ahora** (*Update now*) brings in the latest and **Ver conexión**
+  (*See connection*) opens the sheet with your accounts.
+- **The figures strip**: **Gasto en Meta** (*Meta spend*, with today's), **Chats**
+  (with what each one costs), **Un solo mensaje** (*Only one message*),
+  **Calificados** (*Qualified*), **Citas** (*Appointments*, if there were any),
+  **Ventas** (*Sales*) and, if you have ads that lead to your website, **Visitas a
+  tu web** (*Visits to your website*). Without connecting Meta you see the ones
+  from your chats.
+- **The cost per chat** divides what your WhatsApp ads spent by the chats they
+  brought. What the ones leading to your website spend isn't included: it has its
+  own **cost per visit**.
+- **Each ad** shows its name in Meta, its thumbnail, whether it's **on or off**
+  (*Encendido* / *Apagado*) and where it leads; what it **spent** in the period
+  (with its clicks underneath), what it **brought** (chats or visits) and what each
+  one, each qualified lead and each sale cost you, plus the **ROAS** (what it sold
+  divided by what it spent). At the end come the period's **reactions, comments and
+  shares**; underneath, with a purple dot, its post's organic ones: those that came
+  on their own, unpaid, since it was published.
+- **Ads that lead to your website** show their visits and, if your website has
+  Meta's pixel, what people did there: contact you, leave their details, book,
+  start paying or buy. They don't bring chats: whoever writes to you on WhatsApp
+  from your website arrives without the ad's name. The **Todos** (*All*),
+  **A WhatsApp** (*To WhatsApp*) and **A tu web** (*To your website*) tabs separate
+  them, and **Solo encendidos** (*Only on*) keeps the ones being shown.
+- **On your phone**, each ad is a card with the essentials; the rest is in its
+  detail sheet.
 - **«rinde»** and the **Dónde invertir** (*Where to invest*) sentence, explained
   below.
 - **The toolbar** filters the page: the search (**Buscar anuncio o ID…**,
@@ -177,9 +188,10 @@ if it comes later, up to 30 days afterwards.
 
 | Column | What it tells you |
 | --- | --- |
-| **chats** | How many people wrote from that ad. Underneath, «N recientes» (*N recent*): the ones who arrived in the last 72 hours and can still move forward. |
-| **sin respuesta** (*no reply*) | What share didn't send a second message in their first 24 hours. In the strip it's called **Sin segundo mensaje**. |
-| **calificados** (*qualified*) | What share reached their funnel's qualified chapter, or beyond (underneath, how many chats that is, or its mark if it has one). It shows «—» if that funnel doesn't have a qualified chapter yet. |
+| **chats** | How many people wrote from that ad. Underneath, «N recientes» (*N recent*): the ones who arrived in the last 72 hours and can still move forward. If you also have ads that lead to your website, the column is called **trajo** (*brought*) and says whether they are chats or visits. |
+| **un solo mensaje** (*only one message*) | What share didn't send a second message in their first 24 hours. |
+| **calificados** (*qualified*) | What share reached their funnel's qualified chapter, or beyond (underneath, how many chats that is, or its mark if it has one). «N sin contestar» (*N without replying*) are the ones who reached that chapter without sending a second message, for example because a reminder moved them. It shows «—» if that funnel doesn't have a qualified chapter yet. |
+| **citas** (*appointments*) | How many of those chats booked an appointment, up to 30 days later. It only shows up if there was one. |
 | **ventas** (*sales*) | How many of those chats bought. Underneath, «+N sin confirmar» (*+N unconfirmed*): sales where it isn't clear the person came from this ad (for example, because they also arrived through another one). They're shown apart and don't count in the sales or in the revenue. |
 | **conversión** (*conversion*) | Sales divided by chats. |
 | **ingreso** (*revenue*) | What the first sale of each chat added up to (without the «sin confirmar» ones), in the currency of most of those sales. If a customer buys again, that second sale doesn't add up here, and neither do sales in another currency. |
@@ -199,11 +211,9 @@ funnel and country).
 - **Inestable** (*Unstable*, in conversion): more than 15% of its sales are «sin
   confirmar», so its figure isn't reliable yet.
 
-**The fainter rows are ads with fewer than 150 chats in the period.** With so
-few, the difference from your average may still be chance, so they don't carry
-the conversion or qualified marks (Replicar, Revísalo, Inestable). The «rinde»
-ones (Invertir más, Iterar) can show up: «rinde» already pulls ads with little
-data close to your average.
+**The marks show up from 150 chats in the period.** With fewer, the difference from
+your average may still be chance. The «rinde» ones (Invertir más, Iterar) have
+their own rule, below.
 
 ### Choose your qualified chapter
 
@@ -240,8 +250,7 @@ longer is, choose the right one again.
 ### «rinde»: which is your best ad
 
 «rinde» answers a single question: **for each sol (or dollar) you put into this
-ad, how much does it bring you compared with an average one across all your
-ads?** «2.0×» is double; «0.4×», less than half. The table comes sorted by this
+ad, how much does it bring you compared with an average one across your WhatsApp ads?** «2.0×» is double; «0.4×», less than half. The table comes sorted by this
 column: the best one on top.
 
 What counts as «what it brings you» depends on what your business already
@@ -250,32 +259,31 @@ measures:
 | If in the period, among your ads with spend… | «rinde» compares… |
 | --- | --- |
 | **10 or more sales** were registered | what each ad **sold**, in money |
-| there are **10 or more qualified leads** (and fewer than 10 sales) | the **qualified leads** each ad brought |
+| there are **10 or more qualified leads** who kept writing (and fewer than 10 sales) | those **qualified leads**: the ones who sent only one message don't count |
 | neither of the two | the **chats** each ad brought |
 
 The line below **Dónde invertir** tells you which of the three it's using. For
 it to count qualified leads, your funnels need their **qualified chapter** (see
 «Choose your qualified chapter», above).
 
-An ad with little data **doesn't shoot up by luck**: its «rinde» is estimated
-close to your average and moves away from it as it gathers chats. One that spent
-21 cents and brought 2 chats comes out near 1×, not above all the others.
+An ad with little data **isn't compared yet**: it shows «—» and «pocos datos»
+(*little data*) until it gathers about 20 chats or spends what those would cost
+your average. The ones that lead to your website aren't compared either, because
+they don't bring chats.
 
-The column's two marks:
+The column's two marks ask for plenty of data: 30 chats, 10 results, 3 days with
+spend and 90% confidence that it yields more than your average.
 
-- **Invertir más** (*Invest more*): it yields more than your average with good
-  confidence (80% or more) and **is still running** (it spent in the three days
-  before the last update). It's the candidate for a bigger budget.
-- **Iterar** (*Iterate*): it yields more than your average with the same
-  confidence, but **is no longer running**. It's the base for your next
-  variations: the same hook, another format or copy.
+- **Invertir más** (*Invest more*): it meets all of that and is **on**. If you're
+  going to raise a budget, make it that one, little by little.
+- **Iterar** (*Iterate*): it meets all of that, but is **off**. It's the base for
+  your next variations: the same hook, another format or copy.
 
 **Dónde invertir**, the sentence above the table, brings it all together: which
-ad to invest more in and which one to start from for the next version. If no ad
+ad to invest more in and which one to start from for the next version. If none
 clearly yields more than your average yet, it tells you which one shows the most
-promise and that it needs more data; and if none is even above your average,
-the sentence doesn't show up. The ad's name is a link that opens its detail
-sheet.
+promise and that it needs more data, or that there isn't enough data yet. The
+ad's name is a link that opens its detail sheet.
 
 <Tip>
 «rinde» compares each ad with your own average, so it works even if you spend in
@@ -290,8 +298,7 @@ in Ads Manager.
 Click an ad's name to open its detail sheet. On the left, **Lo que vieron**
 (*What they saw*): the video (or the image), how many times it was shown and the
 people who reacted. On the right, **Lo que pasó** (*What happened*): wrote →
-qualified → bought, what each step cost, and on one line what it spent, what it
-brought in, the ROAS and its «rinde».
+qualified → bought, what each step cost, and on one line what it spent, what it brought in, the ROAS and its «rinde». **Hasta dónde llegaron** (*How far they got*) counts each chat once, in the highest chapter it reached. For an ad that leads to your website, the right side says how many arrived and what they did there.
 
 <Frame caption="«Lo que pasó» (What happened): each step with its cost, the money on one line and, below, how much it brings per S/ 100 against your average.">
   <img src="/images/anuncios-de-meta/09-ficha-lo-que-paso.png" alt="Ad detail sheet: wrote, qualified and bought with their cost, the spent, brought in, ROAS and rinde line, and which chapter they reached" />
@@ -313,11 +320,15 @@ Facebook.»* (*Meta doesn't let us read Facebook's organic engagement yet.*)
 
 - **When you connect**, DarkFunnels brings in the last 93 days. It takes a few
   minutes.
-- **After that, once a day, on its own.** Each day it also re-reads the last 7
-  days, so if Meta corrects a recent day's spend, the correction arrives on its
-  own. The **Conexión con Meta** sheet says when the last time was.
-- **Days follow your ad account's time zone.** Today's spend is completed by the
-  next update: don't expect it to match Ads Manager minute by minute.
+- **The spend, every hour**, and also when you open the page if it's more than 10
+  minutes old. The same goes for which ads are on and the visits to your website.
+  If you want the latest right away, click **Actualizar ahora** (*Update now*).
+- **Chats, appointments and sales, right away**: they come from DarkFunnels, not
+  from Meta. With the page open, they're read again every 3 minutes.
+- **Once a day** the last 7 days are re-read, so if Meta corrects a recent day's
+  spend, the correction arrives on its own.
+- **Days follow your ad account's time**, chats included: they're the same days you
+  see in Meta, wherever you open the page from.
 - **The post's engagement** (the organic part) is the total since it was
   published, read in the daily update.
 
@@ -326,8 +337,7 @@ Facebook.»* (*Meta doesn't let us read Facebook's organic engagement yet.*)
 The connection belongs to your portfolio, not to a person, and it doesn't
 expire: you don't need to renew it. You only need to reconnect if Meta stops
 accepting it, for example because someone removed DarkFunnels from your
-portfolio's integrations. Then the button at the top changes to **Reconectar
-Meta** (*Reconnect Meta*) and the sheet explains that Meta no longer accepts the
+portfolio's integrations. Then the line at the top says **Meta desconectado** (*Meta disconnected*), with the **Reconectar Meta** (*Reconnect Meta*) button, and the sheet explains that Meta no longer accepts the
 connection: click **Volver a conectar** (*Reconnect*) and repeat the steps
 above.
 
@@ -342,7 +352,7 @@ on its own, up to 93 days back.
 
 ## Disconnect
 
-**Meta conectado → Desconectar** (*Disconnect*), and confirm. DarkFunnels stops
+**Ver conexión → Desconectar** (*See connection → Disconnect*), and confirm. DarkFunnels stops
 reading your accounts, and the page stops showing the spend, the costs, «rinde»
 and the thumbnails. What we already brought in stays stored: if you connect
 again, it shows up again.
@@ -354,8 +364,7 @@ settings*) → **Integraciones** (*Integrations*) → **Apps conectadas**
 
 ## What we read from Meta and what we don't
 
-**We read, once a day:** each ad's spend, impressions, clicks and engagement, by
-day and by country; the names of the ad, the ad set and the campaign; and the
+**We read** each ad's spend, impressions, clicks, engagement and what Meta measures on your website, by day and by country; whether it's on and where it leads; the names of the ad, the ad set and the campaign; and the
 totals of the Instagram post each ad uses (likes and comments; Facebook's, when
 Meta shares them). We keep a copy of each ad's thumbnail and, the first time you
 open its detail sheet, of its video (if Meta shares it), to show them to you
@@ -431,9 +440,7 @@ we've already stored, write to us.
     reconnect and tick that other account.
   </Accordion>
   <Accordion title="The spend doesn't match Ads Manager">
-    Check that the period is the same, that days follow your ad account's time
-    zone and that today's spend is only completed by the next day's update (the
-    corrections Meta makes to the last few days arrive on their own). Also: with
+    Check that the period is the same, that days follow your ad account's time zone, and how old the spend is (the first line says so): today's changes all day. The corrections Meta makes to the last few days arrive on their own. Also: with
     a funnel selected, the strip only adds up the ads that brought chats to that
     funnel; with accounts in two currencies, it shows the one with the most
     spend («Gasto (moneda principal)», *Spend (main currency)*); and clicks are
@@ -453,11 +460,8 @@ we've already stored, write to us.
     days it was cut off comes in on its own when you reconnect (up to 93 days
     back).
   </Accordion>
-  <Accordion title="The sheet says «La última actualización del gasto falló: …» (the last spend update failed)">
-    What follows the colon is the error we got when updating: it may be Meta's
-    answer or a failure on our side. If it asks you to reconnect or mentions the
-    session, the permission or the token, reconnect. If not, wait for the next
-    day's update; if it happens again, write to us with that text.
+  <Accordion title="The first line says «Meta conectado, sin lo último» (Meta connected, without the latest)">
+    The last update failed and you're seeing the earlier spend. **Ver conexión** (*See connection*) says what happened: it may be Meta's answer or a failure on our side. If it asks you to reconnect or mentions the session, the permission or the token, reconnect. If not, we retry every hour; if it's still the same the next day, write to us with that text.
   </Accordion>
   <Accordion title="Instead of the table it says «El cálculo tardó más de la cuenta» (the calculation took longer than expected)">
     The first time you ask for a long period, the calculation can take longer
