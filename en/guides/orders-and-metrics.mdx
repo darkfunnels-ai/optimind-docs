@@ -10,7 +10,7 @@ keywords:
   - "attributed revenue"
   - "shipments and couriers"
 ---
-{/* es-source: guias/pedidos-y-metricas.mdx @ e2d937e */}
+{/* es-source: guias/pedidos-y-metricas.mdx @ da42181 */}
 
 Your agent closes the sale in the chat. From there on the work is yours: get
 paid, dispatch and know whether the month is going well. This guide is the tour
@@ -812,11 +812,15 @@ whole base.
 
 ### The Table columns
 
-Fixed and in this order: **cliente** ("customer") · **estado** ("status") ·
-**capítulo** ("chapter") · **piloto** ("autopilot") · **etiquetas** ("tags") ·
-**conversiones** ("conversions") · **costo IA** ("AI cost") · **última
-actividad** ("last activity"). At the end, the **Ficha** ("Record") and
-**Chat** buttons.
+Fixed and in this order: **cliente** ("customer") · **última actividad** ("last
+activity") · **estado** ("status") · **capítulo** ("chapter") · **piloto**
+("autopilot") · **etiquetas** ("tags") · **conversiones** ("conversions") ·
+**costo IA** ("AI cost").
+
+The first one does not move: as you scroll to the right you still see whose row it
+is and its two buttons. **Chat** opens the conversation right there, in a side
+panel; **Ficha** ("Record") opens that person's details. On a narrow screen, the
+buttons shrink to their icon.
 
 After the fixed ones, **one column appears for each piece of data your agent
 captures** about that person, and most of them can be edited (the ones the
@@ -824,7 +828,7 @@ system writes come out locked). Left out are those that already have a column of
 their own (the chapter, the autopilot, the phone and the photo) and those for
 internal use. To add a new piece of data, the **+ Variable** button.
 
-<Frame caption="The Tabla view of Clientes: the search, «Filtrar», the segments and the country tabs at the top; each row is a person with their status, their chapter, their autopilot, their tags and what you have spent on AI with them.">
+<Frame caption="The Tabla view of Clientes: the search, «Filtrar», the segments and the country tabs at the top; each row is a person with their «Chat» and «Ficha» buttons, their last activity, their status, their chapter, their autopilot and their tags.">
   <img src="/images/apps/08-clientes-tabla.png" alt="Clientes screen in Tabla view with the search box, the Filtrar button, the country filter and one row per person" />
 </Frame>
 
@@ -842,11 +846,10 @@ not editable:
 conversation has nothing pending on your side.
 </Note>
 
-At the top, next to the views, there are two switches (**Orden en tiempo real** —
-"Real-time order" — and **Compacta** — "Compact", which tightens the rows) and
-the **Descargar Excel** ("Download Excel"), **Etiquetas** ("Tags") and **+
-Variable** buttons. On a tablet or a phone, the first two buttons shrink to their
-icon.
+At the top, next to the views, are the **Compacta** ("Compact") switch, which
+tightens the rows and stays as you left it, and the **Descargar Excel** ("Download
+Excel"), **Etiquetas** ("Tags") and **+ Variable** buttons. On a tablet or a phone,
+the first two buttons shrink to their icon.
 
 ### Filtering the list
 
@@ -896,30 +899,32 @@ fall outside it. If you add up the column across all your customers and compare
 it with your usage, it is not going to match.
 </Warning>
 
-### Sorting the table: careful
+### Sorting the table
 
-<Warning>
-**Sorting by a column only sorts the rows already loaded** (200 per page), not
-your whole base. If you sort by "conversiones" looking for your best customer,
-they may not even be on screen.
+Press a column's name to sort by it, and again to reverse the order. An arrow in the
+header says which column rules and in which direction. It is also in the column's
+menu: **Ordenar ascendente** ("Sort ascending") and **Ordenar descendente** ("Sort
+descending").
 
-When more rows are left, the screen itself says so at the bottom — *«el orden se
-aplica solo sobre los cargados»* ("sorting applies only to the ones loaded") —
-and offers you **Cargar 200 más** ("Load 200 more") and **Quitar orden**
-("Clear sorting").
+**Sorting applies to your whole base**, not just the rows you see: if you sort by
+"conversiones", at the top comes whoever has the most out of all your customers.
+Whoever lacks that piece of data goes to the end. As you scroll down, the table keeps
+loading by itself in that same order.
 
-**Filter first, sort afterwards.**
-</Warning>
+Without choosing anything, it goes by **última actividad** ("last activity"): the most
+recent on top. **Quitar orden** ("Clear sorting"), at the bottom, goes back to that.
 
-**«Orden en tiempo real» ("Real-time order")** does the opposite: with the
-switch on, the list refreshes every 10 seconds and moves whoever has just
-written to you up to first place (at the bottom it reads *«en vivo»* — "live").
-It comes switched off, and the dashboard remembers how you left it.
+### Always live
 
-The two modes do not live together: if you sort by a column, real time switches
-off, and switching it on clears the sorting. While either of the two is active,
-the table stops loading by itself as you scroll down, so the rows you are
-looking at do not jump around.
+The table updates by itself, with nothing to switch on: messages, new customers, the
+chapter, the autopilot, the tags, the conversions, the cost and the data your agent
+captures appear within a few seconds, also with a sort or a filter on. At the bottom it
+reads *«en vivo»* ("live"); if your connection drops, it says so and keeps trying.
+
+**Nothing moves while you use it.** If your pointer is over the rows, you are editing,
+you ticked someone or you scrolled down the list, the values change in place and the
+rows stay still. If there is something new further up, a notice appears (*«3
+novedades»*, "3 updates"): press it to see it.
 
 ### The customer record
 

@@ -732,9 +732,13 @@ completa.
 
 ### Las columnas de la Tabla
 
-Fijas y en este orden: **cliente** · **estado** · **capítulo** · **piloto** ·
-**etiquetas** · **conversiones** · **costo IA** · **última actividad**. Al final,
-los botones **Ficha** y **Chat**.
+Fijas y en este orden: **cliente** · **última actividad** · **estado** ·
+**capítulo** · **piloto** · **etiquetas** · **conversiones** · **costo IA**.
+
+La primera no se mueve: al desplazarte a la derecha sigues viendo de quién es cada
+fila y sus dos botones. **Chat** abre la conversación ahí mismo, en un panel al
+costado; **Ficha** abre los datos de esa persona. En una pantalla angosta, los
+botones quedan en su icono.
 
 Después de las fijas aparece **una columna por cada dato que tu agente captura**
 de esa persona, y la mayoría se pueden editar (las que escribe el sistema salen
@@ -742,7 +746,7 @@ bloqueadas). Quedan fuera los que ya tienen columna propia
 (el capítulo, el piloto, el teléfono y la foto) y los de uso interno. Para
 añadir un dato nuevo, el botón **+ Variable**.
 
-<Frame caption="La vista Tabla de Clientes: la búsqueda, «Filtrar», los segmentos y las pestañas de país arriba; cada fila es una persona con su estado, su capítulo, su piloto, sus etiquetas y lo que llevas gastado en IA con ella.">
+<Frame caption="La vista Tabla de Clientes: la búsqueda, «Filtrar», los segmentos y las pestañas de país arriba; cada fila es una persona con sus botones «Chat» y «Ficha», su última actividad, su estado, su capítulo, su piloto y sus etiquetas.">
   <img src="/images/apps/08-clientes-tabla.png" alt="Pantalla Clientes en vista Tabla con la caja de búsqueda, el botón Filtrar, el filtro por país y una fila por persona" />
 </Frame>
 
@@ -759,10 +763,10 @@ La columna **estado** tiene tres valores y se calcula sola, no se edita:
 nada pendiente por tu lado.
 </Note>
 
-Arriba, junto a las vistas, hay dos interruptores (**Orden en tiempo real** y
-**Compacta**, que aprieta las filas) y los botones **Descargar Excel**,
-**Etiquetas** y **+ Variable**. En una tablet o un teléfono, los dos primeros
-botones quedan en su icono.
+Arriba, junto a las vistas, están el interruptor **Compacta**, que aprieta las
+filas y se queda como lo dejaste, y los botones **Descargar Excel**, **Etiquetas**
+y **+ Variable**. En una tablet o un teléfono, los dos primeros botones quedan en
+su icono.
 
 ### Filtrar la lista
 
@@ -806,28 +810,30 @@ quedan fuera. Si sumas la columna de todos tus clientes y lo comparas con tu
 consumo, no va a cuadrar.
 </Warning>
 
-### Ordenar la tabla: cuidado
+### Ordenar la tabla
 
-<Warning>
-**Ordenar por una columna solo ordena las filas ya cargadas** (200 por página),
-no toda tu base. Si ordenas por «conversiones» buscando a tu mejor cliente,
-puede que ni siquiera esté en pantalla.
+Pulsa el nombre de una columna para ordenar por ella, y otra vez para invertir el
+orden. Una flecha en la cabecera dice cuál manda y en qué sentido. También está en
+el menú de la columna: **Ordenar ascendente** y **Ordenar descendente**.
 
-Cuando quedan más filas, la propia pantalla lo dice al pie —*«el orden se aplica
-solo sobre los cargados»*— y te ofrece **Cargar 200 más** y **Quitar orden**.
+**El orden vale para toda tu base**, no solo para las filas que ves: si ordenas por
+«conversiones», arriba sale quien más tiene de todos tus clientes. Quien no tiene
+ese dato va al final. Al bajar, la tabla sigue cargando sola en ese mismo orden.
 
-**Primero filtra, después ordena.**
-</Warning>
+Sin elegir nada, va por **última actividad**: lo más reciente arriba. **Quitar
+orden**, al pie, vuelve a eso.
 
-**«Orden en tiempo real»** hace lo contrario: con el interruptor encendido, la
-lista se refresca cada 10 segundos y sube al primer puesto a quien acaba de
-escribirte (al pie se lee *«en vivo»*). Viene apagado, y el panel recuerda cómo
-lo dejaste.
+### Siempre en vivo
 
-Los dos modos no conviven: si ordenas por una columna, el tiempo real se apaga,
-y al encenderlo se quita el orden. Mientras cualquiera de los dos está activo,
-la tabla deja de cargar sola al bajar, para que las filas que estás mirando no
-salten de sitio.
+La tabla se actualiza sola, sin encender nada: los mensajes, los clientes nuevos, el
+capítulo, el piloto, las etiquetas, las conversiones, el costo y los datos que
+captura tu agente aparecen en unos segundos, también con un orden o un filtro puesto.
+Al pie se lee *«en vivo»*; si se corta tu conexión, lo dice y sigue intentando.
+
+**Nada se mueve mientras la usas.** Si tienes el puntero sobre las filas, estás
+editando, marcaste a alguien o bajaste en la lista, los valores cambian en su sitio y
+las filas se quedan quietas. Si hay algo nuevo más arriba, sale un aviso (*«3
+novedades»*): púlsalo para verlo.
 
 ### La ficha del cliente
 
