@@ -10,7 +10,7 @@ keywords:
   - "WhatsApp sales automation script"
 ---
 
-{/* es-source: guias/manual.mdx @ 7778138 */}
+{/* es-source: guias/manual.mdx @ 5d891ed */}
 
 The playbook is your agent's script. It is not internal documentation: it is
 what your agent obeys, word for word, every time a customer writes. The screen
@@ -878,6 +878,26 @@ el nuevo valor alteraría una mención del manual»* (*N appearances were skippe
 the new value would alter a playbook mention*). When you see it, go to those
 lines by hand.
 </Note>
+
+### Amounts calculated from a price
+
+A price usually comes back in other figures: its amount **in another currency**,
+the price **without tax**, the **tax**, the **half** paid in advance or the total
+**with shipping**. When you update the price, the window lists the amounts that
+seem to be calculated from it, with what they would be now.
+
+**They do not change on their own**: they come unticked. Tick the ones you also
+want to change, or click **«Cambiar todos»** (*Change all*). If you leave any as it
+was, a notice tells you which ones at the end, so you can review them in «Datos».
+
+<Frame caption="Updating «S/ 149» to S/ 169: four amounts came from that price, each with its new value and the line it is in.">
+  <img src="/images/manual/09-montos-calculados.png" alt="Actualizar «S/ 149» (Update) window with the new value S/ 169, its only appearance ticked and four calculated amounts: sin el impuesto (without tax), el impuesto (the tax), en otra moneda (in another currency) and con el envío (with shipping), the first two ticked" />
+</Frame>
+
+To recognize them, the playbook has to say where they come from: the exchange rate
+(«al tipo de cambio 3.7»), the IGV or IVA tax, or the shipping cost. It recognizes
+soles and dollars. If you edit the price by hand in the document, there is no
+notice.
 
 On the phone this panel is the door to **«Retocar datos»** (*Touch up data*):
 there it shows only prices, phone numbers and links.
