@@ -647,33 +647,48 @@ seleccionado»*. Y la lista cambia al cambiar de embudo en el menú: no es que
 hayas perdido contactos.
 </Note>
 
-### Las tres vistas
+### Las dos vistas
 
-Bajo el título hay tres pestañas: **Cola**, **Capítulos** y **Tabla**.
+Bajo el título hay dos pestañas: **Capítulos** y **Tabla**.
 
-<Frame caption="Clientes: las pestañas Cola · Capítulos · Tabla bajo el título y, a la derecha, el botón Etiquetas. Aquí la Cola está vacía: «Cola limpia. La IA está al mando.»">
-  <img src="/images/apps/03-clientes.png" alt="Pantalla Clientes del panel en la pestaña Cola, con las pestañas Cola, Capítulos y Tabla, el botón Etiquetas y la sección Por cerrar vacía con el aviso «Cola limpia. La IA está al mando.»" />
+<Frame caption="Clientes en la vista Capítulos: arriba, los grupos con cuánta gente hay en cada uno y los capítulos de la tienda; debajo, cada grupo con sus capítulos y lo más reciente de cada uno.">
+  <img src="/images/apps/12-clientes-capitulos.png" alt="Pantalla Clientes en la vista Capítulos, con los botones Todos, General, Mayoristas y Shopify con su número de personas, y las columnas de los capítulos agrupadas bajo el nombre de su grupo" />
 </Frame>
 
 | Vista | Qué es | Cuándo usarla |
 | --- | --- | --- |
-| **Cola** | *«Tu cola de cierre: quien te escribió y se quedó sin respuesta, del que más lleva esperando al que menos; tú solo la vacías.»* | Todos los días |
 | **Capítulos** | *«Los capítulos de un vistazo: arrastra a una persona a otro capítulo y el agente seguirá desde ahí.»* | Para ver dónde se atascan |
 | **Tabla** | *«Cada persona que habla con tu agente: capítulo, compras, lo que aprendió y lo que pide tu atención.»* | Para supervisar y buscar |
 
-Normalmente entras en **Cola**. Si llegas desde un enlace que ya pide otra vista
-o un capítulo concreto —por ejemplo desde el [Manual](/guias/manual)—, entras
-directo ahí.
+Entras en **Capítulos**. Si llegas desde un enlace que ya pide otra vista o un
+capítulo concreto —por ejemplo desde el [Manual](/guias/manual)—, entras directo
+ahí.
 
-**La Cola se titula «Por cerrar»** y tiene un solo criterio: *el cliente
-escribió y el piloto está apagado*. El que espera hace más tiempo, arriba. Cada
-tarjeta tiene dos botones:
+### Los capítulos, por grupos
 
-- **Atender** abre la ficha de esa persona sin salir de la Cola.
-- **Ignorar** la saca de la cola hasta que vuelva a escribirte. Si te
-  equivocaste, **Deshacer**.
+Cada columna es un capítulo del [Manual](/guias/manual) y su número dice cuántas
+personas hay en él, aunque no quepan todas en la pantalla. El tablero se
+actualiza solo.
 
-Cuando está vacía dice *«Cola limpia. La IA está al mando.»*
+Si tu manual tiene [grupos de capítulos](/guias/manual#grupos-de-capitulos), o si
+el embudo atiende tu tienda en línea, encima del tablero sale un botón por cada
+grupo, con cuántas personas tiene:
+
+- **Todos** es el resumen: cada grupo con sus capítulos y las tres personas más
+  recientes de cada uno.
+- **Un grupo** muestra solo sus capítulos, a todo el alto, con más personas por
+  columna. También llegas con **Ver completo** o con el **+N más** de un capítulo.
+- **Tu tienda** sale con su nombre (por ejemplo, **Shopify**) y reúne los capítulos
+  de los pedidos. Si esos capítulos también tienen grupos, cada uno tiene su botón
+  al lado.
+
+En un grupo, **+N más en la Tabla** te lleva a todas las personas de ese capítulo.
+
+<Tip>
+**¿Buscas a quién falta responder?** Está en **Conversaciones**, con el filtro
+**Esperando respuesta**. En Clientes, la tarjeta de quien espera dice cuánto tiempo
+lleva.
+</Tip>
 
 <Tip>
 **Arrastrar una tarjeta en la vista Capítulos cambia el capítulo de esa persona:**
@@ -740,26 +755,29 @@ La columna **estado** tiene tres valores y se calcula sola, no se edita:
 nada pendiente por tu lado.
 </Note>
 
-A la derecha de la barra hay dos interruptores (**Orden en tiempo real** y
-**Compacta**, que aprieta las filas) y los botones **Etiquetas** y **+
-Variable**.
+Arriba, junto a las vistas, hay dos interruptores (**Orden en tiempo real** y
+**Compacta**, que aprieta las filas) y los botones **Descargar Excel**,
+**Etiquetas** y **+ Variable**. En una tablet o un teléfono, los dos primeros
+botones quedan en su icono.
 
 ### Filtrar la lista
 
-En las vistas **Capítulos** y **Tabla** (la Cola no se filtra):
+En las dos vistas:
 
 - **La caja de búsqueda** busca por nombre o teléfono.
 - **Filtrar** abre tres filtros: **Capítulo** (no en Capítulos, donde el
-  capítulo ya es la columna), **Piloto automático** y **Etiqueta**.
+  capítulo ya es la columna), **Piloto automático** y **Etiqueta**. Cada filtro
+  puesto se queda a la vista junto a la búsqueda: tócalo para quitarlo.
 - **Todos · Con compra**: dos segmentos (abajo te explico qué es «compra»).
 - **El país.** Si los clientes de ese embudo son de dos o más países, aparecen
-  pestañas con su bandera: **Todos** y los países con más clientes. Si son
-  muchos, el resto va en el desplegable **Más países**.
+  pestañas con su bandera: **Todos los países** y los que tienen más clientes.
+  Si son muchos, el resto va en el desplegable **Más países**. En una pantalla
+  angosta, todos van en una sola lista.
 
 <Note>
-**Los clientes sin país conocido solo salen en «Todos».** Pasa, por ejemplo,
+**Los clientes sin país conocido solo salen en «Todos los países».** Pasa, por ejemplo,
 cuando WhatsApp no deja ver el número del cliente. Y al cambiar de embudo, el
-país vuelve a **Todos**.
+país vuelve a **Todos los países**.
 </Note>
 
 Si no hay resultados, la pantalla te ofrece **Limpiar filtros**.
@@ -809,7 +827,12 @@ salten de sitio.
 
 ### La ficha del cliente
 
-Desde el botón **Ficha** (o **Atender** en la Cola) puedes cambiarle el
+Al abrir a un cliente se abre un panel con dos pestañas. En **Conversación**
+lees el chat y respondes como en [Conversaciones](/guias/conversaciones): citar
+un mensaje, modificarlo, eliminarlo o adjuntar archivos. **Abrir en
+Conversaciones** te lleva a ese chat en su pantalla.
+
+En **Ficha** (o con el botón **Ficha** de la Tabla) puedes cambiarle el
 capítulo, encender o apagar su piloto automático, ponerle etiquetas, registrar o
 anular una venta, ver sus referidos y recordatorios, darlo de baja y borrar sus
 datos.

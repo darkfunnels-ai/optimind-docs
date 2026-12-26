@@ -194,9 +194,9 @@ En computadora, de izquierda a derecha:
 | **Doctor** | Los problemas del manual, con su arreglo. Lleva encima el número de errores y avisos. |
 | **Probar** | Un chat de prueba con tu agente, junto al documento. |
 | **Guía** | Abre esta guía en otra pestaña. |
-| *(indicador)* | **«Cambios sin guardar»**, **«Guardando…»** o **«Guardado»**. |
-| **Descartar cambios** | Solo aparece si has tocado algo. |
-| **Guardar cambios** | El botón que escribe el manual en el servidor. |
+| **Ver cambios** | Solo aparece si has tocado algo: qué capítulos cambiaste, con el texto de antes y el de ahora. |
+| **Descartar** | También solo si has tocado algo. Antes de borrar tus cambios te los enseña y te pregunta. |
+| **Guardar cambios** | El botón que escribe el manual en el servidor. Atajo: `⌘S` / `Ctrl+S`. |
 
 Sin embudo seleccionado, **Historial**, **Cambios medidos**, **Datos**,
 **Doctor**, **Probar** y el de guardar están apagados a propósito.
@@ -212,8 +212,12 @@ sin guardar.)
 
 ### El índice de la izquierda
 
-Lista tus capítulos con su número y su nombre, y después las secciones
-compartidas § con los capítulos a los que aplican. Debajo trae los botones para
+Arriba tiene un buscador, **«Buscar en el manual…»** (`⌘F` / `Ctrl+F`): encuentra
+una palabra en todo el manual, también en los capítulos plegados. Un clic en un
+resultado, o `Enter`, te lleva a esa línea y la deja marcada.
+
+Debajo, lista tus capítulos con su número y su nombre, y después las secciones
+compartidas § con los capítulos a los que aplican. Al final trae los botones para
 crear cosas nuevas:
 
 - **＋ Nuevo capítulo**
@@ -234,7 +238,8 @@ y cierre y pase a humano. Cada uno te pregunta antes sus datos (los días de
 espera, dónde guardar el dato, la frase exacta…).
 </Tip>
 
-El índice entero **no aparece en el teléfono**.
+En el teléfono y en la tableta en vertical el índice **se abre con el primer botón
+de la barra**, con su buscador y sin los botones de crear.
 
 ### El documento
 
@@ -244,8 +249,8 @@ su nombre) y, en los embudos creados con el sistema nuevo, el botón
 **«Memoria a Largo Plazo (RAG)»**. Después empiezan los capítulos, y detrás las
 secciones compartidas §.
 
-En computadora, el cajón **Recursos** se abre solo al entrar. Si lo cierras, el
-documento gana ancho.
+En pantallas grandes (1600 px de ancho o más), el cajón **Recursos** se abre solo
+al entrar. Si lo cierras, el documento gana ancho.
 
 ## Un capítulo por dentro
 
@@ -328,11 +333,11 @@ que escribiste.
 
 ### El índice como mapa
 
-A la izquierda, cada capítulo lleva un **punto de color**: rojo si el Doctor le
-encontró un error, ámbar si tiene avisos, verde si no hay nada. Pasa el ratón
-por la fila y el tooltip te dice qué le pasa; un clic en el punto te lleva a la
-línea del primer hallazgo. Bajo el rótulo «Manual» se resume el total («1 error
-· 2 avisos»).
+A la izquierda, un capítulo con algo que revisar lleva un **número**: en rojo,
+cuántos errores le encontró el Doctor; en ámbar, cuántos avisos. Sin número, no
+hay nada. Pasa el ratón por la fila y el tooltip te dice qué le pasa; un clic en
+el número te lleva a la línea del primer hallazgo. Bajo el rótulo «Manual» se
+resume el total («1 error · 2 avisos»), y un clic ahí abre el Doctor.
 
 Además:
 
@@ -763,20 +768,22 @@ catálogo. Y tus datos de pago, mejor como datos del negocio (ver
 
 ## El panel «Datos»
 
-El botón **Datos** de la barra abre un panel titulado **«Datos duros»** que
+El botón **Datos** de la barra abre un panel titulado **«Datos del manual»** que
 reúne, en una sola lista, los **enlaces · precios · teléfonos · frases exactas
 del manual**. Es la respuesta a «me cambió el precio, ¿dónde lo toco?» sin tener
 que releer el manual entero.
 
-- Cada valor dice cuántas veces aparece y en qué capítulos. Un clic te lleva a
-  la primera aparición. Arriba tienes un buscador, **«Buscar valor…»**.
+- Cada valor dice cuántas veces aparece y en qué capítulos. Un clic te lleva a la
+  línea de la primera aparición; otro clic, a la siguiente. Arriba tienes un buscador, **«Buscar valor…»**.
 - Los **enlaces, precios y teléfonos** traen un botón **«Actualizar»**. Abre una
   ventana donde escribes el **nuevo valor** y eliges en qué apariciones
-  aplicarlo (vienen todas marcadas). Termina con **«Actualizar N»**.
+  aplicarlo (vienen todas marcadas). También cambia el texto de los **avisos y
+  recordatorios** que lo lleven. Termina con **«Actualizar N»**.
 - Las **frases exactas** solo se listan: puedes saltar a ellas y editarlas a
   mano, pero **no tienen botón «Actualizar»**.
 - Si el mismo producto aparece con precios distintos, o el mismo enlace con
-  variantes, el panel te lo avisa arriba.
+  variantes, el panel te lo avisa arriba: **«N datos para revisar»**. Ábrelo y
+  cada valor te lleva a su línea.
 
 Como todo en el editor, el cambio queda pendiente hasta que pulsas **«Guardar
 cambios»**.
@@ -906,9 +913,10 @@ El botón de la derecha te dice en qué punto estás:
 | **Guardando…** | Está escribiendo. |
 | **Guardado** ✓ | Entró. El tic se va solo en menos de dos segundos. |
 
-Y si te arrepientes antes de guardar, **«Descartar cambios»** (que solo aparece
-cuando hay algo que descartar) devuelve el documento a la última versión
-guardada.
+¿Dudas de lo que tocaste? **«Ver cambios»** te enseña, capítulo a capítulo, el
+texto de antes y el de ahora. Y si te arrepientes antes de guardar,
+**«Descartar»** te enseña lo mismo, te pregunta y devuelve el documento a la
+última versión guardada.
 
 Si al guardar el sistema ve que tu cambio crea un problema nuevo de estructura
 en los PASOS, el **Doctor se abre solo** para que lo veas antes de irte. Los
@@ -972,7 +980,7 @@ todo**.
 **Restaurar del Historial no escribe nada por sí solo.** Deja los cambios en el
 editor, como si los hubieras escrito tú, y hay que pulsar **«Guardar cambios»**
 para que entren. Puedes mirarlos sin miedo a romper nada: si no te convencen,
-**Descartar cambios** lo deja como estaba. Ojo: **Probar** contesta con el
+**Descartar** lo deja como estaba. Ojo: **Probar** contesta con el
 manual guardado, así que para probar lo restaurado primero tienes que guardarlo.
 </Note>
 
@@ -1100,6 +1108,9 @@ Cada hallazgo trae su explicación; **«Ir al sitio»**, que te lleva al capítu
 y, cuando la hay, a la línea exacta; y, si hay un arreglo seguro, un botón de un
 clic: **«Reconectar a «…»»**, **«Formatear como «…»»**, **«Renumerar
 PASOS»**, **«Poner … (precio del catálogo)»**, **«Eliminar §»**…
+
+Va primero lo que más afecta a tus clientes. Si el mismo aviso se repite, ves dos
+y el resto se abre con **«Ver N avisos más como este»**.
 
 Lo que revisa, agrupado:
 
@@ -1354,12 +1365,13 @@ y ese cambio se guarda sin gastar una de tus diez versiones del Historial.
 
 ## Desde el teléfono
 
-Con el manual abierto en el móvil el documento está en **solo lectura**. El
-índice de la izquierda no aparece, y la barra se queda con lo que funciona ahí:
-**Cambios medidos** (solo el icono), **Datos**, **Probar** y el de guardar, más
-deshacer, rehacer y **Descartar cambios** cuando tienes cambios sin guardar.
+Con el manual abierto en el móvil el documento está en **solo lectura**. La barra
+se queda con lo que funciona ahí: el botón del **índice y buscador**, **Cambios
+medidos**, **Datos**, **Probar** y el de guardar, más deshacer, rehacer, **Ver
+cambios** y **Descartar** cuando tienes cambios sin guardar. Una tableta en
+vertical se comporta igual.
 
-Arriba sale una banda: *«En el teléfono puedes retocar datos: precios,
+Arriba sale una banda: *«En esta pantalla puedes retocar datos: precios,
 teléfonos y enlaces, en todas las veces que aparezcan…»*, con dos botones.
 
 <Steps>

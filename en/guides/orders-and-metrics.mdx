@@ -10,7 +10,7 @@ keywords:
   - "attributed revenue"
   - "shipments and couriers"
 ---
-{/* es-source: guias/pedidos-y-metricas.mdx @ 05c972d */}
+{/* es-source: guias/pedidos-y-metricas.mdx @ f8c1aa7 */}
 
 Your agent closes the sale in the chat. From there on the work is yours: get
 paid, dispatch and know whether the month is going well. This guide is the tour
@@ -724,36 +724,51 @@ seleccionado»* ("No funnel selected"). And the list changes when you change
 funnel in the menu: you have not lost contacts.
 </Note>
 
-### The three views
+### The two views
 
-Below the title there are three tabs: **Cola** ("Queue"), **Capítulos**
-("Chapters") and **Tabla** ("Table").
+Below the title there are two tabs: **Capítulos** ("Chapters") and **Tabla**
+("Table").
 
-<Frame caption="Clientes: the Cola · Capítulos · Tabla tabs below the title and, on the right, the Etiquetas button. Here the Cola is empty: «Cola limpia. La IA está al mando.» (Queue clear. The AI is in charge.)">
-  <img src="/images/apps/03-clientes.png" alt="Dashboard Clientes screen on the Cola tab, with the Cola, Capítulos and Tabla tabs, the Etiquetas button and the empty Por cerrar section showing «Cola limpia. La IA está al mando.»" />
+<Frame caption="Clientes in the Capítulos view: at the top, the groups with how many people are in each one, and the store's chapters; below, each group with its chapters and the latest from each one.">
+  <img src="/images/apps/12-clientes-capitulos.png" alt="Clientes screen in the Capítulos view, with the Todos, General, Mayoristas and Shopify buttons and their number of people, and the chapter columns grouped under the name of their group" />
 </Frame>
 
 | View | What it is | When to use it |
 | --- | --- | --- |
-| **Cola** ("Queue") | *"Your closing queue: whoever wrote to you and was left without a reply, from the one who has been waiting longest to the one who has been waiting least; you just empty it."* | Every day |
 | **Capítulos** ("Chapters") | *"The chapters at a glance: drag a person to another chapter and the agent will carry on from there."* | To see where people get stuck |
 | **Tabla** ("Table") | *"Every person who talks to your agent: chapter, purchases, what it learned and what needs your attention."* | To supervise and to search |
 
-Normally you land in **Cola** ("Queue"). If you arrive from a link that already
+You land in **Capítulos** ("Chapters"). If you arrive from a link that already
 asks for another view or a specific chapter — for example from the
 [Sales playbook](/en/guides/sales-playbook) —, you land straight there.
 
-**The Cola is titled «Por cerrar» ("To close")** and it has a single criterion:
-*the customer wrote and the autopilot is off*. Whoever has been waiting longest
-is at the top. Each card has two buttons:
+### The chapters, by group
 
-- **Atender** ("Attend to") opens that person's record without leaving the
-  Cola.
-- **Ignorar** ("Ignore") takes them out of the queue until they write to you
-  again. If you made a mistake, **Deshacer** ("Undo").
+Each column is a chapter of the [Sales playbook](/en/guides/sales-playbook) and
+its number says how many people are in it, even if they don't all fit on the
+screen. The board updates by itself.
 
-When it is empty it says *«Cola limpia. La IA está al mando.»* ("Queue clear.
-The AI is in charge.")
+If your playbook has [chapter groups](/en/guides/sales-playbook#chapter-groups), or
+if the funnel serves your online store, above the board there is a button for each
+group, with how many people it has:
+
+- **Todos** ("All") is the summary: each group with its chapters and the three most
+  recent people in each one.
+- **A group** shows only its chapters, at full height, with more people per column.
+  You also get there with **Ver completo** ("See in full") or with a chapter's
+  **+N más** ("+N more").
+- **Your store** shows up under its name (for example, **Shopify**) and gathers the
+  order chapters. If those chapters have groups too, each one has its own button
+  next to it.
+
+Inside a group, **+N más en la Tabla** ("+N more in the Table") takes you to
+everyone in that chapter.
+
+<Tip>
+**Looking for who still needs a reply?** That is in **Conversaciones**
+("Conversations"), with the **Esperando respuesta** ("Waiting for a reply") filter.
+In Clientes, the card of whoever is waiting says how long it has been.
+</Tip>
 
 <Tip>
 **Dragging a card in the Capítulos ("Chapters") view changes that person's
@@ -823,30 +838,34 @@ not editable:
 conversation has nothing pending on your side.
 </Note>
 
-On the right of the bar there are two switches (**Orden en tiempo real** —
+At the top, next to the views, there are two switches (**Orden en tiempo real** —
 "Real-time order" — and **Compacta** — "Compact", which tightens the rows) and
-the **Etiquetas** ("Tags") and **+ Variable** buttons.
+the **Descargar Excel** ("Download Excel"), **Etiquetas** ("Tags") and **+
+Variable** buttons. On a tablet or a phone, the first two buttons shrink to their
+icon.
 
 ### Filtering the list
 
-In the **Capítulos** ("Chapters") and **Tabla** ("Table") views (the Cola cannot
-be filtered):
+In both views:
 
 - **The search box** searches by name or phone.
 - **Filtrar** ("Filter") opens three filters: **Capítulo** ("Chapter" — not in
   Capítulos, where the chapter is already the column), **Piloto automático**
-  ("Autopilot") and **Etiqueta** ("Tag").
+  ("Autopilot") and **Etiqueta** ("Tag"). Each filter you set stays in view next
+  to the search: tap it to remove it.
 - **Todos · Con compra** ("All · With a purchase"): two segments (below we
   explain what "purchase" means).
 - **The country.** If that funnel's customers are from two or more countries,
-  tabs with their flag appear: **Todos** ("All") and the countries with the most
-  customers. If there are many, the rest go in the **Más países** ("More
-  countries") dropdown.
+  tabs with their flag appear: **Todos los países** ("All countries") and the
+  ones with the most customers. If there are many, the rest go in the **Más
+  países** ("More countries") dropdown. On a narrow screen, they all go in a
+  single list.
 
 <Note>
-**Customers with no known country only show up under «Todos» ("All").** It
+**Customers with no known country only show up under «Todos los países» ("All
+countries").** It
 happens, for example, when WhatsApp does not let the customer's number be seen.
-And when you change funnel, the country goes back to **Todos**.
+And when you change funnel, the country goes back to **Todos los países**.
 </Note>
 
 If there are no results, the screen offers you **Limpiar filtros** ("Clear
@@ -900,7 +919,13 @@ looking at do not jump around.
 
 ### The customer record
 
-From the **Ficha** ("Record") button (or **Atender**, "Attend to", in the Cola)
+Opening a customer opens a panel with two tabs. In **Conversación**
+("Conversation") you read the chat and reply just like in
+[Conversations](/en/guides/conversations): quote a message, edit it, delete it or
+attach files. **Abrir en Conversaciones** ("Open in Conversations") takes you to
+that chat on its own screen.
+
+In **Ficha** ("Record"), or with the table's **Ficha** button,
 you can change their chapter, switch their autopilot on or off, put tags on
 them, record or void a sale, see their referrals and reminders, unsubscribe them
 and delete their data.

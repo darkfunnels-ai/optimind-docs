@@ -10,7 +10,7 @@ keywords:
   - "WhatsApp sales automation script"
 ---
 
-{/* es-source: guias/manual.mdx @ fe7fc25 */}
+{/* es-source: guias/manual.mdx @ 866f4ac */}
 
 The playbook is your agent's script. It is not internal documentation: it is
 what your agent obeys, word for word, every time a customer writes. The screen
@@ -220,9 +220,9 @@ On a computer, left to right:
 | **Doctor** | The playbook's problems, with their fix. It carries the number of errors and warnings on top. |
 | **Probar** (*Test*) | A test chat with your agent, next to the document. |
 | **Guía** (*Guide*) | Opens this guide in another tab. |
-| *(indicator)* | **«Cambios sin guardar»** (*Unsaved changes*), **«Guardando…»** (*Saving…*) or **«Guardado»** (*Saved*). |
-| **Descartar cambios** (*Discard changes*) | Only appears if you have touched something. |
-| **Guardar cambios** (*Save changes*) | The button that writes the playbook to the server. |
+| **Ver cambios** (*See changes*) | Only appears if you have touched something: which chapters you changed, with the text before and the text now. |
+| **Descartar** (*Discard*) | Also only if you have touched something. Before wiping your changes it shows them to you and asks. |
+| **Guardar cambios** (*Save changes*) | The button that writes the playbook to the server. Shortcut: `⌘S` / `Ctrl+S`. |
 
 With no funnel selected, **Historial**, **Cambios medidos**, **Datos**,
 **Doctor**, **Probar** and the save button are grayed out on purpose.
@@ -237,8 +237,13 @@ only appear when you have unsaved changes.)
 
 ### The index on the left
 
-It lists your chapters with their number and their name, and after them the
-shared sections § with the chapters they apply to. Below, it brings the buttons
+At the top it has a search box, **«Buscar en el manual…»** (*Search the
+playbook…*, `⌘F` / `Ctrl+F`): it finds a word in the whole playbook, folded
+chapters included. A click on a result, or `Enter`, takes you to that line and
+leaves it marked.
+
+Below, it lists your chapters with their number and their name, and after them
+the shared sections § with the chapters they apply to. At the end, it brings the buttons
 for creating new things:
 
 - **＋ Nuevo capítulo** (*New chapter*)
@@ -260,7 +265,8 @@ handling, and closing and handover to a human. Each one asks you for its
 details first (the days to wait, where to store the data, the exact phrase…).
 </Tip>
 
-The whole index **does not appear on the phone**.
+On the phone, and on a tablet held upright, the index **opens with the first
+button in the bar**, with its search box and without the buttons for creating.
 
 ### The document
 
@@ -270,8 +276,8 @@ photo or its initial, and its name) and, in funnels created with the new system,
 the **«Memoria a Largo Plazo (RAG)»** (*Long-Term Memory (RAG)*) button. Then
 the chapters begin, and after them the shared sections §.
 
-On a computer, the **Recursos** drawer opens by itself when you go in. If you
-close it, the document gains width.
+On large screens (1600 px wide or more), the **Recursos** drawer opens by itself
+when you go in. If you close it, the document gains width.
 
 ## Inside a chapter
 
@@ -360,11 +366,12 @@ the one you wrote.
 
 ### The index as a map
 
-On the left, each chapter carries a **colored dot**: red if the Doctor found an
-error in it, amber if it has warnings, green if there is nothing. Hover over the
-row and the tooltip tells you what is wrong with it; a click on the dot takes
-you to the line of the first finding. Under the «Manual» label the total is
-summarized («1 error · 2 avisos» — *1 error · 2 warnings*).
+On the left, a chapter with something to review carries a **number**: in red, how
+many errors the Doctor found in it; in amber, how many warnings. No number means
+there is nothing. Hover over the row and the tooltip tells you what is wrong with
+it; a click on the number takes you to the line of the first finding. Under the
+«Manual» label the total is summarized («1 error · 2 avisos» — *1 error · 2
+warnings*), and a click there opens the Doctor.
 
 Also:
 
@@ -835,22 +842,24 @@ details (see [The «@» menu](#the-menu-mentioning-things)).
 
 ## The «Datos» (Data) panel
 
-The **Datos** button in the bar opens a panel titled **«Datos duros»** (*Hard
-data*) that gathers, in a single list, the playbook's **links · prices · phone
+The **Datos** button in the bar opens a panel titled **«Datos del manual»**
+(*Playbook data*) that gathers, in a single list, the playbook's **links · prices · phone
 numbers · exact phrases**. It is the answer to "my price changed, where do I
 change it?" without having to reread the whole playbook.
 
 - Each value says how many times it appears and in which chapters. A click
-  takes you to the first appearance. At the top you have a search box,
+  takes you to the line of the first appearance; another click, to the next one.
+  At the top you have a search box,
   **«Buscar valor…»** (*Search value…*).
 - The **links, prices and phone numbers** come with an **«Actualizar»**
   (*Update*) button. It opens a window where you write the **new value** and
-  choose which appearances to apply it to (all of them come ticked). It
-  finishes with **«Actualizar N»** (*Update N*).
+  choose which appearances to apply it to (all of them come ticked). It also
+  changes the text of the **notices and reminders** that carry it. It finishes with **«Actualizar N»** (*Update N*).
 - The **exact phrases** are only listed: you can jump to them and edit them by
   hand, but **they do not have an «Actualizar» button**.
 - If the same product appears with different prices, or the same link with
-  variants, the panel warns you at the top.
+  variants, the panel warns you at the top: **«N datos para revisar»** (*N data to
+  review*). Open it and each value takes you to its line.
 
 Like everything in the editor, the change stays pending until you click
 **«Guardar cambios»**.
@@ -992,9 +1001,10 @@ The button on the right tells you where you stand:
 | **Guardando…** (*Saving…*) | It is writing. |
 | **Guardado** ✓ (*Saved*) | It went in. The tick goes away by itself in under two seconds. |
 
-And if you have second thoughts before saving, **«Descartar cambios»** (which
-only appears when there is something to discard) returns the document to the
-last saved version.
+Not sure what you touched? **«Ver cambios»** shows you, chapter by chapter, the
+text before and the text now. And if you have second thoughts before saving,
+**«Descartar»** shows you the same, asks, and returns the document to the last
+saved version.
 
 If on saving the system sees that your change creates a new structural problem
 in the PASOS, the **Doctor opens by itself** so you see it before you leave.
@@ -1059,7 +1069,7 @@ accept only the pieces you are interested in, chapter by chapter, or use
 **Restoring from the Historial does not write anything by itself.** It leaves
 the changes in the editor, as if you had written them, and you have to click
 **«Guardar cambios»** for them to go in. You can look at them without fear of
-breaking anything: if they do not convince you, **Descartar cambios** leaves it
+breaking anything: if they do not convince you, **Descartar** leaves it
 as it was. Careful: **Probar** answers with the saved playbook, so to test what
 you restored you have to save it first.
 </Note>
@@ -1198,6 +1208,10 @@ a one-click button: **«Reconectar a «…»»** (*Reconnect to "…"*),
 **«Formatear como «…»»** (*Format as "…"*), **«Renumerar PASOS»** (*Renumber
 steps*), **«Poner … (precio del catálogo)»** (*Set … (catalog price)*),
 **«Eliminar §»** (*Delete §*)…
+
+What affects your customers the most comes first. If the same warning repeats, you
+see two and the rest opens with **«Ver N avisos más como este»** (*See N more
+warnings like this one*).
 
 What it checks, grouped:
 
@@ -1474,13 +1488,14 @@ Historial versions.
 
 ## From the phone
 
-With the playbook open on a phone the document is **read-only**. The index on
-the left does not appear, and the bar keeps what works there: **Cambios
-medidos** (icon only), **Datos**, **Probar** and the save button, plus undo,
-redo and **Descartar cambios** when you have unsaved changes.
+With the playbook open on a phone the document is **read-only**. The bar keeps
+what works there: the **index and search** button, **Cambios medidos**,
+**Datos**, **Probar** and the save button, plus undo, redo, **Ver cambios** and
+**Descartar** when you have unsaved changes. A tablet held upright behaves the
+same.
 
-At the top a band comes up: *«En el teléfono puedes retocar datos: precios,
-teléfonos y enlaces, en todas las veces que aparezcan…»* (*On the phone you can
+At the top a band comes up: *«En esta pantalla puedes retocar datos: precios,
+teléfonos y enlaces, en todas las veces que aparezcan…»* (*On this screen you can
 touch up data: prices, phone numbers and links, everywhere they appear…*), with
 two buttons.
 
