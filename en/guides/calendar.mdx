@@ -9,7 +9,7 @@ keywords:
   - "appointment reminders WhatsApp"
   - "appointment deposit"
 ---
-{/* es-source: guias/calendario.mdx @ 41380b9 */}
+{/* es-source: guias/calendario.mdx @ 63c1ab8 */}
 
 Your agent arranges appointments in the chat and here you see them all: who is
 coming, at what time, and what time you still have free. This guide walks
@@ -38,6 +38,7 @@ Above the schedule there is a line you can read in a second:
 | What it says | What it means |
 | --- | --- |
 | **Próxima cita** (*Next appointment*) | Who is next and at what time, and how many more there are in the next 30 days. Tap it to open it. |
+| **Horario de citas** (*Booking hours*) | Which days and times can be booked, with a single schedule in view. **Cambiar** (*Change*) takes you to your business hours. |
 | **Horario libre** (*Free time*) | The parts of the day that are still free. It shows in the **Día** (*Day*) view, with a single schedule. Tap one to note down an appointment there. |
 | **sin confirmar** (*unconfirmed*) | Appointments held while they wait for the deposit or your approval. If their deadline passes, the time is released on its own. |
 | **falta marcar si el cliente vino** (*still to mark whether the customer came*) | Appointments that are over and nobody closed. On the schedule they say **¿Vino?** (*Did they come?*). |
@@ -48,20 +49,23 @@ Above the schedule there is a line you can read in a second:
 
 ## Day, week and month
 
-- **Día** (*Day*). Appointments with their start and end time. Today opens near
-  the current time, and the red line marks the moment.
-- **Semana** (*Week*). Monday to Sunday. On the phone it opens on today.
+- **Día** (*Day*). Appointments with their start and end time and, next to them,
+  the [daily activity](#daily-activity). Today opens near the current time,
+  and the red line marks the moment.
+- **Semana** (*Week*). Monday to Sunday. On the phone it opens on today. With a
+  single schedule, the hours you are closed show in grey.
 - **Mes** (*Month*). The time and name of up to three appointments per day; the
-  rest are counted. Tap a day to see it in full.
+  rest are counted. At the foot of each day, how much activity there was. Tap a
+  day to see it in full.
 
 The arrows move you forwards or back, **Hoy** (*Today*) brings you back to the
 present, and the calendar button lets you jump to a date.
 
-<Frame caption="The Día (Day) view: what is already over, the current time and, at the top, the times still free.">
-  <img src="/images/calendario/01-dia.png" alt="Calendario in the Día (Day) view with the line «Horario libre: 10:30 a 13:00, 15:00 a 18:00» (Free time), a 9:00 appointment asking «¿Vino?» (Did they come?) and the red current-time line" />
+<Frame caption="The Día (Day) view: on the left, the appointments and the current time; on the right, what your agent is going to write and what already happened.">
+  <img src="/images/calendario/01-dia.png" alt="Calendario in the Día (Day) view with booking hours and free time at the top, a 9:00 appointment asking «¿Vino?» (Did they come?), the red current-time line and the «Actividad del día» (Day's activity) list with the tabs Por enviar, Enviados, Nuevos and Ventas" />
 </Frame>
 
-<Frame caption="The Mes (Month) view: the time and name of each appointment.">
+<Frame caption="The Mes (Month) view: each day's appointments and, at the foot, its reminders, new customers and sales.">
   <img src="/images/calendario/02-mes.png" alt="Calendario in the Mes (Month) view with each day's appointments by time and customer name" />
 </Frame>
 
@@ -70,12 +74,34 @@ present, and the calendar button lets you jump to a date.
 appointment still says 9:00.
 </Note>
 
-### The layers
+## Daily activity
 
-The eye button turns on or off what you see next to the appointments: your
-agent's reminders and follow-ups, sales, new customers, cancelled appointments,
-your business hours and, in the **Mes** view, the day's income. If the schedule
-looks crowded, turn off the ones you don't need: nothing changes in your chats.
+Besides appointments, Calendario tells you what your agent does each day.
+
+- **In the week and the month**, each day says it in words: how many
+  **recordatorios** (*reminders*) it has and how many are still to be sent, how
+  many **clientes nuevos** (*new customers*) arrived and how many **ventas**
+  (*sales*) were recorded. In the week, tap those counts to see the list.
+- **In the day**, the list sits next to the schedule, with name and time:
+
+| Tab | What it shows |
+| --- | --- |
+| **Por enviar** (*To send*) | The messages your agent has scheduled, in order. Under the name, the instruction it will follow. |
+| **Enviados** (*Sent*) | The ones that already went out, most recent first. |
+| **Nuevos** (*New*) | Customers who wrote for the first time that day. |
+| **Ventas** (*Sales*) | Recorded sales, with their amount. |
+
+Tap a row to open its details. A reminder that hasn't gone out yet can be
+rescheduled, corrected or cancelled right there.
+
+<Tip>
+On the phone, choose between **Citas** (*Appointments*) and **Actividad**
+(*Activity*) above the schedule.
+</Tip>
+
+The eye button opens **Qué mostrar** (*What to show*): there you turn each thing on
+or off, including automatic follow-ups, cancelled appointments, your business hours
+and, in the **Mes** view, the day's income. Nothing changes in your chats.
 
 ## Appointments in blue: noted in the chat
 

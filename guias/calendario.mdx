@@ -27,6 +27,7 @@ Encima de la agenda hay una línea que se lee en un segundo:
 | Lo que dice | Qué significa |
 | --- | --- |
 | **Próxima cita** | Con quién y a qué hora es la siguiente, y cuántas más hay en los próximos 30 días. Tócala para abrirla. |
+| **Horario de citas** | Qué días y a qué horas se puede sacar cita, con una sola agenda a la vista. **Cambiar** te lleva a tus horarios. |
 | **Horario libre** | Los tramos del día que siguen libres. Sale en la vista **Día**, con una sola agenda. Toca un tramo para apuntar una cita ahí. |
 | **sin confirmar** | Citas apartadas que todavía esperan la seña o tu visto bueno. Si vence su plazo, el horario se libera solo. |
 | **falta marcar si el cliente vino** | Citas que ya pasaron y nadie cerró. En la agenda salen con **¿Vino?**. |
@@ -37,20 +38,22 @@ Encima de la agenda hay una línea que se lee en un segundo:
 
 ## Día, semana y mes
 
-- **Día.** Las citas con su hora de inicio y de fin. Hoy se abre cerca de la hora
+- **Día.** Las citas con su hora de inicio y de fin y, al lado, la
+  [actividad del día](#la-actividad-del-día). Hoy se abre cerca de la hora
   actual, y la línea roja marca el momento.
-- **Semana.** De lunes a domingo. En el teléfono se abre en el día de hoy.
-- **Mes.** La hora y el nombre de hasta tres citas por día; el resto se cuenta.
-  Toca un día para verlo entero.
+- **Semana.** De lunes a domingo. En el teléfono se abre en el día de hoy. Con una
+  sola agenda, las horas en que no atiendes salen en gris.
+- **Mes.** La hora y el nombre de hasta tres citas por día; el resto se cuenta. Al
+  pie de cada día, cuánta actividad hubo. Toca un día para verlo entero.
 
 Con las flechas avanzas o retrocedes, **Hoy** te devuelve al presente y el botón
 del calendario te deja saltar a una fecha.
 
-<Frame caption="La vista Día: lo que ya pasó, la hora actual y, arriba, los tramos que siguen libres.">
-  <img src="/images/calendario/01-dia.png" alt="Calendario en vista Día con la línea «Horario libre: 10:30 a 13:00, 15:00 a 18:00», una cita de las 9:00 que pregunta «¿Vino?» y la línea roja de la hora actual" />
+<Frame caption="La vista Día: a la izquierda, las citas y la hora actual; a la derecha, lo que tu agente va a escribir y lo que ya pasó.">
+  <img src="/images/calendario/01-dia.png" alt="Calendario en vista Día con el horario de citas y el horario libre arriba, una cita de las 9:00 que pregunta «¿Vino?», la línea roja de la hora actual y la lista «Actividad del día» con las pestañas Por enviar, Enviados, Nuevos y Ventas" />
 </Frame>
 
-<Frame caption="La vista Mes: la hora y el nombre de cada cita.">
+<Frame caption="La vista Mes: las citas de cada día y, al pie, sus recordatorios, clientes nuevos y ventas.">
   <img src="/images/calendario/02-mes.png" alt="Calendario en vista Mes con las citas de cada día por hora y nombre del cliente" />
 </Frame>
 
@@ -59,13 +62,33 @@ del calendario te deja saltar a una fecha.
 una cita de las 9:00 sigue diciendo 9:00.
 </Note>
 
-### Las capas
+## La actividad del día
 
-El botón del ojo enciende o apaga lo que se ve junto a las citas: los
-recordatorios y seguimientos de tu agente, las ventas, los clientes nuevos, las
-citas canceladas, tu horario de atención y, en la vista **Mes**, los ingresos del
-día. Si la agenda se ve cargada, apaga las que no necesites: no cambia nada en
-tus chats.
+Además de las citas, Calendario te cuenta qué hace tu agente cada día.
+
+- **En la semana y el mes**, cada día lo dice en palabras: cuántos
+  **recordatorios** tiene (y cuántos faltan enviar), cuántos **clientes nuevos**
+  llegaron y cuántas **ventas** se registraron. En la semana, toca esas cuentas
+  para ver la lista.
+- **En el día**, la lista está al lado de la agenda, con nombre y hora:
+
+| Pestaña | Qué trae |
+| --- | --- |
+| **Por enviar** | Los mensajes que tu agente tiene programados, en orden. Debajo del nombre, la instrucción que va a seguir. |
+| **Enviados** | Los que ya salieron, el más reciente primero. |
+| **Nuevos** | Los clientes que escribieron por primera vez ese día. |
+| **Ventas** | Las ventas registradas, con su monto. |
+
+Toca una fila para abrir su detalle. Un recordatorio que todavía no sale se puede
+cambiar de hora, corregir o cancelar ahí mismo.
+
+<Tip>
+En el teléfono, elige arriba de la agenda entre **Citas** y **Actividad**.
+</Tip>
+
+El botón del ojo abre **Qué mostrar**: ahí enciendes o apagas cada cosa, también
+los seguimientos automáticos, las citas canceladas, tu horario de atención y, en
+la vista **Mes**, los ingresos del día. No cambia nada en tus chats.
 
 ## Las citas en azul: anotadas en el chat
 
