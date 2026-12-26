@@ -55,7 +55,7 @@ en [Cómo saber si funcionó](#como-saber-si-funciono).
 | **Activar Modo Manual** | Apaga el piloto automático de ese chat: el agente calla y sigue una persona. | Se escribe en el manual. También la usa solo si el cliente pide una persona o se enoja de verdad. | Nada. |
 | **Guardar un dato** | Guarda en la ficha del cliente lo que dijo (nombre, distrito, talla…). | Se escribe en el manual. | Que la variable exista. |
 | **Leer un dato del cliente** | Relee un dato ya guardado para no volver a preguntarlo. | Se escribe en el manual. | Nada. |
-| **Recordatorio / seguimiento** | Programa un mensaje para retomar la conversación más tarde. | Se escribe en el manual. También la usa solo cuando el cliente pacta un día. | Nada. |
+| **Recordatorio / seguimiento** | Programa un mensaje para retomar la conversación más tarde. | Se escribe en el manual. También la usa solo cuando el cliente nombra un día o un plazo. | Nada. |
 | **Programar una acción** | Programa una tarea para más tarde: mandar algo, guardar un dato, cambiar de capítulo. | Se escribe en el manual. | Nada. |
 | **Registrar un referido** | Anota a la persona que tu cliente te recomienda y pone en marcha tu programa de referidos. | Se escribe en el manual. | El WhatsApp del referido con código de país y tu WhatsApp conectado. |
 | **Avisar a un tercero** | Manda un WhatsApp a tu equipo o a otra persona, fuera del chat con el cliente. | Se escribe en el manual. | A quién: **«Equipo de ventas»**, un contacto de **Números frecuentes** o un número con código de país. |
@@ -286,7 +286,7 @@ al vencer se envía **tal cual**, palabra por palabra, sin que la IA lo reescrib
 PASO 3: Si no responde, Ejecuta la herramienta "Recordatorio Tool" con el query "en 24 horas dile exactamente esto: Hola, ¿pudiste ver el catálogo? Si quieres, te separo tu talla."
 ```
 
-Del texto exacto conviene saber tres cosas:
+Del texto exacto conviene saber cuatro cosas:
 
 - **Lleva dos puntos.** «dile al cliente que confirme la fecha» es una
   instrucción para el agente; «dile al cliente: ¿confirmamos la fecha?» es un
@@ -295,13 +295,18 @@ Del texto exacto conviene saber tres cosas:
   escríbelo tú.
 - **Si al vencer hay un mensaje del cliente todavía sin contestar**, el agente
   le contesta de forma normal en vez de mandar el texto.
+- **Dentro no van órdenes para el agente.** Con una condición («si el cliente ya
+  compró, no le envíes nada») o el paso siguiente («y si no responde, dile…»)
+  deja de ser un texto exacto: el agente redacta el mensaje a partir de esa
+  nota en vez de mandarla tal cual.
 
 Y para los dos casos:
 
 - **El agente mantiene un solo recordatorio suyo por conversación.** Cuando
   programa otro, se cancela el anterior que había programado él. Por eso la
   cadencia de seguimientos se **encadena** —cada seguimiento programa el
-  siguiente— en vez de apilarse. Los recordatorios que programas tú desde la
+  siguiente— en vez de apilarse. La excepción es el del día que nombró el
+  cliente (lo explicamos abajo). Los recordatorios que programas tú desde la
   ficha del chat no se tocan.
 - **Si no pones plazo, por defecto se programa a 24 horas.**
 - **Puede cancelarse si el cliente escribe antes.** Para un «reenganche» a quien
@@ -322,14 +327,19 @@ Y para los dos casos:
   la línea vuelve en menos de 6 horas; si no, caduca.
 
 Hay un recordatorio que el agente programa **sin que el manual lo pida**: cuando
-el cliente pacta un día («te yapeo el lunes», «pago el 15», «a las 6 te
-confirmo»). Queda para ese día, a la hora que dijo el cliente o, si no dijo
-hora, a las 10 de la mañana, en la zona horaria del embudo. Un día de la semana
-es el próximo: si hoy es lunes y dice «el lunes», es el de la semana que viene.
+el cliente nombra un día, un plazo o una hora («te yapeo el lunes», «compro la
+próxima semana», «en enero veo», «a las 6 te confirmo»). Queda para ese día, a
+la hora que dijo el cliente o, si no dijo hora, a las 10 de la mañana, en la
+zona horaria del embudo. Un día de la semana es el próximo: si hoy es lunes y
+dice «el lunes», es el de la semana que viene. Un plazo sin día exacto cae al
+empezar: «la próxima semana» es su lunes, y «el próximo mes» o «en enero», su
+primer lunes. Si el agente contesta y se olvida de programarlo, lo programa
+optiMind.
+
 Ese recordatorio reemplaza los seguimientos y las acciones que el agente tenía
-programados en ese chat, y el agente tiene orden de dejarlo en pie aunque el
-cliente escriba antes. Si después el agente programa otro recordatorio, este lo
-reemplaza, como pasa con cualquier recordatorio suyo.
+programados en ese chat, y sigue en pie aunque el cliente escriba antes. Un
+seguimiento para antes de ese día no lo quita; uno para ese mismo día o para
+después sí lo reemplaza.
 
 Los recordatorios de cada chat se ven en la conversación, pestaña **Ficha**,
 secciones **Recordatorios** y **Acciones programadas**, cada uno con su hora y un
@@ -734,10 +744,11 @@ bien. Lo cuenta
     **Acciones programadas**.
   </Accordion>
   <Accordion title="El cliente recibió el recordatorio con otras palabras">
-    Es lo esperado cuando el recordatorio es una nota: el agente redacta el
-    mensaje. Si quieres que salga palabra por palabra, escribe **«dile
-    exactamente esto:»** después del plazo, con los dos puntos, y el texto
-    detrás.
+    Es lo esperado cuando el recordatorio es una nota, o un texto que lleva una
+    orden para el agente («si ya compró, no le envíes nada»): el agente redacta
+    el mensaje. Si quieres que salga palabra por palabra, escribe **«dile
+    exactamente esto:»** después del plazo, con los dos puntos, y detrás solo el
+    texto para el cliente.
   </Accordion>
   <Accordion title="No me llegó el aviso 💰 de una venta">
     Revisa en la Configuración del embudo que **Informar de las ventas** tenga

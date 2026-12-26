@@ -10,7 +10,7 @@ keywords:
   - "AI agent human handoff"
 ---
 
-{/* es-source: guias/herramientas.mdx @ a0fb029 */}
+{/* es-source: guias/herramientas.mdx @ 15c6544 */}
 
 Your agent does not only write. In the middle of a conversation it **does
 things**: it looks up the price in your catalog, sends a photo, saves the
@@ -60,7 +60,7 @@ herramientas** (*Tool success*). More below, in
 | **Activar Modo Manual** (*Activate Manual Mode*) | Switches off autopilot for that chat: the agent goes quiet and a person takes over. | Written into the playbook. The agent also uses it on its own if the customer asks for a person or gets genuinely angry. | Nothing. |
 | **Guardar un dato** (*Save a piece of data*) | Saves what the customer said (name, district, size…) to their record. | Written into the playbook. | The variable must exist. |
 | **Leer un dato del cliente** (*Read a customer's data*) | Re-reads a piece of data already saved so as not to ask for it again. | Written into the playbook. | Nothing. |
-| **Recordatorio / seguimiento** (*Reminder / follow-up*) | Schedules a message to pick the conversation up later. | Written into the playbook. The agent also uses it on its own when the customer agrees on a day. | Nothing. |
+| **Recordatorio / seguimiento** (*Reminder / follow-up*) | Schedules a message to pick the conversation up later. | Written into the playbook. The agent also uses it on its own when the customer names a day or a time frame. | Nothing. |
 | **Programar una acción** (*Schedule an action*) | Schedules a task for later: send something, save a piece of data, change chapter. | Written into the playbook. | Nothing. |
 | **Registrar un referido** (*Register a referral*) | Records the person your customer recommends to you and sets your referral program in motion. | Written into the playbook. | The referred person's WhatsApp with its country code, and your WhatsApp connected. |
 | **Avisar a un tercero** (*Notify a third party*) | Sends a WhatsApp message to your team or to another person, outside the chat with the customer. | Written into the playbook. | Whom to notify: **«Equipo de ventas»** (*Sales team*), a contact from **Números frecuentes** (*Frequent numbers*) or a number with its country code. |
@@ -300,7 +300,7 @@ for word, without the AI rewriting it:
 PASO 3: Si no responde, Ejecuta la herramienta "Recordatorio Tool" con el query "en 24 horas dile exactamente esto: Hola, ¿pudiste ver el catálogo? Si quieres, te separo tu talla."
 ```
 
-Three things worth knowing about the exact text:
+Four things worth knowing about the exact text:
 
 - **It carries a colon.** «dile al cliente que confirme la fecha» (*tell the
   customer to confirm the date*) is an instruction for the agent; «dile al
@@ -310,14 +310,20 @@ Three things worth knowing about the exact text:
   «hola», write it yourself.
 - **If, when it comes due, there is a customer message still unanswered**, the
   agent answers it normally instead of sending the text.
+- **No orders for the agent inside it.** With a condition («si el cliente ya
+  compró, no le envíes nada», *if the customer already bought, send nothing*) or
+  the next step («y si no responde, dile…», *and if they do not reply, tell
+  them…*) it stops being an exact text: the agent writes the message from that
+  note instead of sending it as is.
 
 And for both cases:
 
 - **The agent keeps a single reminder of its own per conversation.** When it
   schedules another, the previous one it had scheduled is cancelled. That is why
   a follow-up cadence is **chained** — each follow-up schedules the next —
-  rather than stacked. The reminders you schedule yourself from the chat's
-  record are not touched.
+  rather than stacked. The exception is the one for the day the customer named
+  (explained below). The reminders you schedule yourself from the chat's record
+  are not touched.
 - **If you give no delay, it is scheduled for 24 hours by default.**
 - **It can be cancelled if the customer writes first.** For a «re-engagement» of
   someone who does not answer, that makes sense; for a «call me on Monday», it
@@ -339,15 +345,19 @@ And for both cases:
   expires.
 
 There is one reminder the agent schedules **without the playbook asking for
-it**: when the customer agrees on a day («I'll pay you by Yape on Monday», «I'll
-pay on the 15th», «I'll confirm at 6»). It is set for that day, at the time the
-customer said or, if they did not say a time, at 10 in the morning, in the
-funnel's time zone. A day of the week means the next one: if today is Monday and
-they say «on Monday», it is next week's. That reminder replaces the follow-ups
-and actions the agent had scheduled in that chat, and the agent is ordered to
-leave it standing even if the customer writes first. If the agent later
-schedules another reminder, that one replaces it, as happens with any reminder
-of its own.
+it**: when the customer names a day, a time frame or a time («I'll pay you by
+Yape on Monday», «I'll buy next week», «I'll see in January», «I'll confirm at
+6»). It is set for that day, at the time the customer said or, if they did not
+say a time, at 10 in the morning, in the funnel's time zone. A day of the week
+means the next one: if today is Monday and they say «on Monday», it is next
+week's. A time frame with no exact day falls at its start: «next week» is its
+Monday, and «next month» or «in January», its first Monday. If the agent replies
+and forgets to schedule it, optiMind schedules it.
+
+That reminder replaces the follow-ups and actions the agent had scheduled in
+that chat, and it stands even if the customer writes first. A follow-up due
+before that day does not remove it; one for that same day or later does replace
+it.
 
 Each chat's reminders are seen in the conversation, on the **Ficha** (*Record*)
 tab, sections **Recordatorios** (*Reminders*) and **Acciones programadas**
@@ -782,9 +792,11 @@ calls went well. It is explained in
     **Acciones programadas**.
   </Accordion>
   <Accordion title="The customer got the reminder in different words">
-    That is expected when the reminder is a note: the agent writes the message.
-    If you want it to go out word for word, write **«dile exactamente esto:»**
-    after the delay, with the colon, and the text after it.
+    That is expected when the reminder is a note, or a text carrying an order for
+    the agent («si ya compró, no le envíes nada», *if they already bought, send
+    nothing*): the agent writes the message. If you want it to go out word for
+    word, write **«dile exactamente esto:»** after the delay, with the colon, and
+    after it only the text for the customer.
   </Accordion>
   <Accordion title="I did not get the 💰 notice for a sale">
     Check in the funnel's Configuración that **Informar de las ventas** has
