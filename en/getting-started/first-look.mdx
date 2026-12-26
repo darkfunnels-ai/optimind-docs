@@ -9,7 +9,7 @@ keywords:
   - "trial banner"
   - "credit balance"
 ---
-{/* es-source: primeros-pasos/tu-primer-inicio.mdx @ ad0fb08 */}
+{/* es-source: primeros-pasos/tu-primer-inicio.mdx @ bd4f490 */}
 
 Right after sign-up, the dashboard leaves you on **Inicio** ("Home"), the screen
 you are going to look at every day. To the side, the copilot opens by itself so
@@ -297,6 +297,10 @@ The period starts on **Hoy** ("Today"). Tapping it lets you choose another
 either side move you to the previous or next period. Your browser remembers the
 last one you chose.
 
+Days are your business's: they start and end at midnight in the **time zone** you
+chose in **Configuración** ("Settings"), wherever you look from. For the same
+period, Home and **Resultados** ("Results") show the same figures.
+
 <Frame caption="The Ventas section: the headline with the period, the «Esperan respuesta» card with «Responder», the five figures, your funnels one per row and «Pendientes» on the side.">
   <img src="/images/inicio/01-panel-inicio.png" alt="Dashboard Home with the side menu, the headline «Tus agentes atendieron 54 conversaciones nuevas.» with the period Hoy, the «Esperan respuesta» card showing 2 with Responder, the five figures, two funnels in rows with «Crear embudo» below and, on the right, «Pendientes» with Permisos y vacaciones and Propuestas por aprobar" />
 </Frame>
@@ -322,10 +326,10 @@ Next to it go five figures to look at, all for the chosen period:
 
 | Figure | What it counts |
 | --- | --- |
-| **Conversaciones** ("Conversations") | The conversations started. |
-| **Conversiones** ("Conversions") | The goals achieved by your agents. |
-| **Tasa de conversión** ("Conversion rate") | Conversions over conversations. |
-| **Ingreso atribuido** ("Attributed revenue") | What your agents sold, in the currency of each sale. If you sold in more than one currency, it says *"varias monedas — sin convertir"* ("several currencies — not converted"). |
+| **Conversaciones nuevas** ("New conversations") | Those of people who wrote for the first time in the period. |
+| **Conversiones** ("Conversions") | The goals your agents achieved. Below it, what kind they were: *"1 venta y 2 citas"* ("1 sale and 2 appointments"). |
+| **Tasa de conversión** ("Conversion rate") | Conversions over new conversations. |
+| **Ingresos** ("Revenue") | What your agents sold, in the currency of each sale. If you sold in more than one currency, it says *"varias monedas — sin convertir"* ("several currencies — not converted"). |
 | **Costo por conversación** ("Cost per conversation") | What the AI spent per conversation. Below it, the total consumed. |
 
 If the dashboard could not read the figures of some funnel, *"Faltan las métricas
@@ -374,8 +378,7 @@ most new people.
 </Frame>
 
 - **Personas nuevas** ("New people"). How many new people wrote to that funnel in
-  the period, compared with the previous period. A person who writes through two
-  channels counts once.
+  the period. A person who writes through two channels counts once.
 - **Facturación** ("Revenue"). How much that funnel's agent sold in the period, in the
   currency of each sale. It does not convert currencies: if you sold in two, you
   choose which one to see inside the chart.
@@ -387,6 +390,11 @@ most new people.
   section, below the Ventas charts. Today's appointments hour by hour, compared
   with yesterday. It does not follow the period or the funnel button: it adds up
   all your calendars and shows today.
+
+The first three are compared with the previous period. If yours has not ended yet,
+the comparison goes **up to the same point**: at 3 in the afternoon, today is
+compared with yesterday up to 3, and it says so as *"vs. el día anterior hasta esta
+misma altura"* ("vs. the previous day up to this same point").
 
 Each chart has **Ver todo** ("View all"), which takes you to its screen:
 Clientes ("Customers"), Resultados ("Results") or Calendario. To read the
