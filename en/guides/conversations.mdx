@@ -11,7 +11,7 @@ keywords:
   - "test chat"
   - "undelivered WhatsApp messages"
 ---
-{/* es-source: guias/conversaciones.mdx @ 6fc6f33 */}
+{/* es-source: guias/conversaciones.mdx @ 31b4c5d */}
 
 Your agent replies on its own, but you are going to want to look. And every now
 and then you are going to want to step in yourself: the customer asks for
@@ -437,10 +437,12 @@ steps, and the first one is the one not to skip.**
 
   <Step title="Hand it back to the agent">
     Switch **Piloto automático** on again. Before switching it on, the system
-    saves a summary of what you agreed by hand so that the agent can read it,
-    and it confirms it with a notice: *«Acta de traspaso guardada para la IA»*
-    (*Handover note saved for the AI*). If that save fails, it warns you that
-    the AI will not see those agreements. If there was nothing to note down, it
+    saves a summary of what you or someone on your team offered, accepted or
+    promised the customer, so that the agent honors it and does not contradict
+    it. It confirms it with a notice: *«Acta de traspaso guardada para la IA»*
+    (*Handover note saved for the AI*). You will find it in the **Ficha**, under
+    **Notas internas** (*Internal notes*). If that save fails, it warns you that
+    the AI will not see those agreements. If you offered them nothing, it
     says nothing. That is why the switch sometimes takes a few seconds:
     meanwhile a spinner turns next to it and the label says *«Cambiando…»*
     (*Changing…*) (with a narrow header, you will only see the spinner).
@@ -607,9 +609,10 @@ that customer**, without touching everyone else's script. It is saved with
 > *"They are a wholesaler: list prices do not apply to them, quote from 20 units."*
 
 Two limits worth knowing: the agent reads **the five most recent notes** and
-trims each one to around **300 characters**. The handover note that is saved
+trims each one to around **700 characters**. The handover note that is saved
 when you hand the conversation back to the agent also counts as one of those
-notes (only the latest one is kept). Write them short and delete the old ones.
+notes. There is only one per customer: the new one replaces the previous one and
+keeps whatever still stands. Write them short and delete the old ones.
 
 <Warning>
 **The agent is expressly asked not to mention or quote these notes to the
